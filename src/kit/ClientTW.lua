@@ -1,7 +1,9 @@
 -- Local display adapter for the portable PoB2 copy. Inputs and PoB data stay English.
 local TW = { enabled = true, rawDraw = DrawString, rawWidth = DrawStringWidth }
+local transparent=LoadModule("Modules/Transparent")
+if transparent then TW.rawDraw=transparent(TW.rawDraw,TW.rawWidth) end
 local D = {}
-for name in ("exact lower custom ui legacy skill gemID base unique node nodeID tag keywords keywordID stat pattern oldpattern oldstat oldskill olditem oldnode monster affix rare1 rare2 joined derived lore origin itemtype league"):gmatch("%S+") do
+for name in ("exact lower custom ui legacy skill gemID base unique node nodeID tag keywords keywordID stat pattern oldpattern oldstat oldskill olditem oldnode monster affix rare1 rare2 joined derived lore origin itemtype league review variants dynamic story popup"):gmatch("%S+") do
     D[name] = LoadModule("ClientTW/"..name)
 end
 TW.tables = D
@@ -88,8 +90,56 @@ function TW.node(n)
     if not TW.enabled then return n.dn end
     return D.override[n.dn] or D.nodeID[tostring(n.id).."|"..n.dn] or D.node[n.dn] or TW.text(n.dn)
 end
+-- Only apply contextual labels at the display site. IDs, filters and saved values stay English.
+local function reviewed(s)
+    return D.review[s] or pattern(s,D.dynamic)
+end
+local function listLabels(s,domain)
+    if not TW.enabled or not s then return s end
+    local out={}
+    for raw in s:gmatch("[^,]+") do
+        local word=trim(raw)
+        out[#out+1]=D.override[word] or domain[word] or TW.text(word)
+    end
+    return table.concat(out,"，")
+end
+function TW.tags(s) return listLabels(s,D.tag) end
+local weapons={["Parrying Shield"]="招架盾牌",["Dual Daggers"]="雙持匕首"}
+function TW.weapons(s)
+    if not TW.enabled or not s then return s end
+    return (s:gsub("[^,&]+",function(part)
+        local w=trim(part)
+        return D.override[w] or D.itemtype[w] or weapons[w] or TW.text(w)
+    end):gsub("&","與"):gsub(",","、"))
+end
+function TW.variant(s)
+    if not TW.enabled or type(s)~="string" then return s end
+    local name,v=s:match("^(.+) %(Pre ([%d%.]+%a?)%s*%)$")
+    if name then return TW.variant(name).."（"..v.." 以前）" end
+    return D.override[s] or D.variants[s] or D.node[s] or D.monster[s] or D.exact[s] or listLabels(s,D.variants)
+end
+function TW.keyword(id,s)
+    if not TW.enabled then return s end
+    return D.override[s] or D.popup[id] or s
+end
+function TW.keywordName(id,s)
+    if not TW.enabled then return s end
+    return D.override[s] or D.keywordID[id] or TW.text(s)
+end
+function TW.story(value)
+    if not TW.enabled or not value then return value end
+    local list=type(value)=="table"
+    local raw=list and table.concat(value," ") or value
+    local key=normalize(trim(raw:gsub("<i>{(.-)}","%1"))):gsub("í","i"):gsub("ó","o")
+    local z=D.override[raw] or D.override[key] or D.story[key] or D.exact[key]
+    if not z then return value end
+    if not list then return z end
+    local lines={}
+    for line in z:gmatch("[^\n]+") do lines[#lines+1]=line end
+    return lines
+end
 local function flat(s)
-    return D.override[s] or D.custom[s] or D.exact[s] or D.derived[s] or TW.stat(s) or D.ui[s] or D.lower[s:lower()]
+    return D.override[s] or D.custom[s] or D.review[s] or D.exact[s] or D.derived[s] or TW.stat(s) or D.ui[s] or D.lower[s:lower()]
         or D.oldstat[s] or pattern(s,D.oldpattern) or D.oldskill[s] or D.olditem[s] or D.oldnode[s] or D.legacy[s]
 end
 function TW.itemLabel(s,category)
@@ -162,6 +212,12 @@ local function phrase(s,depth)
     err=s:match("^Error importing character data, try again %((.+)%)$")
     if err then return "無法匯入角色資料，請重試（"..phrase(err,depth+1).."）" end
     if D.override[s] or D.custom[s] then return D.override[s] or D.custom[s] end
+    local manual=reviewed(s)
+    if manual then return manual end
+    local needed=s:match("^Requires allocation of node: (.+)$")
+    if needed then return "需要先配置天賦："..(D.node[needed] or TW.text(needed)) end
+    local version=s:match("^Pre ([%d%.]+%a?)%s*$")
+    if version then return version.." 以前" end
     local slot=s:match("^Removing this item from (.-) will give you:$")
     if slot then return "移除"..phrase(slot,depth+1).."的物品後，屬性變化如下：" end
     slot=s:match("^Equipping this item in (.-) will give you:$")
@@ -196,14 +252,14 @@ local function phrase(s,depth)
     local inc,skillName=s:match("^([+%d().%-]+) to Level of all (.+) Skills$")
     if inc and D.skill[skillName] then return "所有"..D.skill[skillName].."技能等級"..inc end
     local prop,total=s:match("^Per Equipped Item with a (.+) modifier %((%d+)%):$")
-    if prop then return "每件具有"..(({Speed="速度",Critical="暴擊"})[prop] or TW.text(prop)).."詞綴的裝備（"..total.."）：" end
+    if prop then return "每件具有"..(({Speed="速度",Critical="暴擊",Caster="施法者",Resistance="抗性",Ailment="異常狀態"})[prop] or TW.text(prop)).."詞綴的裝備（"..total.."）：" end
     local label,which=s:match("^(Variants?): (.*)$")
     if label then
         local choice,n=which:match("^(.-) %((%d+) variants%)$")
         if which:match("^Max Res: ") then
             return "變體："..which:gsub("Max Res: ","最大抗性："):gsub("Level: ","等級："):gsub("Fire","火焰"):gsub("Cold","冰冷"):gsub("Lightning","閃電"):gsub(", ","，")
         end
-        return "變體："..phrase(choice or which,depth+1)..(n and ("（共 "..n.." 種）") or "")
+        return "變體："..TW.variant(choice or which)..(n and ("（共 "..n.." 種）") or "")
     end
     local lv,name=s:match("^Level ([%d().%-]+) (.+)$")
     if lv then return lv.." 級 "..phrase(name,depth+1) end
@@ -261,7 +317,7 @@ local function part(s)
 end
 local function convert(s)
     if not s:find("%a") or #s>12000 then return s end
-    local direct=D.override[s] or D.custom[s] or D.exact[s]
+    local direct=D.override[s] or D.custom[s] or D.review[s] or D.exact[s]
     if direct then return direct end
     -- Keep leading/trailing PoB colour escapes. Try whole lines before runs.
     local first,last=1,#s
@@ -277,8 +333,9 @@ local function convert(s)
     if unsupported then return s:sub(1,first-1)..TW.text(unsupported).." ^8（PoB 尚未支援）"..s:sub(last+1) end
     local plain=core:gsub("%^x%x%x%x%x%x%x",""):gsub("%^%d","")
     local k=normalize(trim(plain))
-    if plain~=core and (D.override[k] or D.custom[k]) then
-        local z=D.override[k] or D.custom[k]
+    local manual=reviewed(k)
+    if plain~=core and (D.override[k] or D.custom[k] or manual) then
+        local z=D.override[k] or D.custom[k] or manual
         for color,words in core:gmatch("(%^x%x%x%x%x%x%x)([^^]+)") do
             local noun=flat(trim(words):gsub("[:?]$","")) or flat(words:match("^([A-Za-z]+)") or "")
             if noun then
@@ -293,7 +350,7 @@ local function convert(s)
         boss=boss or core:match("^Source: Drops from (.+)$")
         if boss then return s:sub(1,first-1).."來源："..(place and TW.text(place).." · " or "")..TW.text(boss).."掉落"..s:sub(last+1) end
     end
-    local whole=D.custom[trim(plain)] or D.custom[k] or D.exact[k] or pattern(k,D.pattern)
+    local whole=D.override[k] or D.custom[k] or manual or D.custom[trim(plain)] or D.exact[k] or pattern(k,D.pattern)
     if whole and (core:find("\n",1,true) or (plain~=core and k:find("%d") and not k:find("[\194-\244]"))) then
         return s:sub(1,first-1)..plain:match("^%s*")..whole..s:sub(last+1)
     end
@@ -321,7 +378,7 @@ function TW.text(s)
     if not TW.enabled or type(s)~="string" or #s<2 then return s end
     if memo[s] then return memo[s] end
     if count>48000 then memo,count={},0 end
-    local v=convert(s)
+    local v=convert(s):gsub(" per point%]"," 每點]")
     memo[s]=v
     count=count+1
     if TW.observe then TW.observe(s,v) end

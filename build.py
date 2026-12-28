@@ -28,7 +28,7 @@ DATABASE = OUT / 'PoB2-ClientTW-Data.json.gz'
 # Do not archive the working directory: it can include local game data or settings.
 LAUNCHERS = ['Start.cmd', 'Update.cmd', 'Check.cmd', 'Rollback.cmd', 'README.md']
 FILES = LAUNCHERS + ['kit/' + name for name in """
-    ClientTW.lua ui.tsv interface.tsv items.tsv screens.tsv
+    ClientTW.lua Transparent.lua Atlas.cs ui.tsv interface.tsv items.tsv screens.tsv review.tsv variants.tsv dynamic.tsv
     runtime-lock.json upstream-index.json
     update.py upstream.py tables.py compile_tw.py package_tw.py collect.py extract.mjs database.py ggpk.py
     baseline.py verify.py audit.py audit.lua audit_ui.py
@@ -125,10 +125,13 @@ def installer():
     BUILD.mkdir(exist_ok=True)
     (BUILD / 'setup.ico').write_bytes(icon())
     runtime=json.loads((SOURCE/'kit/runtime-lock.json').read_text('utf8'))
+    import runpy
+    game_hash=runpy.run_path(str(SOURCE/'kit/baseline.py'))['GAME_SHA256']
     font_hash=runtime['files']['runtime/SimpleGraphic/Fonts/NotoSansCJKtc-Regular.otf']
     (BUILD / 'BuildInfo.cs').write_text(
         'internal static class BuildInfo { public const string Version = "' + VERSION +
         '"; public const string AssemblyVersion = "' + VERSION + '.0' +
+        '"; public const string GameFontHash = "' + game_hash +
         '"; public const string FontHash = "' + font_hash + '"; }\n',
         encoding='ascii')
     src=ROOT/'installer'

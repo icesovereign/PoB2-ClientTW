@@ -36,11 +36,34 @@ for _,v in ipairs({"TREE","SKILLS","ITEMS","CALCS","CONFIG","IMPORT","NOTES","CO
  build.viewMode=v
  runCallback("OnFrame");assert(not launch.promptMsg,launch.promptMsg)
 end
+assert(ClientTW.tags("Spell, Strike")=="法術，打擊")
+for _,gem in pairs(data.gems) do
+ if gem.name=="Soul Crystal: {0}" then assert(not ClientTW.gem(gem):find("{0}")) end
+end
+assert(ClientTW.weapons("One Hand Sword, Two Hand Mace")=="單手劍、雙手錘")
+assert(ClientTW.text("Variant: Mings Heart 1 Big Range (88 variants)"):find("明恩的慧心"))
+assert(not ClientTW.text("You take {0:+%}% of damage from Blocked Hits while Blocking"):find("{0"))
+assert(ClientTW.text("Recovers 971 Mana instantly"):find("971 魔力"))
+assert(ClientTW.text("Flask uptime: 31% average, 19% minimum"):find("31%%.-19%%"))
+assert(not ClientTW.keyword("PrismaticRune",""):find("<"))
+do
+ local old=DrawImage
+ local count=0
+ DrawImage=function(tex,x,y,w,h,l,t,r,b)
+  assert(tex and w>0 and h>0 and l>=0 and t>=0 and r<1.0001 and b<1.0001)
+  count=count+1
+ end
+ DrawString(100,30,"CENTER_X",16,"VAR","^7匯入／^xDD0022匯出配置")
+ DrawImage=old
+ assert(count==7,"RGBA draw count "..count)
+end
 assert(ClientTW.text("Ice Shot"):find("[\\194-\\244]"))
 assert(ClientTW.text("+123 to maximum Life"):find("123"))
 assert(ClientTW.text("Ice Shot^x60C060 (Active)"):find(ClientTW.text("Ice Shot"),1,true))
 runCallback("OnKeyDown","F9")
 assert(ClientTW.text("Ice Shot")=="Ice Shot")
+assert(ClientTW.tags("Spell, Strike")=="Spell, Strike")
+assert(ClientTW.variant("Damage As Cold")=="Damage As Cold")
 runCallback("OnKeyDown","F9")
 assert(ClientTW.enabled)
 local g=build.skillsTab.gemSlots[1].nameSpec
@@ -74,7 +97,7 @@ writecsv('node_stats_result.csv',[['id','en','tw','source'],*[[r[0],r[1],*z] for
 counts=Counter(r[1] for r in results)
 must(counts['client']/len(results)>.95,'Tree coverage regression')
 summary=json.loads((REPORT/'coverage.json').read_text('utf8'))
-must((DIST/'LaunchServer.lua').read_bytes()==(SRC/'LaunchServer.lua').read_bytes(),'Authorization helper differs from upstream')
+must((DIST/'LaunchServer.lua').read_text('utf8')==localize_auth((SRC/'LaunchServer.lua').read_text('utf8')),'Authorization helper differs from upstream')
 run('''do
     local sub,open,openURL,clipboard=LaunchSubScript,io.open,OpenURL,Copy
     local calls=0
@@ -100,7 +123,7 @@ run('''do
     assert(calls==1 and err and err:find("helper missing",1,true))
     LaunchSubScript,io.open,OpenURL,Copy=sub,open,openURL,clipboard
 end''')
-summary['auth_helper']='original file + socket + stubbed launch + missing-file handling OK'
+summary['auth_helper']='localized HTML + socket + stubbed launch + missing-file handling OK'
 from audit_ui import scan
 summary['ui']=scan(SRC,REPORT,run)
 summary['node_stats']=dict(counts)
@@ -124,7 +147,18 @@ must(tips['lines'].get('lore',0)>500 and tips['lines'].get('mod',0)>2000,'Toolti
 must(tips['flagged_items']<tips['items']*.1,'Check report/unique-review.csv before publishing')
 summary['font_percent']=int(os.environ.get('TW_FONT','110'))
 from baseline import check
-summary['font_ascender']=check(DIST/'SimpleGraphic/Fonts/ClientTW-Fallback.otf',summary['font_percent'])
+face=json.loads((DIST/'SimpleGraphic/Fonts/UnicodeFallback.tgf').read_text('utf8'))['fonts'][0]['file']
+must(face in ('ClientTW-Game.ttf','ClientTW-Fallback.otf'),'Bad font path')
+summary['font_file']=face
+atlas_dir=DIST/'SimpleGraphic/Fonts/ClientTW'
+chars=(atlas_dir/'index.txt').read_text('utf8')
+summary['transparent_glyphs']=len(chars)
+must(len(set(chars))==len(chars)>10000 and set('匯入／匯出配置')<=set(chars),'Missing glyphs')
+for page in range((len(chars)+7055)//7056):
+    with (atlas_dir/f'page{page}.png').open('rb') as stream:
+        header=stream.read(26)
+        must(header[12:16]==b'IHDR' and header[25]==6,'Non-RGBA glyphs')
+summary['font_ascender']=check(DIST/'SimpleGraphic/Fonts'/face,summary['font_percent'])
 must(json.loads((DIST/'SimpleGraphic/Fonts/UnicodeFallback.tgf').read_text('utf8'))['fonts'][0]['scale']==summary['font_percent']/100,'Font scale mismatch')
 lib.lua_close(L)
 summary.update(tree=LATEST,smoke='OK')

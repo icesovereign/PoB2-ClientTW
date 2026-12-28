@@ -12,7 +12,7 @@ using System.Diagnostics;
 
 internal static partial class Program {
     static string log;
-    static bool silent;
+    static bool silent,verified;
     static void Record(string msg){
         if(log!=null)File.AppendAllText(log,msg+Environment.NewLine,new UTF8Encoding(false));
     }
@@ -43,6 +43,7 @@ internal static partial class Program {
                 raw=query.Result;
             }
             var meta=Feed.Verify(raw);
+            verified=package==null;
             if(old!=null && Feed.Tools(old).Number>=meta.Number)return old;
             Record("Downloading tools "+meta.version);
             string id=meta.version+"-"+Guid.NewGuid().ToString("N").Substring(0,12);
@@ -59,6 +60,7 @@ internal static partial class Program {
             Feed.Atomic(Path.Combine(tools,"active.txt"),Encoding.ASCII.GetBytes(id));
             return next;
         }catch(Exception e){
+            verified=false;
             Record("Component update skipped: "+e.GetBaseException().Message);
             if(package!=null || (old==null && (manual || Feed.Current(home)==null)))throw;
             return old;
@@ -73,7 +75,7 @@ internal static partial class Program {
     static int Dispatch(string[] args,string home,string role,bool offline,bool manual){
         string folder=null;
         var pack=silent?Value(args,"--bundle"):null;
-        bool online=!offline && (manual || Feed.CheckOnStart(home));
+        bool online=!offline && (manual || (Feed.CheckOnStart(home) && Feed.Due(home)));
         Record("Home "+home);
         Record("Online "+online);
         using(var gate=new Mutex(false,@"Local\PoB2.ClientTW.Components")){
@@ -89,6 +91,7 @@ internal static partial class Program {
         }
         string switches=" "+role;
         if(!online)switches+=" --offline";
+        else if(verified)switches+=" --feed-ok";
         if(silent){
             switches="--headless"+switches;
             if(log!=null)switches+=" --log "+Feed.Quote(log);
@@ -108,7 +111,7 @@ internal static partial class Program {
     static int Route(string[] args,string home,string role){
         bool manual=role=="--settings" || role=="--install" || args.Contains("--apply") || args.Contains("--probe");
         bool offline=args.Contains("--offline") || role=="--configure";
-        if(silent || offline || (!manual && !Feed.CheckOnStart(home)))
+        if(silent || offline || (!manual && (!Feed.CheckOnStart(home)||!Feed.Due(home))))
             return Dispatch(args,home,role,offline,manual);
             using(var splash=new Form{Text="PoB2 繁體中文",StartPosition=FormStartPosition.CenterScreen,MaximizeBox=false,
                 ClientSize=new Size(402,100),FormBorderStyle=FormBorderStyle.FixedDialog,ControlBox=false,

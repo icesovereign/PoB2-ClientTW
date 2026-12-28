@@ -1,0 +1,280 @@
+Regular Base	一般基底
+Damage As Cold	獲得額外冰冷傷害
+Cold Resistance	冰冷抗性
+Damage As Fire	獲得額外火焰傷害
+Damage As Lightning	獲得額外閃電傷害
+Increased Mana	增加魔力
+Max Chaos Resistance	最大混沌抗性
+Max Cold Resistance	最大冰冷抗性
+Max Fire Resistance	最大火焰抗性
+Max Lightning Resistance	最大閃電抗性
+Percent Dexterity	敏捷百分比
+Percent Intelligence	智慧百分比
+Percent Strength	力量百分比
+Chaos Resistance	混沌抗性
+Very Small Ring	極小環形
+Small Ring	小型環形
+Medium-Small Ring	中小型環形
+Medium-Large Ring	中大型環形
+Large Ring	大型環形
+Very Large Ring	極大環形
+Everything (QoL Test Variant)	全部效果（便利性測試）
+Amanamu Abyssal Wasting Doubled Power	阿姆那姆・深淵耗損・威力加倍
+Amanamu Abyssal Wasting Hinders	阿姆那姆・深淵耗損・緩速
+Amanamu Abyssal Wasting Increased Effect	阿姆那姆・深淵耗損・增加效果
+Amanamu Abyssal Wasting Infinite Duration	阿姆那姆・深淵耗損・永久持續
+Amanamu Abyssal Wasting Onslaught Chance	阿姆那姆・深淵耗損・獲得猛攻機率
+Amanamu Abyssal Wasting Prevents Crits	阿姆那姆・深淵耗損・無法暴擊
+Amanamu Abyssal Wasting Rage	阿姆那姆・深淵耗損・盛怒
+Amanamu Abyssal Wasting Reduces Fire Res	阿姆那姆・深淵耗損・降低火焰抗性
+Amanamu Armour Applies To Elemental Damage	阿姆那姆・護甲套用至元素傷害
+Amanamu Damage As Extra Fire	阿姆那姆・獲得額外火焰傷害
+Amanamu Faster Cursed Activation	阿姆那姆・加快詛咒生效
+Amanamu Flat Spirit If At Least 200 Strength	阿姆那姆・至少 200 力量時獲得精魂
+Amanamu Hybrid Armour And Armour Elemental	阿姆那姆・護甲與元素傷害減免
+Amanamu Hybrid Slow And Slow On Self	阿姆那姆・緩速與自身受到的緩速
+Amanamu Hybrid Strength Percent Gain As Fire	阿姆那姆・力量百分比與額外火焰傷害
+Amanamu Ignite Magnitude	阿姆那姆・點燃幅度
+Amanamu Increased Armour Percent	阿姆那姆・增加護甲百分比
+Amanamu Increased Curse Area Of Effect	阿姆那姆・增加詛咒範圍效果
+Amanamu Increased Debuff Slow Magnitude	阿姆那姆・增加減益緩速幅度
+Amanamu Increased Spirit Percent	阿姆那姆・增加精魂百分比
+Amanamu Increased Strength Percent	阿姆那姆・增加力量百分比
+Amanamu Max Endurance Charges	阿姆那姆・耐力球上限
+Amanamu Reduced Incoming Critical Bonus	阿姆那姆・降低受到的暴擊傷害加成
+Amanamu Reduced Incoming Debuff Slow Potency	阿姆那姆・降低承受的減益緩速強度
+Amanamu Skill Effect Duration	阿姆那姆・技能效果持續時間
+Amanamu Spirit Efficiency	阿姆那姆・精魂效率
+Amanamu Thorns From Consuming Endurance	阿姆那姆・消耗耐力球獲得荊棘
+Amanamu You And Ally Chaos Resistance	阿姆那姆・你與友方的混沌抗性
+Amanamu You And Ally Cooldown Presence	阿姆那姆・在場時你與友方的冷卻時間恢復
+Kurgal Abyssal Wasting Accuracy Rating Plus Percent	柯戈・深淵耗損・命中值百分比
+Kurgal Abyssal Wasting Debilitates	柯戈・深淵耗損・虛弱
+Kurgal Abyssal Wasting Instant Mana Leech Percent	柯戈・深淵耗損・立即偷取魔力比例
+Kurgal Abyssal Wasting Phys Explode	柯戈・深淵耗損・物理爆炸
+Kurgal Abyssal Wasting Prevents Ele Ailments	柯戈・深淵耗損・防止元素異常狀態
+Kurgal Abyssal Wasting Reduces Cold Res	柯戈・深淵耗損・降低冰冷抗性
+Kurgal Abyssal Wasting Revive Chance	柯戈・深淵耗損・復活機率
+Kurgal Abyssal Wasting Wither Chance	柯戈・深淵耗損・造成凋零機率
+Kurgal Chill Magnitude	柯戈・冰緩幅度
+Kurgal Critical Strike Chance Percent	柯戈・暴擊率百分比
+Kurgal Damage As Extra Cold	柯戈・獲得額外冰冷傷害
+Kurgal Damage Taken From Mana Before Life	柯戈・承受傷害時先扣除魔力
+Kurgal Enemies Dying In Presence Recover Mana	柯戈・存在範圍內敵人死亡時恢復魔力
+Kurgal Faster Start Of Energy Shield Recharge	柯戈・加快能量護盾開始充能
+Kurgal Flat Spirit If At Least 200 Intelligence	柯戈・至少 200 智慧時獲得精魂
+Kurgal Gain Arcane Surge On Minion Death	柯戈・召喚物死亡時獲得秘能波動
+Kurgal Hybrid Cast Speed And Arcane Surge On Minion Death	柯戈・施放速度與召喚物死亡時獲得秘能波動
+Kurgal Hybrid Energy Shield And Delay	柯戈・能量護盾與充能延遲
+Kurgal Hybrid Intelligence Percent Gain As Cold	柯戈・智慧百分比與額外冰冷傷害
+Kurgal Hybrid Mana Percent Taken Before Life	柯戈・魔力百分比與先扣除魔力
+Kurgal Increased Energy Shield Percent	柯戈・增加能量護盾百分比
+Kurgal Increased Intelligence Percent	柯戈・增加智慧百分比
+Kurgal Increased Spell Area Of Effect	柯戈・增加法術範圍效果
+Kurgal Mana Regen While Surrounded	柯戈・被包圍時魔力回復
+Kurgal Maximum Mana Percent	柯戈・最大魔力百分比
+Kurgal Maximum Power Charges	柯戈・暴擊球上限
+Kurgal Meta Skills Generate Increased Energy	柯戈・增加觸發型技能產生的能量
+Kurgal Percent Cast Speed Per Spirit	柯戈・每點精魂增加施放速度
+Kurgal Skill Cost Efficiency From Consuming Power	柯戈・消耗暴擊球獲得技能消耗效率
+Kurgal Triggered Skills Deal Increased Damage	柯戈・增加觸發技能的傷害
+Kurgal You And Ally Cast Speed	柯戈・你與友方的施放速度
+Ulaman Abyssal Wasting Ailment Chance Plus Percent	烏拉曼・深淵耗損・異常狀態機率
+Ulaman Abyssal Wasting Blinds	烏拉曼・深淵耗損・致盲
+Ulaman Abyssal Wasting Grants Flask Charges	烏拉曼・深淵耗損・獲得藥劑充能
+Ulaman Abyssal Wasting Immobilisation Buildup	烏拉曼・深淵耗損・累積禁錮
+Ulaman Abyssal Wasting Instant Life Leech Percent	烏拉曼・深淵耗損・立即偷取生命比例
+Ulaman Abyssal Wasting Reduces Lightning Res	烏拉曼・深淵耗損・降低閃電抗性
+Ulaman Additional Projectile Chance While Forking	烏拉曼・分裂時額外發射投射物機率
+Ulaman Critical Damage Bonus	烏拉曼・暴擊傷害加成
+Ulaman Damage As Extra Lightning	烏拉曼・獲得額外閃電傷害
+Ulaman Enemies Dying In Presence Recover Life	烏拉曼・存在範圍內敵人死亡時恢復生命
+Ulaman Evasion Applies To Deflect Rating	烏拉曼・閃避值套用至偏斜值
+Ulaman Flat Spirit If At Least 200 Dexterity	烏拉曼・至少 200 敏捷時獲得精魂
+Ulaman Gain Onslaught Surge On Minion Death	烏拉曼・召喚物死亡時獲得猛攻
+Ulaman Hybrid Attack Speed And Onslaught On Minion Death	烏拉曼・攻擊速度與召喚物死亡時獲得猛攻
+Ulaman Hybrid Chain Terrain And Fork	烏拉曼・碰撞地形連鎖與分裂
+Ulaman Hybrid Dexterity And Gain As Lightning	烏拉曼・敏捷與額外閃電傷害
+Ulaman Hybrid Evasion And Deflection	烏拉曼・閃避與偏斜
+Ulaman Hybrid Life Recover Life On Death	烏拉曼・生命與死亡時恢復生命
+Ulaman Increased Attack Area Of Effect	烏拉曼・增加攻擊範圍效果
+Ulaman Increased Dexterity Percent	烏拉曼・增加敏捷百分比
+Ulaman Increased Evasion Percent	烏拉曼・增加閃避值百分比
+Ulaman Life Leech Amount From Consuming Frenzy	烏拉曼・消耗狂怒球獲得生命偷取量
+Ulaman Life Regen While Surrounded	烏拉曼・被包圍時生命回復
+Ulaman Maximum Frenzy Charges	烏拉曼・狂怒球上限
+Ulaman Maximum Life Percent	烏拉曼・最大生命百分比
+Ulaman Percent Attack Speed Per Spirit	烏拉曼・每點精魂增加攻擊速度
+Ulaman Projectile Chance To Chain Terrain	烏拉曼・投射物碰撞地形連鎖機率
+Ulaman Shock Magnitude	烏拉曼・感電幅度
+Ulaman You And Ally Accuracy Rating Percent	烏拉曼・你與友方的命中值百分比
+Ulaman You And Ally Increased Attack Speed	烏拉曼・增加你與友方的攻擊速度
+Prefix Attack Speed Percent If Rare Or Unique Enemy Nearby	前綴・附近有稀有或傳奇敵人時的攻擊速度
+Prefix Body Armour From Body Armour	前綴・胸甲提供的護甲
+Prefix Chance To Pierce	前綴・穿透機率
+Prefix Charm Chance To Use Other Charm	前綴・使用護符時觸發其他護符的機率
+Prefix Charm Effect	前綴・護符效果
+Prefix Charm Recover Mana On Use	前綴・使用護符時恢復魔力
+Prefix Culling Strike Threshold	前綴・撲殺門檻
+Prefix Damage Gained As Chaos	前綴・獲得額外混沌傷害
+Prefix Damage Gained As Cold	前綴・獲得額外冰冷傷害
+Prefix Damage Gained As Fire	前綴・獲得額外火焰傷害
+Prefix Damage Gained As Lightning	前綴・獲得額外閃電傷害
+Prefix Damage While In Presence Of Companion	前綴・有盟友在場時的傷害
+Prefix Elemental Exposure Effect	前綴・元素曝曬效果
+Prefix Evasion Rating From Body Armour	前綴・胸甲提供的閃避值
+Prefix Flask Life Regen For XSeconds	前綴・藥劑提供數秒生命回復
+Prefix Global Cooldown Recovery	前綴・全域冷卻時間恢復
+Prefix Ice Crystal Maximum Life	前綴・冰晶最大生命
+Prefix Increased Skill Speed	前綴・增加技能速度
+Prefix Lucky Lightning Damage Chance Percent	前綴・閃電傷害幸運機率
+Prefix Mana Cost Efficiency	前綴・魔力消耗效率
+Prefix Mana Regeneration Rate While Moving	前綴・移動時魔力回復率
+Prefix Maximum Elemental Resistance	前綴・最大全元素抗性
+Prefix Maximum Energy Shield From Body Armour	前綴・胸甲提供的最大能量護盾
+Prefix Minion Life Gain As Energy Shield	前綴・召喚物依生命獲得能量護盾
+Prefix Minion Life Regeneration	前綴・召喚物生命回復
+Prefix Minion Revive Speed	前綴・召喚物復活速度
+Prefix Percent Of Leech Is Instant	前綴・立即偷取比例
+Prefix Physical Damage Prevented Recoup	前綴・補償阻擋的物理傷害
+Prefix Recoup Speed	前綴・補償速度
+Prefix Recover Life On Killing Poisoned Enemy	前綴・擊殺中毒敵人時恢復生命
+Prefix Skill Effect Duration	前綴・技能效果持續時間
+Prefix Thorns Critical Strike Chance	前綴・荊棘暴擊率
+Prefix Thorns From Percent Body Armour	前綴・依胸甲護甲獲得荊棘
+Prefix Triggers Refund Energy Spent	前綴・觸發時返還消耗的能量
+Suffix Ailment Chance	後綴・造成異常狀態機率
+Suffix Ailment Thresholdfrom Energy Shield	後綴・能量護盾提供的異常狀態門檻
+Suffix Base Chance To Bleed	後綴・基礎流血機率
+Suffix Base Chance To Poison	後綴・基礎中毒機率
+Suffix Crit Chance For Jewel	後綴・珠寶暴擊率
+Suffix Crit Multiplier For Jewel	後綴・珠寶暴擊傷害加成
+Suffix Damage Removed From Mana Before Life	後綴・承受傷害時先扣除魔力
+Suffix Debuff Time Passed	後綴・減益效果時間流逝速度
+Suffix Faster Ailment Damage For Jewel	後綴・珠寶加快異常狀態傷害
+Suffix Flask Duration	後綴・藥劑持續時間
+Suffix Gain Rage When Hit	後綴・被擊中時獲得盛怒
+Suffix Global Cooldown Recovery	後綴・全域冷卻時間恢復
+Suffix Increased Ailment Threshold	後綴・增加異常狀態門檻
+Suffix Increased Attack Speed	後綴・增加攻擊速度
+Suffix Increased Cast Speed For Jewel	後綴・珠寶增加施放速度
+Suffix Increased Flask Charges Gained	後綴・增加獲得的藥劑充能
+Suffix Increased Stun Threshold	後綴・增加暈眩門檻
+Suffix Life Cost	後綴・生命消耗
+Suffix Life Recoup For Jewel	後綴・珠寶生命補償
+Suffix Life Regeneration Rate	後綴・生命回復率
+Suffix Mana Gained On Kill Percentage	後綴・擊殺時獲得魔力百分比
+Suffix Mana Regeneration	後綴・魔力回復
+Suffix Maximum Cold Resist	後綴・最大冰冷抗性
+Suffix Maximum Fire Resist	後綴・最大火焰抗性
+Suffix Maximum Life On Kill Percent	後綴・擊殺時恢復最大生命百分比
+Suffix Maximum Lightning Resist	後綴・最大閃電抗性
+Suffix Minion Attack Speed And Cast Speed	後綴・召喚物攻擊與施放速度
+Suffix Minion Critical Strike Chance Increase	後綴・增加召喚物暴擊率
+Suffix Minion Elemental Resistance	後綴・召喚物元素抗性
+Suffix Minion Physical Damage Reduction	後綴・召喚物物理傷害減免
+Suffix Movement Velocity	後綴・移動速度
+Suffix Rage On Hit	後綴・擊中時獲得盛怒
+Suffix Skill Effect Duration	後綴・技能效果持續時間
+Suffix Slow Potency	後綴・緩速強度
+Suffix Spell Crit Multiplier For Jewel	後綴・珠寶法術暴擊傷害加成
+Suffix Spell Critical Strike Chance	後綴・法術暴擊率
+Suffix Stun Damage Increase	後綴・增加暈眩傷害
+Suffix Stun Thresholdfrom Energy Shield	後綴・能量護盾提供的暈眩門檻
+Andvarius 1 Big Range	貪慾之記 1（大範圍）
+Andvarius 1 Combined With Base Gold Ring	貪慾之記 1（含金光戒指基底）
+Andvarius 1 Combined With Base Gold Ring Big Range	貪慾之記 1（含金光戒指基底）（大範圍）
+Bereks Grip Shocked Ground Boost 1	貝雷克的冰與雷之曲・感電地面強化 1
+Bereks Pass Chilled Ground Boost 1	貝雷克的冰與火之歌・冰緩地面強化 1
+Bereks Respite Ignited Ground Boost 1	貝雷克的火與雷之樂・點燃地面強化 1
+Blackflame Ignite Deals Chaos Damage Instead 1	黯炎・點燃改為造成混沌傷害 1
+Blackflame Wither Also Increases Fire Damage 1	黯炎・凋零也增加火焰傷害 1
+Blackflame Wither Never Expires On Ignited Enemies 1	黯炎・點燃的敵人身上凋零不會失效 1
+Blackheart 1 Big Range	幽暗之語 1（大範圍）
+Blackheart 2 Big Range	幽暗之語 2（大範圍）
+Burrower 1	掘地者 1
+Bursting Decay 1 Big Range	爆發腐蝕 1（大範圍）
+Call Brotherhood 1	意志呼喚 1
+Doedres 1	德瑞的魔具 1
+Evergrasping 1	永恆之握戒指 1
+Evergrasping 1 Big Range	永恆之握戒指 1（大範圍）
+Gifts Above 1	神賜 1
+Glowswarm 1 Big Range	發光蟲群 1（大範圍）
+Heartbound 1	結魂之環 1
+Heartbound 1 Big Range	結魂之環 1（大範圍）
+Heartbound 2	結魂之環 2
+Heartbound 2 Big Range	結魂之環 2（大範圍）
+Icefang 1	冰風軌跡 1
+Icefang 2	冰風軌跡 2
+Kulemak 10 Big Range	骷髏馬克的掌握 10（大範圍）
+Kulemak 11 Big Range	骷髏馬克的掌握 11（大範圍）
+Kulemak 12 Big Range	骷髏馬克的掌握 12（大範圍）
+Kulemak 13 Big Range	骷髏馬克的掌握 13（大範圍）
+Kulemak 14 Big Range	骷髏馬克的掌握 14（大範圍）
+Kulemak 15 Big Range	骷髏馬克的掌握 15（大範圍）
+Kulemak 3 Big Range	骷髏馬克的掌握 3（大範圍）
+Kulemak 4 Big Range	骷髏馬克的掌握 4（大範圍）
+Kulemak 5 Big Range	骷髏馬克的掌握 5（大範圍）
+Kulemak 7 Big Range	骷髏馬克的掌握 7（大範圍）
+Kulemak 8 Big Range	骷髏馬克的掌握 8（大範圍）
+Kulemak 9 Big Range	骷髏馬克的掌握 9（大範圍）
+Mings Heart 1	明恩的慧心 1
+Mings Heart 1 Big Range	明恩的慧心 1（大範圍）
+Perandus Seal 1 Big Range	普蘭德斯之印 1（大範圍）
+Prized Pain 1 Big Range	珍貴苦痛 1（大範圍）
+Seed Of Cataclysm 1 Big Range	浩劫種子 1（大範圍）
+Sekhemas Resolve Cold 1	絲克瑪的決意・冰冷 1
+Sekhemas Resolve Cold 1 Big Range	絲克瑪的決意・冰冷 1（大範圍）
+Sekhemas Resolve Emerald 1	絲克瑪的決意・翠綠珠寶 1
+Sekhemas Resolve Fire 1	絲克瑪的決意・火焰 1
+Sekhemas Resolve Fire 1 Big Range	絲克瑪的決意・火焰 1（大範圍）
+Sekhemas Resolve Lightning 1	絲克瑪的決意・閃電 1
+Sekhemas Resolve Lightning 1 Big Range	絲克瑪的決意・閃電 1（大範圍）
+Sekhemas Resolve Ruby 1	絲克瑪的決意・赤紅珠寶 1
+Sekhemas Resolve Sapphire 1	絲克瑪的決意・鈷藍珠寶 1
+The Taming Elemental Ground Boost 1	元素之章・元素地面強化 1
+Thiefs Torment 1	竊罪 1
+Thiefs Torment 1 Big Range	竊罪 1（大範圍）
+Whisper Brotherhood 1	意志低語 1
+Global Defences	全域防禦
+All Resistances	全抗性
+Reduced Crit Damage	降低暴擊傷害
+Owl	貓頭鷹
+Primate	靈長類
+Boar	野豬
+Ox	公牛
+Wolf	狼
+Stag	雄鹿
+Hatched (Physical)	孵化（物理）
+Hatched (Fire)	孵化（火焰）
+Hatched (Cold)	孵化（冰冷）
+Hatched (Lightning)	孵化（閃電）
+Hatched (Chaos)	孵化（混沌）
+Cultivated (Rare Jewel Effect)	培育（稀有珠寶效果）
+Main Hand Attack Damage	主手攻擊傷害
+His Foul Emergence	他的惡臭降臨
+Elemental Damage and Ailment Duration	元素傷害與異常狀態持續時間
+Block Chance	格擋率
+Archon Buff Duration	統治者增益效果持續時間
+Spirit and Spirit Reservation Efficiency	精魂與精魂保留效率
+Spell Physical Damage and Pin Buildup	法術物理傷害與累積釘身
+Chaos Damage and Explode	混沌傷害與爆炸
+Chaos Damage and Curse	混沌傷害與詛咒
+Spell Mana Cost Converted to Life Cost	法術魔力消耗轉換為生命消耗
+Cast Speed on Low Life	貧血狀態時的施放速度
+Maximum Puppet Master Stacks	傀儡大師層數上限
+Damage as Extra Chaos Damage	獲得額外混沌傷害
+More Spell Damage with Spells that Cost Life	消耗生命的法術造成更多法術傷害
+Spell Damage per 100 Maximum Life	每 100 最大生命增加法術傷害
+Magnitude of Damaging Ailments	傷害型異常狀態幅度
+Spell Damage per 100 Maximum Mana	每 100 最大魔力增加法術傷害
+Maximum Elemental Infusions	元素灌注上限
+Ally Elemental Resistances	友方元素抗性
+Ally Cast Speed	友方施放速度
+Ally Critical Hit Chance	友方暴擊率
+Curse Area of Effect	詛咒範圍效果
+Presence Area of Effect	存在範圍的範圍效果
+Curse Magnitudes	詛咒幅度
+Ally Life Regeneration	友方生命回復
+2 Sinister Sockets	2 個不祥珠寶插槽
+3 Sinister Sockets	3 個不祥珠寶插槽

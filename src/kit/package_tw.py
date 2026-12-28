@@ -8,6 +8,30 @@ def copy(src,dst):
 def sync(src,dst):
     for f in src.rglob('*'):
         if f.is_file():copy(f,dst/f.relative_to(src))
+def localize_auth(source):
+    # Only replace static HTML. Leave the callback and token handling untouched.
+    for a,b in [
+        ('<html lang="en">','<html lang="zh-Hant">'),
+        ('PoB 2 - Authentication Complete','PoB 2 - 授權完成'),
+        ('PoB 2 - Authentication Successful','PoB 2 - 授權成功'),
+        ('PoB 2 - Authentication Failed','PoB 2 - 授權失敗'),
+        ('Your authentication is complete! You can now return to the app.','授權已完成！現在可以返回 PoB 2。'),
+        ('Authentication failed. Please try again.','授權失敗，請再試一次。')]:
+        source=source.replace(a,b)
+    return source
+def atlas(face,folder):
+    # Atlas.cs is part of the signed kit. Compile with the desktop .NET runtime.
+    # Keep both the transient program and generated textures inside the new version.
+    import subprocess,tempfile
+    framework=Path(os.environ['WINDIR'])/'Microsoft.NET/Framework64/v4.0.30319'
+    wpf=framework/'WPF'
+    with tempfile.TemporaryDirectory(dir=folder.parent) as tmp:
+        exe=Path(tmp)/'Atlas.exe'
+        def run(*cmd):
+            subprocess.run(cmd,creationflags=subprocess.CREATE_NO_WINDOW,check=True,timeout=120)
+        run(framework/'csc.exe','/nologo','/target:exe','/platform:x64','/optimize+','/r:System.Xaml.dll',
+            '/r:'+str(wpf/'WindowsBase.dll'),'/r:'+str(wpf/'PresentationCore.dll'),'/out:'+str(exe),HERE/'Atlas.cs')
+        run(exe,face,folder)
 def build():
     DIST.mkdir(exist_ok=True)
     version=re.search(r'<Version number="([^"]+)"',(SOURCE/'manifest.xml').read_text('utf8'))[1]
@@ -21,18 +45,22 @@ def build():
         if f.name.startswith(('NotoSans','UnicodeFallback')) and f.suffix!='.otf':copy(f,DIST/'SimpleGraphic/Fonts'/f.name)
     fonts=DIST/'SimpleGraphic/Fonts/UnicodeFallback.tgf'
     config=json.loads(fonts.read_text('utf8'))
-    from baseline import fit
+    from baseline import fit,client_face
     percent=int(os.environ.get('TW_FONT','110'))
-    fit(I18N/'runtime/SimpleGraphic/Fonts'/config['fonts'][0]['file'],fonts.parent/'ClientTW-Fallback.otf',percent)
-    config['fonts'][0].update(file='ClientTW-Fallback.otf',scale=percent/100)
+    face=None if os.environ.get('TW_DATABASE') else client_face(CACHE)
+    filename='ClientTW-Game.ttf' if face else 'ClientTW-Fallback.otf'
+    fit(face or I18N/'runtime/SimpleGraphic/Fonts'/config['fonts'][0]['file'],fonts.parent/filename,percent)
+    atlas(fonts.parent/filename,fonts.parent/'ClientTW')
+    config['fonts'][0].update(file=filename,scale=percent/100)
     fonts.write_text(json.dumps(config,indent=2),'utf8')
     for f in ('LICENSE.md','changelog.txt','help.txt'):copy(SOURCE/f,DIST/f)
     copy(I18N/'LICENSE.md',DIST/'LICENSE-i18n.md')
     (DIST/'manifest.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<PoBVersion><Version number="{version}" branch="master" platform="win32" /></PoBVersion>\n','utf8')
     sync(Path(os.environ.get('TW_DICT',HERE/'compiled')),DIST/'ClientTW')
+    copy(HERE/'Transparent.lua',DIST/'Modules/Transparent.lua')
     copy(HERE/'ClientTW.lua',DIST/'Modules/ClientTW.lua')
     # PoEAPI opens this file relative to the application directory on sign-in.
-    copy(SRC/'LaunchServer.lua',DIST/'LaunchServer.lua')
+    (DIST/'LaunchServer.lua').write_text(localize_auth((SRC/'LaunchServer.lua').read_text('utf8')),'utf8',newline='\n')
     if 'TW_DIST' not in os.environ:(DIST/'Builds').mkdir(exist_ok=True)
     # Patch source files in the portable copy only. Never edit Data or TreeData.
     for path in [SRC/'Launch.lua',SRC/'GameVersions.lua',*(SRC/'Classes').rglob('*.lua'),*(SRC/'Modules').rglob('*.lua')]:
@@ -93,6 +121,9 @@ end
         end''')
             replace('rowStart = rowStart + rowLength + 1','rowStart = rowStart + rowLength + (line:find("[\\194-\\244]") and 0 or 1)')
         if n=='PassiveTreeView':
+            replace('escapeGGGString(popup.description)','escapeGGGString(ClientTW.keyword(anchor.id,popup.description))')
+            replace('.. popup.name)', '.. ClientTW.keywordName(anchor.id,popup.name))')
+            replace('..node.flavourText,','..ClientTW.story(node.flavourText),')
             replace('local nodeName = node.dn','local nodeName = ClientTW.node(node)')
             replace('"^xF8E6CA" .. node.dn','"^xF8E6CA" .. nodeName')
             replace('PCall(search, node.dn:lower(),','PCall(search, ClientTW.alias(node.dn,ClientTW.node(node)):lower(),')
@@ -107,9 +138,17 @@ end
             replace('self.gems[gemId].name:lower() == self.buf:lower()', '(self.gems[gemId].name:lower() == self.buf:lower() or ClientTW.gem(self.gems[gemId]):lower() == self.buf:lower())')
             replace('gemData and gemData.name or "<No matches>"','gemData and ClientTW.gem(gemData) or "<No matches>"')
             replace('self.skillsTab = skillsTab','self.skillsTab = skillsTab\n\tself.inactiveText = function(s) return ClientTW.tables.skill[s] and ClientTW.enabled and ClientTW.tables.skill[s] or ClientTW.text(s) end')
+        if n=='ConfigTab':
+            replace('self.controls.addModBtn = new("ButtonControl")',
+                    'self.controls.titleEdit.clientDefaultTitle = true\n\tself.controls.addModBtn = new("ButtonControl")')
         if n=='GemTooltip':
+            for field,helper in [('tagString','tags'),('gemType','tags'),('weaponRequirements','weapons')]:
+                replace('.. gemInstance.gemData.'+field+',','.. ClientTW.'+helper+'(gemInstance.gemData.'+field+'),')
+            replace('ipairs(grantedEffect.flavourText)','ipairs(ClientTW.story(grantedEffect.flavourText))')
             replace('.. gemInstance.gemData.name, "FONTIN SC"', '.. ClientTW.gem(gemInstance.gemData), "FONTIN SC"')
         if n=='ItemsTab':
+            replace('control.newVariantVisible = false','control.clientVariant = true; control.newVariantVisible = false')
+            replace('self.controls.displayItemBaseVariant.list = item.baseList','self.controls.displayItemBaseVariant.clientVariant = true; self.controls.displayItemBaseVariant.list = item.baseList')
             replace('text = entry.text,','text = entry.text, clientID = entry.id,')
             replace('flavourText = flavour.text or flavour','flavourText = ClientTW.lore(flavour.clientID,flavour.text or flavour)')
             replace('typeStr = itemOrigin .. " " .. typeStr','typeStr = ClientTW.itemType(itemOrigin,typeStr)')
@@ -135,8 +174,11 @@ end
     local searchInfo = { ranges = {}, matches = true }''')
             replace('self.searchTerm = self.searchTerm:sub(1, -2)','self.searchTerm = self.searchTerm:gsub("[^\\128-\\191][\\128-\\191]*$", "")')
         if n=='DropDownControl':
-            replace('local strippedLabel = StripEscapes(label)','local strippedLabel = StripEscapes(ClientTW.text(label))\n\t\tif strippedLabel ~= StripEscapes(label) and not self.searchTerm:find("[\\194-\\244]") then return end')
+            replace('selLabel or ""','(self.clientVariant and ClientTW.variant(selLabel) or selLabel) or ""')
+            replace('DrawString(0, y, "LEFT", lineHeight, "VAR", label)','DrawString(0, y, "LEFT", lineHeight, "VAR", self.clientVariant and ClientTW.variant(label) or label)')
+            replace('local strippedLabel = StripEscapes(label)','local strippedLabel = StripEscapes(self.clientVariant and ClientTW.variant(label) or ClientTW.text(label))\n\t\tif strippedLabel ~= StripEscapes(label) and not self.searchTerm:find("[\\194-\\244]") then return end')
         if n=='EditControl':
+            replace('textHeight, self.font, self.buf)', 'textHeight, self.font, (self.clientDefaultTitle and self.buf == "Default") and ClientTW.text(self.buf) or self.buf)')
             # Keep user text, offsets and clipboard edits in the original language.
             s='\n'.join(line.replace('DrawStringWidth(','ClientTW.rawWidth(').replace('DrawString(','ClientTW.rawDraw(') if 'self.prompt' not in line and 'self.placeholder' not in line and 'inactiveText' not in line else line for line in s.split('\n'))
             replace('self.buf = self.buf:sub(1, self.caret - 1 - len) .. self.buf:sub(self.caret)','''while self.caret-len>1 and self.buf:byte(self.caret-len)>=128 and self.buf:byte(self.caret-len)<192 do len=len+1 end

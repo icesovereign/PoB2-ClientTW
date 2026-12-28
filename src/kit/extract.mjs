@@ -55,6 +55,10 @@ for(const file of data){
   if(!/^data\/balance\/(?:traditional chinese\/)?[\w.-]+\.datc64$|^data\/statdescriptions\/[\w./-]+\.csd$/.test(file) || file.includes('..')) continue;
   wanted.set(Buffer.from(murmur64a(file)).readBigUInt64LE(),file);
 }
+// Optional local-only CJK face. Never included in translation snapshots.
+const face='art/2dart/fonts/notosanscjktc-regular.ttf';
+const faceHash=Buffer.from(murmur64a(face)).readBigUInt64LE();
+wanted.set(faceHash,face);
 const groups=new Map();
 for(let i=0;i<filesInfo.length;i+=20){
   const hash=filesInfo.readBigUInt64LE(i);
@@ -64,6 +68,7 @@ for(let i=0;i<filesInfo.length;i+=20){
   groups.get(name).push([wanted.get(hash),filesInfo.readUInt32LE(i+12),filesInfo.readUInt32LE(i+16)]);
   wanted.delete(hash);
 }
+wanted.delete(faceHash);
 console.log('bundles',groups.size,'missing',wanted.size);
 let total=0, count=0;
 for(const [name,files] of groups){

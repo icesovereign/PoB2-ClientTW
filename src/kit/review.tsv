@@ -1,0 +1,607 @@
+Armour Helmet	護甲頭盔
+Armour Gloves	護甲手套
+Armour Chest	護甲胸甲
+Armour Boots	護甲鞋子
+Evasion Helmet	閃避頭盔
+Evasion Gloves	閃避手套
+Evasion Chest	閃避胸甲
+Evasion Boots	閃避鞋子
+Energy Shield Helmet	能量護盾頭盔
+Energy Shield Gloves	能量護盾手套
+Energy Shield Chest	能量護盾胸甲
+Energy Shield Boots	能量護盾鞋子
+Physical 1H Mace	物理單手錘
+Physical 2H Mace	物理雙手錘
+Physical Wand	物理法杖
+Physical Staff	物理長杖
+Elemental 1H Mace	元素單手錘
+Elemental 2H Mace	元素雙手錘
+Elemental Wand	元素法杖
+Elemental Staff	元素長杖
+No changes from allocating this node.	配置此天賦後數值沒有變化。
+their Maximum Life as Physical Damage	其最大生命的物理傷害
+Poison you inflict with Travel Skills is Reflected to you if you	若自身的中毒層數少於指定數量，位移技能造成的中毒會反射給你
+have fewer than 5 Poisons on you	條件為身上的中毒少於 5 層
+Armour/Evasion	護甲／閃避
+Armour/Energy Shield	護甲／能量護盾
+Evasion/Energy Shield	閃避／能量護盾
+nSkills used by Overgrown Totems have:	繁茂圖騰使用的技能具有以下效果：
+Purity Aura Sceptre	淨化光環權杖
+Evasion/Energy Shield Chest	閃避／能量護盾胸甲
+Armour/Evasion Helmet	護甲／閃避頭盔
++6 Physical Crossbow	+6 物理十字弓
+Armour/Evasion Gloves	護甲／閃避手套
+Fire Staff	火焰長杖
+Movement Speed Chest	移動速度胸甲
+Armour/Energy Shield Boots	護甲／能量護盾鞋子
+Attribute Amulet	能力值項鍊
+Resistance Ring	抗性戒指
+Spirit Chest	精魂胸甲
+Chaos Wand	混沌法杖
+Radius Jewel	範圍珠寶
+Elemental Quarterstaff	元素細杖
+Armour Tower Shield	護甲塔盾
+Elemental Talisman	元素巫符
+Evasion/Energy Shield Gloves	閃避／能量護盾手套
+Physical Talisman	物理巫符
+Mana Amulet	魔力項鍊
+Fire Wand	火焰法杖
+Armour/Evasion Targe	護甲／閃避圓盾
+Evasion/Energy Shield Helmet	閃避／能量護盾頭盔
+Lightning Staff	閃電長杖
+Physical Quarterstaff	物理細杖
+Chaos Resistance Ring	混沌抗性戒指
+Armour/Energy Shield Crest Shield	護甲／能量護盾紋章盾
+Cold Staff	冰冷長杖
+Energy Shield Amulet	能量護盾項鍊
+Evasion/Energy Shield Boots	閃避／能量護盾鞋子
+Evasion Buckler	閃避輕盾
+Discipline Sceptre	紀律權杖
+Armour/Evasion Chest	護甲／閃避胸甲
+Malice Sceptre	惡意權杖
+Dexterity Amulet	敏捷項鍊
+Armour/Evasion Boots	護甲／閃避鞋子
+Spirit Amulet	精魂項鍊
+Armour/Energy Shield Gloves	護甲／能量護盾手套
+Strength Amulet	力量項鍊
+Intelligence Amulet	智慧項鍊
+Armour/Energy Shield Chest	護甲／能量護盾胸甲
+Mana Ring	魔力戒指
+Armour/Energy Shield Helmet	護甲／能量護盾頭盔
+Hulking Form Grants: • 7% increased Maximum Life • Gain 10% of Damage as Extra Physical Damage • 10% increased Area of Effect for Attacks Maximum 1 Hulking Form	壓倒性的身姿賦予：\n• 增加 7% 最大生命\n• 獲得等同於 10% 傷害的額外物理傷害\n• 增加 10% 攻擊範圍效果\n壓倒性的身姿上限為 1
+DNT-UNUSED-DELETEME Charged Sparks is a Buff that causes Spells to Trigger Sparks on use. Maximum 3 stacks.	【未使用】充能電球是使用法術時觸發電球的增益效果，最多 3 層。
+[DNT] Time Lost Jewel	【未使用】失落時光珠寶
+DNT Fill me in	【尚無說明】
+[DNT-UNUSED] Edict Declaration	【未使用】宣告敕令
+DNT-UNUSED You gain edict declaration when you disable a mod with The Towering Shadow	【未使用】使用高聳暗影停用詞綴時，獲得宣告敕令。
+[DNT-UNUSED] Moderate Glacial Affinity	【未使用】中等冰川親和
+DNT Danced with Death is a Debuff from the Dance with Death Keystone disabling Parry from guaranteeing a Heavily Stun on Enemies.	【未使用】與死共舞是來自同名關鍵天賦的減益效果，使招架無法保證對敵人造成沉重暈眩。
+DNT Hits with Parry Heavily Stun Enemies unless you have Danced with Death Gain Danced with Death when you Heavily Stun with Parry for 2 second per Monster Power Hits you take while using Parry Heavily Stun you unless you started using Parry in the past 0.5 seconds.	【未使用】若你沒有與死共舞，招架擊中會使敵人沉重暈眩。\n使用招架造成沉重暈眩時，每點怪物威力使你獲得 2 秒與死共舞。\n招架期間受到擊中會使你沉重暈眩，除非你在過去 0.5 秒內開始招架。
+DNT-UNUSED Players possessed by the Spirit Of The Fox automatically crit once every 10 seconds, have a 20% chance to avoid projectiles. Players will also periodically summon an evasion Fox that Dashes towards enemies, Dazing them.	【未使用】受到狐狸之靈附身的玩家每 10 秒必定暴擊一次，有 20% 機率避免投射物，並定期召喚一隻閃避靈狐，衝向敵人並使其目眩。
+Shocking Rift	電極裂隙
+Deals {0:+} Chaos damage per second if target has Decay	若目標受到衰敗影響，每秒造成額外混沌傷害（數值未指定）
+Supported Skills apply Grounding Rod when Electrocuting an enemy	被輔助的技能使敵人觸電時施加接地棒
+DNT-UNUSED Supported Skills Trigger the Matching Mana Flare skill when used if they have a Mana Cost and you are at Full Mana	【未使用】若被輔助的技能有魔力消耗，且你處於滿魔時，使用時會觸發對應的魔力閃焰技能
+Fire Infusion grants a Cone that applies Exposure	火焰灌注賦予會施加曝曬的錐形範圍
+Fires an additional Projectile per Darkness expended when Ambushing	伏擊期間每消耗一點黑暗，額外發射一個投射物
+Consumes Freeze on Hit to cause an icy blast Consumes Ignite on Hit to fire Projectiles	擊中時消耗冰凍引發寒冰爆炸\n擊中時消耗點燃發射投射物
+Ignites you inflict spread to other Enemies that	你造成的點燃會擴散至其他敵人，條件為
+stay within 1.5 metres for 0.5 seconds	在 1.5 公尺內停留 0.5 秒
+DNT-UNUSED Bleeding you inflict on Shocked enemies is Aggravated	【未使用】你對感電敵人造成的流血會加劇
+Ignites you inflict deal Damage 10% faster per Ignite you	近期內每次造成點燃，使你的點燃傷害加快 10%，
+have inflicted Recently, up to a maximum of 200%	最多加快 200%
+DNT-UNUSED Break Armour equal to (5-8)% of Physical Spell damage dealt	【未使用】破壞等同於造成的物理法術傷害 (5-8)% 的護甲
+Minions explode on death, dealing (8-12)% of their maximum	召喚物死亡時爆炸，造成等同其最大值 (8-12)% 的
+Essence Monsters in Map are Bloodbound	地圖中的精髓怪物受到血縛
+Strongboxes in Map summon Bloodbound Rare monsters	地圖中的保險箱召喚血縛稀有怪物
+Map contains Gorian, the Moving Earth and many packs of their brood of vermin	地圖內含移動大地．戈里安及多群害蟲後代
+Map contains Xilozoma, the Maw-Beast and many packs of beasts infused with the elements	地圖內含裂齒獸．席羅佐瑪及多群灌注元素的野獸
+Leeching Life from your Hits causes Allies in your Presence to	你擊中並偷取生命時，使你存在範圍內的友方
+also Leech the same amount of Life	也偷取相同數量的生命
+DNT-UNUSED Socketed Augments have no Effect	【未使用】插入的增幅物沒有作用
+Map contains The Sandstrider and many packs aquatic mutations	地圖內含沙行者及多群變異水生生物
+Map contains Karash, The Dune Dweller and many packs of arachnoids	地圖內含沙丘居民．卡拉許及多群蛛形生物
+Map contains Chetza, the Feathered Plague and many packs of mutated wildlife	地圖內含羽毛瘟疫．切札及多群變異野生動物
+Map contains Zekoa, the Headcrusher and many packs of brutish quadrapeds	地圖內含碎顱者．澤寇亞及多群兇猛的四足獸
+Map contains Caedron, the Hyena Lord and many packs of lesser beasts	地圖內含土狼領主．凱爾壯及多群小型野獸
+Map contains The Black Crow and many packs of bramble beasts	地圖內含黑鴉及多群荊棘野獸
+Map contains The Crimson Wildwood	地圖內含緋紅荒林
+All Extra Content in Map has a chance to be infuenced by the Sanguar	地圖中的所有額外內容都有機率受到桑古爾影響
+Summoning Circles are bent to the will of Romira	召喚法陣服從羅米拉的意志
+Map contains a Bloodbound Feeder	地圖內含一名血縛吞噬者
+Contains 2 additional Shrines to Romira	額外含有 2 座羅米拉的神殿
+Map contains 2 additional Bloodbound Rogue Exiles	地圖額外含有 2 名血縛盜賊流亡者
+Blood from slain Enemies in Map merge to summon the Sanguar	地圖中被擊殺敵人的血液匯聚並召喚桑古爾
+Spells you cast remove 100% of your maximum Life from a nearby	你施放的法術會從附近一名召喚物身上扣除等同於你最大生命 100% 的生命，
+Minion to deal (40-60)% more Damage	造成 (40-60)% 更多傷害
+DNT-UNUSED Travel Skills you use grant Stealth, no more than once every 8 seconds	【未使用】使用位移技能時獲得潛行，每 8 秒最多一次
+DNT-UNUSED Obliterated #233763	【未使用】抹滅 #233763
+Ignites inflicted with this Weapon Spread to other	此武器造成的點燃會擴散至其他
+Enemies that stay within 2 metres for 0.5 seconds	在 2 公尺內停留 0.5 秒的敵人
+DNT-UNUSED 20% chance when hitting a Rare Monster to disable one of its Modifiers	【未使用】擊中稀有怪物時有 20% 機率停用其一個詞綴
+DNT-UNUSED Gain 20% Edict Declaration when you disable a rare monster mod	【未使用】停用稀有怪物詞綴時獲得 20% 宣告敕令
+Skills which require Glory generate 10 Glory every	需要榮耀的技能每秒產生 10 點榮耀，
+second if you have used a Life Flask Recently	條件為近期內有使用生命藥劑
+DNT-UNUSED Blasphemy has no Reservation	【未使用】詛咒光環沒有保留
+Attacks that consume Blood-Soaked deal 3 to 6 Added Physical	消耗血浸的攻擊附加 3 至 6 點物理傷害，
+Damage per 10 Blood Loss on you	依你身上每 10 點失血量計算
+20% less Effect of Curses from Socketed Hex Skills	插入的咒術技能造成的詛咒效果減少 20%（更少）
+to grant an Endurance Charge when you Stun an Enemy	暈眩敵人時獲得一顆耐力球
+DNT-UNUSED Lightning Damage from Hits against Bleeding enemies Contributes to Electrocute buildup	【未使用】擊中流血敵人造成的閃電傷害會累積觸電
+(20-25)% of your current Energy Shield is added to your Armour for	將目前能量護盾的 (20-25)% 加至護甲，適用於
+Empowered Spells inflict Corrupted Blood on	受強化的法術會造成腐化之血，目標為
+Burning Enemies you kill have a (10-15)% chance to Explode, dealing a	你擊殺的燃燒敵人有 (10-15)% 機率爆炸，造成
+Burning Enemies you kill have a (16-20)% chance to Explode, dealing a	你擊殺的燃燒敵人有 (16-20)% 機率爆炸，造成
+Uses Lua pattern matching for complex searches. Prefix your search with "oil:" to search by anoint recipe. To search for multiple terms: (increased.fire.damage|increased.area.of.effect|etc)	可使用 Lua 模式進行複雜搜尋。在開頭輸入「oil:」可依塗油配方搜尋。搜尋多個條件的範例為 (increased.fire.damage|increased.area.of.effect|etc)。
+.build files in the save folder	儲存資料夾中的 .build 檔案
+Which passive tree to export	選擇要匯出的天賦樹
+This is for party play, to export support character, it enables the exporting of auras, curses and modifiers to the enemy	組隊時可用此選項匯出輔助角色的光環、詛咒及作用於敵人的詞綴。
+Which item set to export	選擇要匯出的裝備組合
+For items without a note, generate a note that contains the current mods, item name and item base	為沒有備註的物品產生備註，列出目前的詞綴、物品名稱與基底。
+Which skill set to export	選擇要匯出的技能組合
+Show stats for the minion instead of the player.	顯示召喚物的數值。
+Show only rows that differ between both builds. Disable to include unchanged rows.	只顯示兩個配置之間有差異的項目。關閉後也會顯示相同的項目。
+Include items from compared build	納入比較配置的物品
+Include skill gem groups unique to compared build	納入比較配置獨有的技能寶石群組
+Copy Config from Compare Build	從比較配置複製設定
+Include config option differences from compared build	納入比較配置的設定差異
+Include support gems from compared build's active skill	納入比較配置主動技能的輔助寶石
+Include passive tree nodes from compared build	納入比較配置的天賦節點
+Removes the effects of the supports, without removing the data Use "rebuild all" to apply the effects again	保留輔助資料並移除其效果。使用「全部重建」即可重新套用。
+This shows the advanced info like what stats each aura/curse etc are adding, as well as enables the ability to edit them without a re-export Do not edit any boxes unless you know what you are doing, use copy/paste or import instead	顯示各光環、詛咒等提供的詳細數值，可直接編輯，無須重新匯出。若不熟悉這些欄位，請使用複製貼上或匯入功能。
+Destination for Import/clear Currently Links Skills do not export	選擇要匯入或清除的目標。目前無法匯出連結技能。
+Withered applies 5% increased Damage over Time taken per stack to the enemy, up to 10 stacks.	敵人每層凋零增加 5% 承受的持續傷害，最多 10 層。
+Cruelty is a buff provided by Cruelty Support which grants up to 40% more damage over time to the skills it supports.	殘酷輔助提供殘酷增益效果，使被輔助的技能最多造成 40% 更多持續傷害。
+Cyclone has overlapped an Elemental Ground Surface and taken on its Element.	旋風斬已接觸元素地面並獲得該元素。
+While ensnared, enemies take increased Projectile Damage from Attack Hits Ensnared enemies always count as moving, and have less movement speed while trying to break the snare.	被誘捕的敵人受到攻擊擊中時，承受的投射物傷害增加。這些敵人一律視為正在移動，嘗試掙脫時移動速度降低。
+Sets the maximum Life of the Skeleton that is being targeted.	設定目標骷髏的最大生命。
+Players need a minimum of 2 Life to enter Demon Form, so you cannot use it with Chaos Inoculation	進入惡魔變身至少需要 2 點生命，因此無法與異靈之體並用。
+You will automatically be considered to be on Low Energy Shield if you have at least 50% ES reserved, but you can use this option to force it if necessary.	保留至少 50% 能量護盾時會自動視為低能量護盾。必要時可強制啟用。
+Used in calculations for Silks of Veneration and The Mutable Star. Overflowed Energy Shield is allowed, up to 150%.	用於計算敬重絲綢與多變之星。能量護盾可溢出，最多 150%。
+Eye of Winter has passed over Cold Ground Effect or Orb.	凜冬之眼已通過冰冷地面效果或球體。
+Eye of Winter has passed over Fire Ground Effect or Orb.	凜冬之眼已通過火焰地面效果或球體。
+Scorched enemies have lowered elemental resistances, up to -30%. This option will also allow you to input the effect of Scorched.	焦灼使敵人的元素抗性最多降低 30%。啟用後可輸入焦灼效果。
+Controls how the cooldown for skills is calculated: Base: The cooldown is calculated with normal behavior. Average: The cooldown is adjusted to reflect the average time between uses, factoring in effects such as a chance to not consume a cooldown.	設定技能冷卻時間的計算方式。\n基礎：採用一般冷卻時間。\n平均：計入有機率不消耗冷卻次數等效果，算出兩次使用之間的平均時間。
+Controls how modifiers which choose a random element will function. Average: Modifiers will grant one third of their value to Fire, Cold, and Lightning simultaneously Fire / Cold / Lightning: Modifiers will grant their full value as the specified element If a modifier chooses between just two elements, the full value can only be given as those two elements.	設定隨機選擇元素的詞綴。\n平均：火焰、冰冷與閃電各獲得三分之一的數值。\n火焰／冰冷／閃電：指定元素獲得完整數值。若詞綴僅能在兩種元素間選擇，就只能向其中一種分配完整數值。
+This also implies that the enemy is Scorched.	同時視為敵人已焦灼。
+Controls how Life regeneration is calculated: Minimum: does not include burst regen Average: includes burst regen, averaged based on uptime Burst: includes full burst regen	設定生命回復的計算方式。\n最低：略過短暫回復。\n平均：依生效時間比例計入短暫回復。\n爆發：完整計入短暫回復。
+Controls how resource on hit/kill is calculated: Minimum: does not include chances Average: includes chance gains, averaged based on uptime Maximum: treats all chances as certain	設定擊中或擊殺時資源獲取量的計算方式。\n最低：略過機率性獲取。\n平均：依生效比例取平均。\n最高：視為所有機率皆為 100%。
+This option prevents EE from being reset by the hit damage of your main skill.	避免主技能的擊中傷害重設元素之相。
+Greater Harbinger of Time Slipstream buff grants: 10% increased Action Speed Buff affects the player and allies Buff has a base duration of 8s with a 10s Cooldown	高階時間神諭的時間洪流增益使你與友方增加 10% 行動速度，基礎持續時間為 8 秒，冷卻時間為 10 秒。
+Sets the EHP calc to pretend its unlucky and reduce the effects of random events such as Block/Spell Block Chance Dodge/Spell Dodge Chance Spell Suppression Chance Avoidance Chance	計算有效生命時採用不幸結果，降低攻擊與法術格擋、攻擊與法術躲避、法術壓抑及避免傷害等機率性效果的影響。
+Sets the EHP calc to not apply gain on block and suppress effects	計算有效生命時，略過格擋和壓抑時獲得的效果。
+Controls how ancestrally boosted attacks are calculated: Average: Averages out Boost usage with cast time, attack speed and cooldown. Max Hit: Shows maximum hit for lining up all sources of ancestral boost.	設定先祖強化攻擊的計算方式。\n平均：依施放時間、攻擊速度與冷卻時間計算平均強化效果。\n最大擊中：顯示所有先祖強化同步生效的最大單次傷害。
+Herald of Ash's base Burning damage is equal to 25% of Overkill damage.	灰燼之捷的基礎燃燒傷害等同於過量擊殺傷害的 25%。
+This also implies that the enemy is Chilled.	同時視為敵人已冰緩。
+Hits against Brittle enemies have up to +6% Critical Strike Chance. This option will also allow you to input the effect of Brittle.	擊中易碎的敵人時，暴擊率最多 +6%。啟用後可輸入易碎效果。
+This effect will only be applied while you can inflict Brittle.	僅在你能施加易碎時套用此效果。
+If you have a guaranteed source of Shock, the strongest one will apply instead unless this option would apply a stronger Shock.	若有必定造成感電的來源，會在該來源與此處設定的感電效果中取最強者。
+Amount of stacks of Shock applied to the enemy.	施加於敵人的感電層數。
+This also implies that the enemy is Shocked.	同時視為敵人已感電。
+Sapped enemies deal less damage, up to 20%.	殘喘使敵人造成的傷害最多降低 20%。
+If you have a guaranteed source of Sap, the strongest one will apply instead unless this option would apply a stronger Sap.	若有必定造成殘喘的來源，會在該來源與此處設定的殘喘效果中取最強者。
+Ignores values outside the 0-100 range, defaults to 100% if not specified. A more realistic value would be to match your Arcane Cloak spend %.	略過 0 至 100 以外的數值。未指定時預設為 100%。建議填入秘能披風實際消耗的魔力百分比。
+This also implies that the enemy is Sapped.	同時視為敵人已殘喘。
+Seconds since last reset. Stoicism I: 1%/s (full 20s). Stoicism II: 2%/s (full 10s).	自上次重設起經過的秒數。堅忍 I 每秒 1%（20 秒達上限），堅忍 II 每秒 2%（10 秒達上限）。
+This applies -30% Fire Resistance to the enemy.	使敵人火焰抗性 -30%。
+This applies -30% Cold Resistance to the enemy.	使敵人冰冷抗性 -30%。
+Parried enemies cannot Evade Attacks and take 50% more Attack Damage.	被招架的敵人無法閃避攻擊，且承受 50% 更多攻擊傷害。
+This applies -30% Lightning Resistance to the enemy.	使敵人閃電抗性 -30%。
+Affects the DPS of Perforate in Blood Stance. Maximum is limited by the number of Spikes of Perforate.	影響血姿態下裂地刺穿的每秒傷害。上限為裂地刺穿的尖刺數量。
+Hits against Critically Weak enemies gain up to +10% to Total Critical Hit Chance. Critical Weakness lasts 8 seconds by default.	擊中受到暴擊弱點的敵人時，總暴擊率最多 +10%。暴擊弱點預設持續 8 秒。
+Enables additional damage given to Lingering Blades The exact weapon is unknown but should be similar to Glass Shank	啟用殘留之刃的附加傷害。實際武器未知，推測接近玻璃利片。
+Sets the number of enemies affected by Siphoning Trap.	設定受虹吸陷阱影響的敵人數量。
+Sets the number of active Spectral Wolves. The maximum number of Spectral Wolves is 10.	設定作用中的幽狼數量，上限為 10 隻。
+Sets the number of active Spiraling Conspiracy. The maximum number of Spiraling Conspiracy is 30.	設定作用中的螺旋陰謀數量，上限為 30。
+Steel Wards are gained from using Shattering Steel of Ammunition with at least 2 Steel Shards. You can have up to 6 Steel Wards, and each grants +8% chance to Block Projectile Attack Damage.	至少有 2 枚鋼鐵碎片時使用碎裂鋼之彈藥，可獲得鋼鐵守護。最多 6 層，每層 +8% 格擋投射物攻擊傷害機率。
+Override to the percent chance for the secondary projectiles to hit, default of 60% or 80% with helm enchant. (20% per secondary projectile)	覆寫次要投射物的命中機率。預設 60%，有頭盔附魔時為 80%（每個次要投射物 20%）。
+The number of seconds grenades have been stationary, which is used to determine the damage bonus from Adhesive Grenades.	擲彈靜止的秒數，用來計算黏性擲彈的傷害加成。
+When enabled, the mana spent by Arcane Cloak used at full mana will be added to the value provided in # of Mana spent Recently.	啟用時，將滿魔施放秘能披風所消耗的魔力加至「近期內消耗的魔力」。
+Sacrifice 5% Energy Shield when you cast a Spell to give that Spell 30% more Damage.	施放法術時獻祭 5% 能量護盾，使該法術造成 30% 更多傷害。
+Offerings created by culling enemies gain 1% increased effect per Power. Unique enemies always have 20 Power.	撲殺敵人產生的奉獻物每點威力增加 1% 效果。傳奇敵人的威力固定為 20。
+This overrides the default enemy level used to estimate your hit, evade chance, and damage reduction. The maximum level for normal enemies and all bosses is 85. The default level of normal enemies and bosses scales with player level unless manually set. The default and minimum level for pinnacle bosses and uber pinnacle bosses is 82.	覆寫估算命中率、閃避率與傷害減免時使用的敵人等級。一般敵人與所有首領最高 85 級。未指定時，一般敵人與首領隨玩家等級調整。巔峰首領與終極巔峰首領預設及最低等級為 82 級。
+10 units equals 1 metre Player and Minion Attacks incur an Accuracy penalty based on distance from the origin of the damage to the target, with no penalty for targets within 2 metres and up to 90% less Accuracy for targets further than 12 metres away-	10 單位等於 1 公尺。玩家與召喚物攻擊的命中值會依傷害來源至目標的距離受罰。2 公尺內無懲罰，超過 12 公尺時最多減少 90% 命中值。
+Bloodwell grants 1% of Damage as Extra Physical Damage per 10 Flask charges consumed. If not specified, the Flask is assumed to be used at maximum charges.	鮮血之井每消耗 10 點藥劑充能，獲得等同於 1% 傷害的額外物理傷害。未指定時假設使用滿充能的藥劑。
+This is automatically enabled if you have a charm active, but you can use this option to force it if necessary.	有護符生效時會自動啟用，必要時可強制啟用。
+You will automatically be considered to have Summoned a Totem Recently if your main skill is a Totem, but you can use this option to force it if necessary.	主技能為圖騰時，自動視為近期內召喚過圖騰。必要時可強制啟用。
+In addition to allowing any 'while on Consecrated Ground' modifiers to apply, Consecrated Ground grants 5% Life Regeneration to players and allies.	奉獻地面會使「在奉獻地面上時」的詞綴生效，並賦予玩家與友方 5% 生命回復。
+Allies on your Fungal Ground gain +25% Chaos Resistance.	在你的毒菌地面上的友方 +25% 混沌抗性。
+This also implies that you are Burning.	同時視為你正在燃燒。
+This also implies that you are Ignited.	同時視為你已被點燃。
+This also implies that you are Chilled.	同時視為你已冰緩。
+This also implies that you are Shocked.	同時視為你已感電。
+Power determines how strong your Warcry buffs will be, and is based on the total strength of nearby enemies. Power is assumed to be 20 if your target is a Boss, but you can override it here if necessary. Each Normal enemy grants 1 Power Each Magic enemy grants 2 Power Each Rare enemy grants 10 Power Each Unique enemy grants 20 Power	威力取決於附近敵人的總強度，會影響戰吼增益效果。目標為首領時預設 20，可在此覆寫。普通、魔法、稀有及傳奇敵人分別提供 1、2、10、20 點威力。
+Your Absolution Skill Damage will not be scaled with Count setting. By default it multiplies both minion count and skill hit count which leads to incorrect Total DPS calculation since Absolution cannot inherently shotgun. Do not enable if you use Spell Totem support, Spell Cascade support or similar supports	赦罪的技能傷害不受次數設定影響。預設會將召喚物數量與擊中次數相乘，但赦罪本身無法重複擊中同一目標，會導致總傷害計算錯誤。使用法術圖騰、秘能爆發或類似輔助時請勿啟用。
+Molten Shell reflects damage to the enemy, based on the amount of damage it has mitigated.	熔岩護盾依減免的傷害量反射傷害給敵人。
+Configure the radius of an enemy hitbox which is used in calculating some area multi-hitting (shotgunning) effects. Small sets the radius to 2. Most monsters and the players' character are this size. Medium sets the radius to 3. This is the size of most humanoid bosses (i.e. The Maven; The Shaper; Izaro) Large sets the radius to 5. This is the size of some larger bosses (i.e. King Kaom; Vaal Oversoul) Huge sets the radius to 11. This is the size of some of the largest bosses (i.e. Nucleus of the Maven; Tsoagoth, The Brine King)	設定敵人碰撞範圍半徑，用於計算範圍重疊造成的多次擊中。\n小（2）：多數怪物及玩家。\n中（3）：多數人形首領，如釋界、塑界者與伊澤洛。\n大（5）：較大型首領，如岡姆王與瓦爾超靈。\n特大（11）：體型最大的首領，如釋界之核與海洋王。
+The total life of your Totems (excluding Vaal Rejuvenation Totem) that can be taken before yours (used by totem mastery)	可優先代你承受傷害的圖騰總生命，不含瓦爾．回春圖騰。用於圖騰專精。
+The total life of your Vaal Rejuvenation Totems that can be taken before yours	可優先代你承受傷害的瓦爾．回春圖騰總生命。
+You will automatically be considered to have Hit Recently if your main skill Hits and is self-cast, but you can use this option to force it if necessary.	主技能由你親自施放且能擊中時，自動視為近期內有擊中。必要時可強制啟用。
+Infernal Step grants a Sacrificial Flame each time it is used.	每次使用煉獄步伐都會獲得一層獻祭之火。
+Only Critical Hits with the supported skill grant this buff.	只有使用被輔助的技能造成暴擊時，才能獲得此增益效果。
+Each Leviathan Scale grants: 4% more Armour +25% of Armour also applies to Lightning Damage Scales never expire, but one is lost each time you are Stunned. Maximum 10.	每片巨獸鱗片賦予 4% 更多護甲，且額外 25% 的護甲也套用至閃電傷害。鱗片永久存在，但每次被暈眩會失去一片，最多 10 片。
+Curses you inflict have 4% increased Magnitudes for each Dark Whisper you have. Maximum 10. Dark Whispers last for 8 seconds, and are refreshed whenever you gain more.	每層黑暗低語使你施加的詛咒幅度增加 4%，最多 10 層。持續 8 秒，獲得新層數時刷新。
+Boss's Face Broken refers to unique bosses defeated in the campaign that have a skull marker on the World Screen. Rare monster encounters with the skull marker do not count.	擊破首領數量只計入戰役中已擊敗、且在世界地圖上有骷髏標記的傳奇首領。帶有骷髏標記的稀有怪物不計入。
+Controls how the hit/ailment effect of Ruthless Support is calculated: Average: damage is based on the average application Max Effect: damage is based on maximum effect	設定無情輔助的擊中及異常狀態效果。\n平均：依平均生效比例計算。\n最大效果：依最大效果計算。
+Controls how the chance on hit to ignore enemy physical damage reduction is calculated: Minimum: never ignores unless chance is at least 100% Average: damage is based on the average application Max Effect: always ignores if you have any chance	設定擊中時無視敵人物理傷害減免的機率。\n最低：機率達 100% 才無視。\n平均：依平均機率計算。\n最大效果：只要有機率就一律無視。
+Soul Eater grants the following, up to a base of 45 stacks: 5% increased Attack Speed 5% increased Cast Speed 1% increased character size per stack.	噬魂者基礎上限為 45 層。每層增加 5% 攻擊速度、5% 施放速度和 1% 角色體型。
+In addition to allowing any 'while you have Arcane Surge' modifiers to apply, this will enable the Arcane Surge buff itself. (Grants 15% increased Cast Speed and 20% more Mana Regeneration rate)	啟用秘能波動及其相關詞綴，增加 15% 施放速度並獲得 20% 更多魔力回復率。
+In addition to allowing any 'while your minions have Onslaught' modifiers to apply, this will enable the Onslaught buff itself. (Grants 20% increased Attack, Cast, and Movement Speed)	啟用召喚物的猛攻及相關詞綴，增加 20% 攻擊、施放與移動速度。
+This will enable the Unholy Might buff. (Grants 30% of All Damage as extra Chaos Damage)	啟用不潔之力，獲得等同於所有傷害 30% 的額外混沌傷害。
+This will enable the Unholy Might buff on your minions. (Grants 30% of All Damage as extra Chaos Damage)	使召喚物獲得不潔之力，獲得等同於所有傷害 30% 的額外混沌傷害。
+This will enable the Chaotic Might buff. (Grants 30% of Physical Damage as Extra Chaos Damage)	啟用混沌之力，獲得等同於物理傷害 30% 的額外混沌傷害。
+This will enable the Chaotic Might buff on your minions. (Grants 30% of Physical Damage as Extra Chaos Damage)	使召喚物獲得混沌之力，獲得等同於物理傷害 30% 的額外混沌傷害。
+Guard absorbs damage from Hits before your Energy Shield and Life. Enter the amount of your current Guard buff.	守護會在能量護盾與生命之前吸收擊中傷害。請輸入目前的守護值。
+You have 1% less damage taken from hits per stack of fortification: Has a default cap of 20 stacks.	每層護體使你受到的擊中傷害少 1%，預設上限 20 層。
+Tailwind grants the following, up to a base of 10 stacks: 1% increased movement speed 3% increased Skill Speed 15% increased Evasion Rating	流順之風基礎上限為 10 層。每層增加 1% 移動速度、3% 技能速度及 15% 閃避值。
+'Changing Stance' occurs by activating a Stance skill while it's toggled on	再次啟動已開啟的姿態技能即視為「切換姿態」。
+In addition to allowing any 'while Elusive' modifiers to apply, this will enable the Elusive buff itself: 15% Chance to Avoid all Damage from Hits 30% increased Movement Speed The effect of Elusive decays over time.	啟用靈巧及相關詞綴。靈巧賦予 15% 機率避免擊中的所有傷害，並增加 30% 移動速度。效果會隨時間衰減。
+If you have a guaranteed source of Elusive, the strongest one will apply. You can change this to see various buff values	若有必定獲得靈巧的來源，會套用最強的效果。可在此調整以比較不同的增益數值。
+This will enable the Divinity buff, which grants: 50% more Elemental Damage 20% less Elemental Damage taken	啟用神性增益效果，造成 50% 更多元素傷害，承受 20% 更少元素傷害。
+Base Maximum Rage is 30, and inherently grants 1% More Attack Damage per 1 Rage You lose 5 Rage every second if you have not been Hit or gained Rage in the last 4 seconds.	盛怒基礎上限為 30，每點使攻擊造成 1% 更多傷害。過去 4 秒內未被擊中且未獲得盛怒時，每秒失去 5 點盛怒。
+Sets the Minion's current Rage. Rage is capped at Minion's Maximum Rage.	設定召喚物目前的盛怒，不得超過其盛怒上限。
+Some skills and effects require a certain Combo count to use. Combo is built by successfully Striking Enemies.	部分技能與效果需達到指定連擊數才能使用。成功打擊敵人即可累積連擊。
+You will automatically be considered to be Leeching if you have 'Life Leech effects are not removed at Full Life', but you can use this option to force it if necessary.	若有「滿血時不會移除生命偷取效果」，自動視為正在偷取。必要時可強制啟用。
+This also implies that you have a Totem summoned. This will affect all 'per Summoned Totem' modifiers, even for non-Totem skills.	同時視為已召喚圖騰。影響所有「每個召喚的圖騰」詞綴，也適用於非圖騰技能。
+This is automatically enabled if you have a Life flask active, but you can use this option to force it if necessary.	生命藥劑生效時自動啟用，必要時可強制啟用。
+This is automatically enabled if you have a Mana flask active, but you can use this option to force it if necessary.	魔力藥劑生效時自動啟用，必要時可強制啟用。
+Having a Life flask active also counts as having used one in the past 8 seconds.	生命藥劑生效時，也視為過去 8 秒內使用過生命藥劑。
+Having a Mana flask active also counts as having used one in the past 8 seconds.	魔力藥劑生效時，也視為過去 8 秒內使用過魔力藥劑。
+This multiplies the damage of a given skill in pvp, for instance any with damage multiplier specific to pvp (from skill or support or item like sire of shards)	套用玩家對戰專用的技能傷害倍率。倍率可來自技能、輔助或破碎之繼承等物品。
+Controls which types of damage the EHP calculation uses: Average: uses the Average of all typed damage types (except Damage Over Time and Untyped) If a specific damage type is selected, that will be the only type used.	設定有效生命計算使用的傷害類型。平均值計入所有指定類型，持續傷害與無類型傷害除外。選取特定類型時只計算該類型。
+The percentage of the roll range the enemy hits for eg at 100% the enemy deals its maximum damage	敵人擊中傷害在浮動範圍內的位置。100% 表示造成最高傷害。
+Enemy Maximum resistance is increased by the resistance configurations This locks it at the default value	抗性設定也會提高敵人的最大抗性。啟用此選項可將上限鎖定為預設值。
+Twister has passed over Cold Ground or consumed a Cold Whirlwind.	旋風已通過冰冷地面或消耗冰冷旋風。
+The enemy will automatically be considered to be Unique if they are a Boss. Used to set base Culling Strike Threshold.	首領自動視為傳奇敵人。此設定決定基礎撲殺門檻。
+This option sets whether or not the enemy has hit you with Lightning Damage in the last 4 seconds.	設定過去 4 秒內敵人是否以閃電傷害擊中你。
+This option sets whether or not the enemy has hit you with Cold Damage in the last 4 seconds.	設定過去 4 秒內敵人是否以冰冷傷害擊中你。
+This option sets whether or not the enemy has hit you with Fire Damage in the last 4 seconds.	設定過去 4 秒內敵人是否以火焰傷害擊中你。
+This option enables the Everlasting Sacrifice buff that grants +5% to all maximum resists.	啟用永恆奉獻增益，所有最大抗性 +5%。
+Ignore the effects of things which disable items, like Bringer of Rain	略過祭禮之雨等使物品無法使用的效果。
+Each Shard grants added Physical Damage with Melee Attacks, up to the skill's maximum number of Shards.	每枚碎片為近戰攻擊附加物理傷害，最多計入該技能的碎片上限。
+Number of Purple Flames of Chayula collected (max 10).	收集的夏烏拉紫色烈焰數量，最多 10 個。
+Enemies on Profane Ground receive the following modifiers: 10% increased Effect of Curses 100% increased chance to be Critically Hit	在褻瀆地面上的敵人受到的詛咒效果增加 10%，被暴擊的機率增加 100%。
+Each stack adds +1% to Total Critical Hit Chance against the enemy, up to 10 stacks.	每層使對該敵人的總暴擊率 +1%，最多 10 層。
+Intimidate is a Debuff that inflicts 10% increased damage taken and 10% reduced damage dealt.	威嚇是一種使承受傷害增加 10%、造成傷害減少 10% 的減益效果。
+Harbinger of Time Slipstream buff grants: 10% increased Action Speed Buff affects the player, allies and enemies in a small radius Buff has a base duration of 8s with a 20s Cooldown	時間神諭的時間洪流增益增加 10% 行動速度，影響小範圍內的玩家、友方及敵人。基礎持續 8 秒，冷卻時間為 20 秒。
+This option is specific to Oni-Goroshi.	此選項僅適用於西拉氣流殺。
+Overrides the automatically calculated total Life of your damageable Companions that can be taken before yours (e.g. Starkonja's Head, Loyalty)	覆寫自動計算的可代你先承受傷害之盟友總生命，只計入可受傷的盟友，例如斯塔空加之首與忠誠。
+Vaal Molten Shell reflects damage to the enemy, based on the amount of damage it has mitigated in the last second.	瓦爾．熔岩護盾依過去一秒減免的傷害量反射傷害給敵人。
+Amount of stacks of Scorch applied to the enemy.	施加於敵人的焦灼層數。
+Whirlwind has passed over Lightning Ground.	旋風已通過閃電地面。
+Whirlwind has passed over Fire Ground.	旋風已通過火焰地面。
+Enemies are Pacified after 60% of Pacify's duration has expired	安撫持續時間經過 60% 後，敵人進入平靜狀態。
+Whirlwind has passed over Cold Ground.	旋風已通過冰冷地面。
+Enemies on your Fungal Ground have -10% to all Resistances.	在你的毒菌地面上的敵人所有抗性 -10%。
+This also implies that you have used a Skill Recently. You will automatically be considered to have used a Minion skill Recently if your main skill is a Minion skill, but you can use this option to force it if necessary.	同時視為近期內使用過技能。主技能為召喚物技能時，自動視為近期內使用過召喚物技能。必要時可強制啟用。
+While affected by Unravelling, your Chaos Damage randomly either also contributes to Freeze buildup, Ignite chance and magnitude, or Shock chance - changing which it contributes to every two seconds.	受到紛亂影響時，混沌傷害也會隨機影響冰凍累積、點燃機率與幅度，或感電機率。每兩秒更換一次。
+You will automatically be considered to have used a Skill that Requires Glory in the past 20 seconds if your main skill requires Glory or your Banner is planted, but you can use this option to force it if necessary.	主技能需要榮耀或已插下旗幟時，自動視為過去 20 秒內使用過需要榮耀的技能。必要時可強制啟用。
+Each stack of Corrosion applies -5000 to total Armour and -1000 to total Evasion Rating to the enemy. Corrosion lasts 4 seconds and refreshes the duration of existing Corrosion stacks Corrosion has no stack limit	每層腐蝕使敵人的總護甲 -5000、總閃避值 -1000。腐蝕持續 4 秒，疊加時刷新所有層數的持續時間，無上限。
+Twister has passed over Lightning Ground or consumed a Lightning Whirlwind.	旋風已通過閃電地面或消耗閃電旋風。
+Bosses' damage is monster damage scaled to an average damage of their attacks This is divided by 4.40 to represent 4 damage types + some (40% as much) chaos Fill in the exact damage numbers if more precision is needed Bosses' armour and evasion multiplier are calculated using the average of the boss type Standard Boss adds the following modifiers: +30% to enemy Elemental Resistances 90% of monster Damage of each type 400% of monster Damage total Guardian / Pinnacle Boss adds the following modifiers: +50% to enemy Elemental Resistances 150% of monster Armour 124% of monster Evasion 181% of monster Damage of each type 800% of monster Damage total 3% penetration Uber Pinnacle Boss adds the following modifiers: +50% to enemy Elemental Resistances 125% of monster Armour 116% of monster Evasion 70% less to enemy Damage taken 235% of monster Damage of each type 1000% of monster Damage total 8% penetration	首領傷害由怪物傷害換算為平均攻擊傷害，再除以 4.40，代表四種傷害及其 40% 的混沌傷害。需要精確計算時請填入實際傷害。護甲與閃避倍率取該類首領的平均值。\n一般首領：元素抗性 +30%，每類傷害 90%，總傷害 400%。\n守護者／巔峰首領：元素抗性 +50%，護甲 150%，閃避 124%，每類傷害 181%，總傷害 800%，穿透 3%。\n終極巔峰首領：元素抗性 +50%，護甲 125%，閃避 116%，承受 70% 更少傷害，每類傷害 235%，總傷害 1000%，穿透 8%。
+Enter the percentage of the Poison damage done to each pustule to scale the explosion bonuses. Maximum bonuses at 100%. Leave blank or enter 0 for no bonus.	輸入對每個膿皰造成的中毒傷害百分比，以計算爆炸加成。100% 達到上限，留空或輸入 0 則沒有加成。
+You will automatically be considered to be Channeling if your main skill is a channelled skill, but you can use this option to force it if necessary.	主技能為引導技能時，自動視為正在引導。必要時可強制啟用。
+Corpse must be the same type as the monster you're fighting. This also implies you have 'Consumed a corpse Recently'	屍體必須與正在交戰的怪物同類。同時視為近期內消耗過屍體。
+This effect will only be applied while you can inflict Scorched.	僅在你能施加焦灼時套用此效果。
+You will automatically be considered to be on Low Life if you have at least 65% Life reserved but you can use this option to force it if necessary.	保留至少 65% 生命時自動視為貧血狀態。必要時可強制啟用。
+You can be considered to be on Full Life if you have at least 100% Life left. You will automatically be considered to be on Full Life if you have Chaos Inoculation, but you can use this option to force it if necessary.	剩餘生命至少為 100% 時可視為滿血。擁有異靈之體時自動視為滿血，必要時可強制啟用。
+You will automatically be considered to be on Low Mana if you have at least 50% mana reserved, but you can use this option to force it if necessary.	保留至少 50% 魔力時自動視為低魔力。必要時可強制啟用。
+Eye of Winter has passed over Lightning Ground Effect or Orb.	凜冬之眼已通過閃電地面效果或球體。
+This option is specific to Arborix.	此選項僅適用於阿布里斯。
+This option is specific to Augyre.	此選項僅適用於相星占卜。
+This option is specific to Vulconus.	此選項僅適用於祝融鍛冶。
+This option enables Manastorm's Lightning Damage Buff. (When you cast a Spell, Sacrifice all Mana to gain Added Maximum Lightning Damage equal to 50% of Sacrificed Mana for 4 seconds)	啟用魔能暴風的閃電傷害增益。施放法術時獻祭所有魔力，獲得等同於獻祭魔力 50% 的附加最大閃電傷害，持續 4 秒。
+Glorious Madness Stacks grants: Eroding Touch: 6% inc Damage Taken per stack Paralysing Touch: 6% reduced Action Speed per stack Diluting Touch: 9% reduced Flask charges gained and 9% reduced Flask Effect per stack Wasting Touch: 9% reduced Life and Energy Shield recovery rate per stack	榮耀瘋癲每層效果如下。\n侵蝕之觸：增加 6% 承受的傷害。\n麻痺之觸：減少 6% 行動速度。\n稀釋之觸：減少 9% 獲得的藥劑充能和藥劑效果。\n消耗之觸：減少 9% 生命與能量護盾恢復率。
+In addition to allowing 'against Blinded Enemies' modifiers to apply, Blind applies the following effects. -20% Less Accuracy -20% Less Evasion	致盲使「對致盲敵人」的詞綴生效，並使目標的命中值與閃避值各降低 20%。
+This option sets the Movement Speed from Gamblesprint boots.	設定豪賭鞋子提供的移動速度。
+The enemy will automatically be considered to be Cursed if you have at least one curse enabled, but you can use this option to force it if necessary.	啟用至少一種詛咒時，自動視為敵人受到詛咒。必要時可強制啟用。
+This will enable the Fanaticism buff itself. (Grants 75% more cast speed, reduced skill cost, and increased area of effect)	啟用狂熱增益，獲得 75% 更多施放速度、減少技能消耗並增加範圍效果。
+This also implies that the enemy is Burning.	同時視為敵人正在燃燒。
+Withered applies 5% increased Damage over Time taken per stack to you, up to 10 stacks.	你每層凋零增加 5% 承受的持續傷害，最多 10 層。
+In addition to allowing any 'against Shocked Enemies' modifiers to apply, this will allow you to input the effect of the Shock applied to the enemy.	使「對感電敵人」的詞綴生效，並允許輸入施加於敵人的感電效果。
+Twister has passed over Fire Ground or consumed a Fire Whirlwind.	旋風已通過火焰地面或消耗火焰旋風。
+Does the Enemy have a higher percentage of Life remaining than the player	敵人剩餘生命百分比是否高於玩家？
+Override number of bolts reloaded in the past 4 seconds. Used to calculate damage bonus from Rapid Clip support. Assumes calculated average if no value is specified.	覆寫過去 4 秒裝填的弩箭數量，用來計算迅敏彈匣輔助的傷害加成。留空時使用算出的平均值。
+Override number of bolts reloaded in the past 8 seconds. Used to calculate damage bonus from Fresh Clip support. Assumes calculated average if no value is specified.	覆寫過去 8 秒裝填的弩箭數量，用來計算全新彈匣輔助的傷害加成。留空時使用算出的平均值。
+Some Skills scale with the Power of the enemies involved. Power is assumed to be 20, the Power of a Unique enemy, but you can override it here. Each enemy's Power is its base Power multiplied by a rarity coefficient Base Power is usually between 0.5 and 3, depending on how strong the monster is The rarity coefficient is 1, 2 or 5 for Normal, Magic or Rare enemies Unique enemies always have 20 Power The total Power of a full pack is usually also around 15 to 20, but only if you hit every monster in it.	部分技能隨敵人威力變化。預設為傳奇敵人的威力 20，可在此覆寫。威力等於基礎威力乘以稀有度係數。基礎威力通常依強度介於 0.5 至 3，普通、魔法、稀有敵人的係數分別為 1、2、5。傳奇敵人固定為 20。擊中整群怪物的每個成員時，總威力通常約為 15 至 20。
+Debilitated enemies deal 10% less damage.	虛弱的敵人造成 10% 更少傷害。
+In addition to allowing 'against Maimed Enemies' modifiers to apply, Maim applies the following effects. -30% Reduced Movement Speed -15% Reduced Evasion	癱瘓使「對癱瘓敵人」的詞綴生效，並使目標減少 30% 移動速度與 15% 閃避值。
+Dazed enemies take 50% more stun buildup for 8 seconds.	目眩的敵人承受 50% 更多暈眩累積，持續 8 秒。
+Amount of stacks of Hoarfrost applied to the enemy.	施加於敵人的白霜層數。
+Bleeding deals an extra 100% damage while the target is moving, or if the Bleeding is Aggravated	目標移動或流血已加劇時，流血造成額外 100% 傷害。
+Some Skills, Items, Support Gems and other effects can Break Armour, which lowers a target's Armour by a specified amount. If this brings the target's Armour value to 0, their Armour is Fully Broken for 12 seconds.	部分技能、物品、輔助寶石與其他效果可破壞護甲，扣除目標指定數量的護甲。降至 0 時，護甲完全破壞，持續 12 秒。
+Rupture applies more bleed damage and faster bleeds for 3 seconds, up to 3 stacks	破裂使流血造成更多傷害並加快傷害生效，持續 3 秒，最多 3 層。
+Incision applies 10% chance to Bleed the enemy, up to 10 stacks.	每層切割賦予 10% 機率使敵人流血，最多 10 層。
+Use this field to set a custom Armour Break value. If left empty or set to 0, Fully Broken Armour will be assumed. Armour cannot be broken below 0 unless stated otherwise. If so, Armour can be broken up to the inverse of its original value.	輸入自訂護甲破壞值。留空或設為 0 時視為完全破壞。除非另有說明，護甲不會低於 0。若允許降為負值，最低為原始護甲的負值。
+Pinned enemies cannot move, be moved or Evade. They are Light Stunned when they become Pinned. Pin lasts 3 seconds on enemies by default.	被釘身的敵人無法移動、被移動或閃避，受到釘身時會輕度暈眩。對敵人預設持續 3 秒。
+Number of regular Poisons converted to Necrotic Poison by Acidic Concoction. If you hit multiple enemies, use the highest number converted on a single enemy. This increases the Gas Cloud's damage and area of effect.	酸性靈藥轉換為壞死劇毒的一般中毒數量。若擊中多名敵人，請取單一敵人的最高轉換數量。此數值會增加毒氣雲的傷害與範圍效果。
+Sets the maximum life of the target corpse for Detonate Dead and similar skills. For reference, a level 70 monster has 11148 base life, and a level 80 monster has 31065.	設定屍體爆破等技能的目標屍體最大生命。例如 70 級怪物的基礎生命為 11148，80 級則為 31065。
+Decay inflicted on the enemy per second by sources Path of Building does not calculate, such as Herald of Chayula or allies. This is added to the Decay inflicted by your skills when working out how long the enemy has Decay.	輸入夏烏拉之捷或友方等 PoB 未計算的來源每秒對敵人施加的衰敗。計算敵人受到衰敗影響的時間時，會加上你的技能施加的衰敗。
+Amount of stacks of Chill applied to the enemy.	施加於敵人的冰緩層數。
+Skills that remove Decay deal their extra damage all of the time, instead of only as long as the Decay you inflict lasts. Use this for burst damage against an enemy that is already fully Decayed.	使移除衰敗的技能一律造成額外傷害，無須等待你施加的衰敗生效。適合估算對已完全衰敗敵人的爆發傷害。
+Percentage of unreserved Life you have when the skill consumes Life.	技能消耗生命時，你剩餘的未保留生命百分比。
+This also implies that the enemy is Brittle.	同時視為敵人已易碎。
+Allocating Cosmic Wounds increases the penetration to 40% (Applied on Uber) and adds 2 projectiles	配置宇宙之傷後，穿透提高至 40%（終極難度套用），並增加 2 個投射物。
+Damage Over Time skill	持續傷害技能
+The Uber variant has 10 Fire penetration (Applied on Pinnacle And Uber)	終極版本具有 10 點火焰穿透（巔峰與終極難度均套用）。
+Cannot be Evaded. Allocating Cosmic Wounds increases Damage by a further 100% (Applied on Uber) and cannot be blocked or dodged	無法閃避。配置宇宙之傷後使傷害再增加 100%（終極難度套用），且無法格擋或躲避。
+Allocating Throw the Gauntlet increases Damage by a further 100% (Applied on Uber) and causes the fireball to have 30 Fire penetration (Applied on Uber)	配置投下挑戰後，傷害再增加 100%，火球獲得 30 點火焰穿透（兩者皆於終極難度套用）。
+Spawns 8-18 waves of balls depending on which fight and which ball phase, Cannot be Blocked, Dodged, or Suppressed	依戰鬥與階段產生 8 至 18 波球體，無法格擋、躲避或壓抑。
+Allocating Insatiable Appetite causes the beam to always shock for at least 30%	配置無盡食慾後，光束必定造成至少 30% 的感電。
+Cannot be Blocked, Dodged, or Suppressed. It is three separate hits, and has a large DoT effect. Neither is taken into account here. i.e. Hits before death should be more than 3 to survive	無法格擋、躲避或壓抑。實際有三次獨立擊中及大量持續傷害，這裡皆未計入。若要存活，致死前可承受的擊中次數應超過 3。
+Earlier ones with less walls do less damage. Allocating The Perfect Storm increases Damage by a further 50% (Applied on Uber)	前期牆壁較少時傷害較低。配置完美風暴後傷害再增加 50%（終極難度套用）。
+Condition: Effective	條件：實際效果
+EnemyConfig	敵人設定
+Crit confirmation roll:	暴擊確認判定：
+Enemy Curse Limit	敵人詛咒上限
+Approximate hit chance at:	各距離的估計命中率：
+Regular Hit HeavyStun buildup	一般擊中的沉重暈眩累積
+Crit HeavyStun buildup	暴擊的沉重暈眩累積
+Average HeavyStun buildup	平均沉重暈眩累積
+Physical Heavy Stun Buildup	物理沉重暈眩累積
+Enemy Heavy Stun Buildup	敵人沉重暈眩累積
+Poise Threshold	沉著門檻
+Ward Regeneration:	真實之衛回復：
+Ward Regen Percent	真實之衛回復百分比
+Spell Dodge Chance Max	法術躲避機率上限
+rounded up to nearest server tick	無條件進位至下一個伺服器更新週期
+Such a hit would drain the following resources:	此次擊中會消耗下列資源：
+This part of the hit drains the following resources:	這部分擊中會消耗下列資源：
+Maximum hit is calculated in reverse -	可承受的最大擊中傷害採反向計算，
+from health pools, via damage reductions, to the max hit:	從可用資源經傷害減免反推可承受的最大擊中傷害：
+Chain Count Max	連鎖次數上限
+Ailment mode: Average Damage (can be changed in the Configuration tab)	異常狀態模式：平均傷害（可在設定頁變更）
+Total base DPS per Shock:	每次感電的基礎每秒總傷害：
+Enemy Shock Magnitude	敵人感電幅度
+Minimum Movement Speed while using this skill	使用此技能時的最低移動速度
+(This is the lowest movement speed you will reach while using this skill,	（這是使用此技能時可達到的最低移動速度，
+subject to acceleration and deceleration)	實際值受加速與減速影響）
+Buy similar	購買類似物品
+This is the list of items that have been added to this build. You can add items to this list by dragging them from one of the other lists, or by clicking 'Add to build' when viewing an item.	這裡會列出已加入此配置的物品。可從其他清單拖曳物品到這裡，或在檢視物品時按「加入配置」。
+Default	預設
+Shaper Beam	塑界者光束
+Sirus Meteor	賽勒斯隕石
+Cortex Ground Degen	深沉記憶地面持續傷害
+EnemyConditions	敵人狀態
+EnemyMods	敵人詞綴
+Main Hand weapon is not usable with this skill	主手武器無法使用此技能
+Regular Base	一般基底
+Help File Introduction (1)	說明文件簡介（1）
+This file contains a list of shortcuts and other misc information about PoB functionality	本文件介紹 PoB 的快速鍵和其他功能。
+While holding shift scroll bars in the help section and version history will jump to the previous/next section while scrolling	在說明或版本歷程中按住 Shift 捲動，即可跳至上一節或下一節。
+Contents (2)	目錄（2）
+1. Help File Introduction	1. 說明文件簡介
+2. Contents	2. 目錄
+4. Hotkeys	4. 快速鍵
+5. Other Notable Things	5. 其他提示
+6. Timeless Jewels	6. 永恆珠寶
+7. Loadouts	7. 配置組合
+8. Party Tab	8. 隊伍頁
+9. Skills Tab	9. 技能頁
+10. Items Tab	10. 物品頁
+11. Similar Builds Popup	11. 相似配置視窗
+Hotkeys (4)	快速鍵（4）
+General Shortcuts:	一般快速鍵
+Ctrl + V or RMB	Ctrl + V 或滑鼠右鍵
+Ctrl + W or	Ctrl + W 或
+* default of 5, some scroll bars have more or less extreme modifiers to scroll speed	＊預設為 5 倍，部分捲軸的速度倍率不同。
+and scroll bars in help section and version history will jump to the previous/next section	在說明及版本歷程中，捲軸會跳至上一節或下一節。
+Attribute Shortcuts:	能力值快速鍵
+* if allocating a line/path of un-allocated attribute nodes, all will be set to the selected attribute	＊一次配置一整條路徑時，沿途尚未配置的能力值天賦會全部設為所選能力值。
+If allocating an attribute node with LMB and no hotkey, a popup to select the attribute will show	未按快速鍵時，以滑鼠左鍵配置能力值天賦會開啟選擇視窗。
+If allocating an attribute node with RMB and no hotkey, the last used hotkey will be the selected attribute	未按快速鍵時，以滑鼠右鍵配置能力值天賦會沿用上次快速鍵選擇的能力值。
+If allocating a non-attribute node, either the last used hotkey (if no hotkey is pressed) or one of the hotkeys above	配置其他天賦時，可按上方快速鍵選擇能力值。未按鍵則沿用上次選擇，
+will allocate any attribute nodes in the path to the selected attribute	路徑中的能力值天賦會一併套用該選擇。
+When creating an item either through item creator or adding an item pressing ctrl will add it to the first slot	建立或加入物品時，按住 Ctrl 可放入第一個欄位。
+and ctrl+shift will add it to the second slot e.g. offhand for a weapon.	按住 Ctrl + Shift 可放入第二個欄位，例如武器的副手。
+Passive Tree Shortcuts:	天賦樹快速鍵
+Hold Shift	按住 Shift
+Up/Down arrow	方向鍵上／下
+Developer Use	開發者功能
+Other Notable Things (5)	其他提示（5）
+Adding ^ and then a number or hex code before text will change the colour of the text, eg ^7 will make the following text white until the next colour marker is set.	在文字前輸入 ^ 加數字或十六進位色碼即可改色。例如 ^^77 會將後續文字設為白色，直到下一個色碼為止。
+Timeless Jewels (6)	永恆珠寶（6）
+Timeless jewels modify nodes in a radius based on their seed, the same seed will apply the same changes to the same small/notable nodes so that is the number you look for. The Conqueror (name on the jewel) only affects the keystone.	永恆珠寶依種子值改變範圍內的天賦。相同種子對相同的小型與核心天賦產生相同變化。
+Path of Building has an inbuilt tool in the tree tab to search through seeds to find stats that would be good for your build.	天賦樹頁內建種子搜尋功能，可找出適合目前配置的屬性。
+Clicking the "Find Timeless Jewel" button on the bottom bar in the tree tab will open a UI that lets you:	按下天賦樹底部的「尋找永恆珠寶」即可開啟搜尋視窗。
+Select which jewel type, which jewel socket to search for, and which conqueror from that jewel	選擇珠寶類型、要搜尋的珠寶插槽及珠寶對應的征服者。
+("Any" will just use the first conqueror if you add it to build, more on that later)	若選「任意」，加入配置時會使用第一位征服者。
+The filter nodes option makes it only check nodes that are allocated when searching a jewel socket.	開啟篩選天賦時，只檢查該插槽範圍內已配置的天賦。
+Next, a node change/addition can be selected with the "search for node" dropdown,	接著，在「搜尋天賦」下拉選單選擇要變更或新增的天賦。
+The values for the stats added are controlled by primary/secondary (in the case of 2 stats from 1 node) node weights	主要與次要天賦權重決定新增屬性的數值。次要權重用於同一個天賦有兩種屬性的情況。
+If that type has already been added, then moving those sliders will change the values	已加入該類型時，移動滑桿即可變更數值。
+These values can also be edited directly in the "Desired Nodes" box	也可直接編輯「期望天賦」欄位中的數值。
+A minimum weight can be added for a node. This will filter results to only seeds with at least that much weight from those nodes.	設定天賦的最低權重後，只會列出符合最低權重的種子。
+If the minimum weight bar is at max, it will turn it into "required", this just means the node needs to show up at least once	將最低權重拉至最大值即設為必要條件，該天賦至少須出現一次。
+There are 2 different boxes these weights can be entered into, a basic one, and the "fallback" weights.	權重可填入兩個欄位，分別是期望權重與備用權重。
+If a node is in both it will only use the value from desired. The fallback weights can automatically be populated by using	同一個天賦同時出現在兩處時，以期望權重為準。若要自動填入備用權重，
+the fallback weight mode, selecting a method of determining the weights (a stat to sort by) and clicking generate.	選擇備用權重模式與排序屬性，再按「產生」。
+These can then be copied from the fallback nodes box to the desired nodes box if you want to generate a different type	若要產生另一組權重，可先將備用天賦複製至期望天賦欄位。
+eg. If you want to sort by combined dps and ehp, you generate one, copy it over and then generate the other	例如要同時依每秒傷害與有效生命排序，可先產生其中一組並複製，再產生另一組。
+Lastly is the search results box. This will list seeds from the best to the worst based on your search parameters.	搜尋結果會依設定將種子從最符合到最不符合依序排列。
+Double-clicking one will add the jewel with that seed and keystone to your build.	按兩下結果，即可將具有該種子與關鍵天賦的珠寶加入配置。
+Clicking "Copy Trade URL" will copy a few results to a trade link which can be pasted into your browser.	按「複製交易網址」會將幾筆結果合併為交易連結，可貼至瀏覽器。
+Doing this multiple times will copy later results in case the first one didn't show results.	若查無物品，再按一次即可複製下一批結果。
+If you click 1 result and shift-click another it will highlight multiple, you can then click "Copy trade URL" to search all of them	點選一筆後按住 Shift 點選另一筆，即可選取一段結果，再按「複製交易網址」一起搜尋。
+Militant Faith jewels also have the option to select the other mods on the jewel	激進的信仰珠寶還能指定珠寶上的其他詞綴。
+Advanced tricks:	進階技巧
+For Militant Faith, if you don't want any nodes to change, you can just sort by devotion. As unchanged nodes add devotion, the ones with the most devotion will be the ones with unchanged nodes	若希望激進的信仰保留原本的天賦，可依奉獻排序。未改變的天賦會提供奉獻，因此奉獻最高的結果通常保留最多天賦。
+Loadouts (7)	配置組合（7）
+Loadouts can be selected from the dropdown in the top middle of the screen. Selecting a Loadout will load all four sets at once. These are automatically registered based on one of three conditions:	在畫面上方中央的下拉選單選取配置組合，即可同時載入四套設定。符合下列三項條件之一時會自動建立組合。
+1) All four sets share the same name and colour formatting, e.g. "Leveling"	1）四套設定的名稱與顏色格式完全相同，例如「練等」。
+- If you have a set named Leveling, it will not match to other sets named Leveling	－有顏色的 ^4練等^7 與沒有顏色的練等不會配對。
+2) All four sets have the same alphanumeric identifier inside of braces { } at the end of the name, e.g. "Leveling Tree {1}", "Leveling Items {1}", "Leveling Skills {1}", "Leveling Config {1}"	2）四套設定的名稱結尾使用大括號包住相同的英數代號，例如「天賦 {1}」、「物品 {1}」、「技能 {1}」及「設定 {1}」。
+- If you would like a single set to be used in multiple Loadouts, you can put the identifiers in the braces separated by commas. For example, an Item Set could be named "Early Game {1,2}" and there could be Tree, Skill, and Config Sets with {1} and {2}, resulting in two loadouts linked to the same Item Set	－若想共用一套設定，以逗號分隔代號。例如「前期裝備 {1,2}」可同時搭配代號為 {1} 與 {2} 的天賦、技能及設定。
+- The name of the Loadout in the dropdown is based on the name of the Tree Set, identifiers are shown for clarity when using sets multiple times	－下拉選單採用天賦樹組合的名稱。共用設定時會顯示代號以供辨識。
+- These sets can have differing colour formatting so long as the identifier texts match	－只要代號相同，各套設定可用不同顏色。
+3) If there is only one set for a set type (except passive tree), e.g. "Default" config set, it will be assigned to all existing loadouts.	3）除天賦樹外，若某類設定只有一套，例如只有「預設」設定，所有組合都會共用這一套。
+The "New Loadout" option allows the user to create all four sets from a single popup for convenience.	使用「新增配置組合」即可在同一個視窗建立四套設定。
+The "Sync" option is a backup option to force the UI to update in case the user has changed this data behind the scenes.	若從外部變更資料，可按「同步」強制重新整理畫面。
+Party Tab (8)	隊伍頁（8）
+The Party tab Allows you to import support characters and have their auras and curses apply	隊伍頁可匯入輔助角色，套用其光環與詛咒。
+To import a build it must be exported with "Export support" enabled in the import/export tab and must be imported in the party tab	先在匯入／匯出頁啟用「匯出輔助角色」並匯出配置，再於隊伍頁匯入。
+You can import a specific type like aura or curse, or import to all	可只匯入光環、詛咒等特定類型，也可全部匯入。
+You can also set it to append to a section rather than replace it (curses and links are always replaced if new one has a curse/link)	也可選擇附加至現有區段。若新資料包含詛咒或連結，一律取代原有的詛咒或連結。
+This does not add the auras, curses or links into the skills tab, but they do show up on calcs tab under "aura and buff skills" as well as "curses and debuffs" respectively	光環、詛咒及連結會顯示在計算頁的「光環與增益技能」等欄位，技能頁維持原樣。
+They also show other effects they add, like when physical damage reduction is applied by an aurabot with the Guardian node	這裡也會顯示其他效果，例如守護者天賦為光環輔助角色提供的物理傷害減免。
+Auras with the highest effect will take priority	相同光環會優先套用效果最強者。
+Your curses will take priority over a support's	你的詛咒優先於輔助角色的詛咒。
+Links skills use stats from party members if they are exported	已匯出隊員數值時，連結技能會使用該數值。
+Some Enemy conditions and Modifiers may not be properly exported, please let us know if something is broken	部分敵人狀態及詞綴可能無法正確匯出。若發現異常，請回報。
+Some auras like Mines which use a stack value for their effect will not apply as their stack value is missing	部分光環依層數計算效果，例如地雷。缺少層數資料時無法套用。
+Skills Tab (9)	技能頁（9）
+The skills tab allows you to plan out the skills you will use for your character. To access this tab, click on "Skills" in the tab at the top left of the screen next to "Tree" and "Items".	技能頁可規劃角色要使用的技能。點選左上方「天賦樹」與「物品」旁的「技能」即可開啟。
+From here, you can view all of the skills in your build. There are a few different UI elements that you can use to group your skills and make DPS calculations easier.	此處會列出配置中的所有技能。將技能分組可簡化每秒傷害的計算。
+The top left window lets you view Socket Groups. Skills can be organized into Socket Groups to show which support gems are applied to certain skills. You can add a socket group by clicking New and selecting a skill from the drop-down.	左上方的插槽群組會列出技能與輔助寶石的搭配。按「新增」，再從下拉選單選擇技能即可建立群組。
+For example, you could add a socket group for Vitality and then attach Arrogance to the group as a support.	例如建立一組活力，再把傲慢輔助加入這一組。
+You can also add labels and organize your skills by type (auras, mobility, damage, etc). This is a great way to keep track of skill changes across skill sets as you level.	可依光環、移動、傷害等類型加上標籤，方便追蹤升級時各組技能的變化。
+Skill sets can be thought of as collections of socket groups. There is a select box above the socket groups window that will let you switch between them.	技能組合包含多個插槽群組，可用群組視窗上方的下拉選單切換。
+A great way to use these is to create skill sets for different level gaps, allowing you to plan out which skills you can run at certain points in your levelling progression.	依不同等級區間建立技能組合，即可規劃各階段能使用的技能。
+They are also a nice way to showcase different skill options for your build. One set could show the skills you run to maximize DPS, while another could show a better setup for survivability or maybe mapping. Click Manage next to the select box to add, remove, rename, and copy skill sets.	可分別建立傷害、生存與刷圖組合。按選單旁的「管理」，即可新增、刪除、重新命名或複製技能組合。
+If you click on a skill in one of your socket groups, a table will appear on the right showing you the details of that group. You can set which piece of gear the skills are socketed in, as well as the level of each skill, the variant, quality, and count.	點選群組中的技能，右方會顯示詳細資料。可設定插入的裝備、每個技能的等級、變體、品質及數量。
+Hovering over a skill will display a full description of that skill and toggling the "Enabled" checkbox will enable or disable that skill from your build. You can also use the "Include in Full DPS" checkbox to include or exclude that skill from the Full DPS calculation displayed on the left panel.	將滑鼠移至技能上可查看完整說明。「啟用」決定技能是否生效，「計入總傷害」決定是否納入左側的每秒總傷害。
+This can be useful for seeing how much damage you are getting from specific skills as well as specific groups of skills in your gear. You may also want to make a socket group simply for display purposes and then you can exclude that from DPS calculations.	這項功能可比較特定技能或整組技能的傷害貢獻。只供展示的群組可排除於計算之外。
+Finally, underneath the Socket Groups window is the Gem Options box. This will let you configure the level of your skills gems as well as sort them by different types of DPS. Really useful for viewing total potential damage vs damage at different levels.	群組下方的寶石選項可設定技能寶石等級，並依各類每秒傷害排序，方便比較不同等級與最高潛在傷害。
+Items Tab (10)	物品頁（10）
+The Item Tab in Path of Building allows you to plan out the gear you will use for your character. To access the Item Tab, click on the "Items" tab located at the top of the screen.	點選畫面上方的「物品」，即可規劃角色的裝備。
+From here, you can view all of the gear slots for your character, such as your weapon, chest armour, and boots. To add an item to a slot, click on the arrow button on the right side of the slot. This will bring up a list of all the items available in your build, which are visible in the "All items" window.	這裡會列出武器、胸甲、鞋子等裝備欄位。按欄位右方的箭頭，可從「所有物品」清單選擇要裝備的物品。
+If you wish to add more items, you can copy and paste items using CTRL+C (from the game or trade website) and CTRL+V into the "Shared items" window. Additionally, you can craft items using the "Craft item..." button on the top or create completely customizable items using the "Create custom..." option.	在遊戲或交易網站按 Ctrl + C 複製物品，再於「共用物品」按 Ctrl + V 貼上。也可以按「製作物品」或「建立自訂物品」自行製作。
+The item sets section located at the top of the screen can be used to save multiple sets of items and easily switch between them. You can add, remove, rename, and copy new sets using the "Manage..." button.	畫面上方的物品組合可儲存及切換多套裝備。按「管理」即可新增、刪除、重新命名或複製組合。
+If you want to search for item upgrades, you can use the "Trade for these items" button to quickly search for items that can improve your gear.	按「搜尋交易物品」可快速尋找能提升目前裝備的物品。
+Similar Builds Popup (11)	相似配置視窗（11）
+The Similar Builds Popup allows you to search for builds similar to your current character.	相似配置視窗可尋找與目前角色相近的配置。
+To access the Similar Builds Popup, click on the "Similar Builds" button located at the top of the screen.	按畫面上方的「相似配置」即可開啟。
+It will fetch the builds most similar to your character and sort them by the latest league and match score.	系統會找出最接近目前角色的配置，並依最新聯盟及相似程度排序。
+For best results, make sure to select your main item set, tree, and skills before opening the popup.	開啟視窗前，先選取主要的物品組合、天賦樹及技能組合，以提高比對準確度。
+If you are using leveling gear/tree, it will match with other leveling builds.	使用練等裝備或天賦樹時，會優先配對其他練等配置。
+Jump to tree tab	切換至天賦樹頁
+Jump to skills tab	切換至技能頁
+Jump to items tab	切換至物品頁
+Jump to calcs tab	切換至計算頁
+Jump to config tab	切換至設定頁
+Jump to notes tab	切換至筆記頁
+Jump to party tab	切換至隊伍頁
+Jump to import tab	切換至匯入頁
+Select all	全選
+Toggle stat diff display (Passive Tree tab / Items tab)	切換數值差異顯示（天賦樹頁／物品頁）
+Show find / search box (e.g. unique item / tree)	顯示搜尋欄，例如搜尋傳奇物品或天賦
+Manage Trees (Tree tab only)	管理天賦樹（僅限天賦樹頁）
+New build (in build selection menu)	新增配置（在配置選單中）
+Save build to file	將配置儲存至檔案
+Check for update	檢查更新
+Close Build (gives save prompt if unsaved)	關閉配置（尚未儲存時會提示）
+Faster text delete	快速刪除文字
+Zoom in / Out / Reset	放大／縮小／重設
+Open item/gem/etc in poe2wiki.net, or if nothing to open, opens help file	在 poe2wiki.net 查看物品、寶石等資料。沒有可查看的項目時開啟說明文件。
+Rename item, set, etc.	重新命名物品、組合等
+On an equipped item will open it on the edit menu on the right.	在已裝備的物品上使用，可在右側開啟編輯選單。
+Enable / disable gems	啟用／停用寶石
+Enable / disable gems from Full DPS	將寶石納入或排除於每秒總傷害
+Undo / Redo path respectively (in build selection menu)	分別回到上一個或下一個路徑（在配置選單中）
+While scrolling on a slider makes it 5* times faster	在滑桿上捲動時加快至 5 倍＊
+While scrolling on a slider makes it 5* times slower	在滑桿上捲動時減慢至五分之一＊
+Allocate Intelligence for an unallocated Attribute node or	將尚未配置的能力值天賦設為智慧，或
+Hotswap an allocated attribute node to Intelligence*	將已配置的能力值天賦切換為智慧＊
+Allocate Strength for an unallocated Attribute node or	將尚未配置的能力值天賦設為力量，或
+Hotswap an allocated attribute node to Strength*	將已配置的能力值天賦切換為力量＊
+Allocate Dexterity for an unallocated Attribute node or	將尚未配置的能力值天賦設為敏捷，或
+Hotswap an allocated attribute node to Dexterity*	將已配置的能力值天賦切換為敏捷＊
+Hide tooltips while held	按住時隱藏提示
+Toggle node power	切換天賦強度顯示
+Zoom in / out (hold with shift to increase the amount of zoom x 3)	放大／縮小（同時按住 Shift 可將縮放幅度提高至 3 倍）
+Zoom in on mouse cursor position	以游標位置為中心放大
+Allocate node to weapon set 1 / 2 / 3	將天賦配置至武器組合 1／2／3
+Change weapon set allocation mode	切換武器組合配置模式
+Enable "path trace mode"	啟用路徑追蹤模式
+(highlighted nodes will stay highlighted, and will be allocated when a node is clicked on the tree)	（標示的天賦會保持醒目顯示，點選樹上的天賦即可一併配置）
+Select previous/next tree respectively	分別選擇上一棵／下一棵天賦樹
+Toggle console (console supports most standard editing shortcuts)	切換主控台（支援多數標準編輯快速鍵）
+Toggle profiling	切換效能分析
+--- Fixed Bugs ---	--- 錯誤修正 ---
+--- Other changes ---	--- 其他變更 ---
+--- New to Path of Building ---	--- 新增功能 ---
+--- Fixed Crashes ---	--- 當機修正 ---
+--- User Interface ---	--- 使用者介面 ---
+--- Fixed Calculations ---	--- 計算修正 ---
+--- Fixed Behaviours ---	--- 行為修正 ---
+--- Accuracy Improvements ---	--- 準確度改善 ---
+--- 1.0 Updates ---	--- 1.0 更新 ---
+--- 0.5 Return of the Ancients ---	--- 0.5 遠古回歸 ---
+--- The Last of the Druids ---	--- 德魯伊最後的血脈 ---
+--- The Third Edict ---	--- 第三敕令 ---
+--- Mechanics ---	--- 機制 ---
+Malignant Growth ([Matching|S])	惡性生長（法術）
+Malignant Growth ([Matching|A])	惡性生長（攻擊）
+Soul Crystal:	靈魂水晶
+Soul Crystal: {0}	靈魂水晶（未指定）
+When enabled, an estimate of the offensive and defensive strength of each unallocated passive is calculated and displayed visually. Offensive power shows as red, defensive power as blue.	啟用後會估算尚未配置的天賦帶來的攻防提升，紅色代表攻擊，藍色代表防禦。
+Sets the blade count for Blade Vortex skills used by spectres. Default is 1; maximum is 5.	設定幽魂使用飛刃風暴時的刀刃數量，預設 1，上限 5。
+Delirium scales enemy 'less Damage Taken' as well as enemy 'increased Damage dealt' At 100% effect: Enemies Deal 30% Increased Damage Enemies take 80% Less Damage	譫妄會提高敵人造成的傷害並降低承受的傷害。效果達 100% 時，敵人造成的傷害增加 30%，承受 80% 更少傷害。
+This also implies that you have used a Skill Recently. You will automatically be considered to have used a Movement skill Recently if your main skill is a movement skill, but you can use this option to force it if necessary.	同時視為近期內使用過技能。主技能為移動技能時自動視為近期內使用過移動技能。必要時可強制啟用。
+Controls how Defending with Double Armour is calculated: Minimum: never Defend with Double Armour Average: Damage Reduction from Defending with Double Armour is proportional to chance Maximum: always Defend with Double Armour This setting has no effect if you have 100% chance to Defend with Double Armour.	設定以兩倍護甲防禦的計算方式。\n最低：一律不使用。\n平均：按機率計算減傷。\n最高：一律使用。\n機率為 100% 時此設定無效。
+You will automatically be considered to have a Totem if your main skill is a Totem, but you can use this option to force it if necessary.	主技能為圖騰時自動視為擁有圖騰。必要時可強制啟用。
+Rampage grants the following, up to 1000 stacks: 1% increased Movement Speed per 20 Rampage 2% increased Damage per 20 Rampage You lose Rampage if you do not get a Kill within 5 seconds.	暴走最多 1000 層。每 20 層增加 1% 移動速度和 2% 傷害。若 5 秒內沒有擊殺就會失去暴走。
+This will enable the Adrenaline buff, which grants: 100% increased Damage 25% increased Attack, Cast and Movement Speed 10% additional Physical Damage Reduction	啟用腎上腺素，增加 100% 傷害、25% 攻擊、施放與移動速度，並獲得額外 10% 物理傷害減免。
+This will enable the Alchemist's Genius buff: 20% increased Flask Charges gained 10% increased effect of Flasks	啟用煉金之才，增加 20% 獲得的藥劑充能及 10% 藥劑效果。
+This is automatically enabled if you have a flask active, but you can use this option to force it if necessary.	有藥劑生效時自動啟用，必要時可強制啟用。
+This overrides the default damage amount used to estimate your damage reduction from armour. The default is 1.5 times the enemy's base damage, which is the same value used in-game to calculate the estimate shown on the character sheet.	覆寫估算護甲減傷時使用的傷害量。預設為敵人基礎傷害的 1.5 倍，與遊戲角色面板的估算方式相同。
+Covered in Ash applies the following to the enemy: 20% increased Fire Damage taken 20% less Movement Speed	灰燼纏身使敵人承受的火焰傷害增加 20%，移動速度降低 20%。
+Unnerved enemies take 10% increased Spell Damage.	膽怯的敵人增加 10% 承受的法術傷害。
+Crushed enemies have 15% reduced Physical Damage Reduction.	粉碎的敵人物理傷害減免降低 15%。
+This also implies that you have used a Skill Recently. You will automatically be considered to have used a Vaal skill Recently if your main skill is a Vaal skill, but you can use this option to force it if necessary.	同時視為近期內使用過技能。主技能為瓦爾技能時自動視為近期內使用過瓦爾技能，必要時可強制啟用。
+Controls how the base damage for applying Ailments is calculated: Average: damage is based on the average application, including both crits and non-crits Crits Only: damage is based solely on Ailments inflicted with crits	設定施加異常狀態時的基礎傷害。\n平均：計入暴擊與非暴擊並取平均。\n僅暴擊：只計入暴擊造成的異常狀態。
+Applies mods that use `while stationary` and `per / every second while stationary`	套用「靜止時」及「每靜止一秒」的詞綴。
+This also implies that you have used a Skill Recently. You will automatically be considered to have Attacked Recently if your main skill is an attack, but you can use this option to force it if necessary.	同時視為近期內使用過技能。主技能為攻擊時自動視為近期內攻擊過，必要時可強制啟用。
+In addition to allowing any 'while you have Onslaught' modifiers to apply, this will enable the Onslaught buff itself. (Grants 20% increased Attack, Cast, and Movement Speed)	啟用猛攻及相關詞綴，增加 20% 攻擊、施放與移動速度。
+This also implies that you have used a Skill Recently. You will automatically be considered to have Cast a Spell Recently if your main skill is a spell, but you can use this option to force it if necessary.	同時視為近期內使用過技能。主技能為法術時自動視為近期內施放過法術，必要時可強制啟用。
+Covered in Frost applies the following to the enemy: 20% increased Cold Damage taken 50% less Critical Strike Chance	冰霜纏身使敵人承受的冰冷傷害增加 20%，暴擊率降低 50%。
+Base damage:	基礎傷害：
+Fire Resist Max	最大火焰抗性
+Cold Resist Max	最大冰冷抗性
+Lightning Resist Max	最大閃電抗性
+Chaos Resist Max	最大混沌抗性
+Final Physical Damage taken:	最終承受的物理傷害：
+Final Lightning Damage taken:	最終承受的閃電傷害：
+Final Cold Damage taken:	最終承受的冰冷傷害：
+Final Fire Damage taken:	最終承受的火焰傷害：
+Final Chaos Damage taken:	最終承受的混沌傷害：
+This is a list of item sets that will be shared between all of your builds. You can add sets to this list by dragging them from the build's set list.	所有配置共用此物品組合清單。從配置的組合清單拖曳至此，即可加入共用清單。
+Atziri Flameblast	阿茲里烈焰爆破
+Shaper Ball	塑界者冰球
+Shaper Slam	塑界者重擊
+Exarch Ball	灼烙總督火球
+Eater Beam	吞噬天地光束
+Maven Fireball	釋界火球
+Maven Memory Game	釋界記憶遊戲
+Loadouts:	配置組合：
+Sync	同步
+Help >>	說明 >>
+Gain Maximum Energy Shield equal to 50% of total	獲得等同於總值 50% 的最大能量護盾
+Gain 1% of Damage as Extra Damage of a random Element per	每份獲得等同於傷害 1% 的隨機元素額外傷害
+Drop Blood Ground while moving, dealing 25% of your	移動時留下鮮血地面，造成等同於你 25% 的
+FAQ (3)	常見問題（3）
+3. FAQ	3. 常見問題
+Catalyst	催化劑
+Runemastered	符文精通
+Flesh (Life)	血肉催化劑（生命）
+Neural (Mana)	神經催化劑（魔力）
+Uul-Netol's (Physical)	烏爾尼多的催化劑（物理）
+Xoph's (Fire)	索伏的催化劑（火焰）
+Tul's (Cold)	托沃的催化劑（冰冷）
+Esh's (Lightning)	艾許的催化劑（閃電）
+Chayula's (Chaos)	夏烏拉的催化劑（混沌）
+Reaver (Attack)	掠奪催化劑（攻擊）
+Sibilant (Caster)	嘶鳴催化劑（施法者）
+Skittering (Speed)	飛掠催化劑（速度）
+Adaptive (Attribute)	適性催化劑（能力值）
+Necrotic (Minion)	死靈催化劑（召喚物）
+Ctrl + LMB	Ctrl + 滑鼠左鍵
+Ctrl + RMB	Ctrl + 滑鼠右鍵
+Ctrl + Shift + LMB/RMB/MMB	Ctrl + Shift + 滑鼠左／右／中鍵
+LMB / RMB + 1 / I	滑鼠左／右鍵 + 1／I
+LMB / RMB + 2 / S	滑鼠左／右鍵 + 2／S
+LMB / RMB + 3 / D	滑鼠左／右鍵 + 3／D
+Alt + MWheel	Alt + 滑鼠滾輪
+PgUp/PgDn/MWheel	上一頁／下一頁／滾輪
+GitHub page: https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2	GitHub 專案：https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2
+You take {0:+%}% of damage from Blocked Hits while Blocking	格擋時仍承受部分被格擋擊中的傷害（百分比未指定）

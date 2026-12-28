@@ -170,7 +170,7 @@ def main():
         for d in ('Modules','Classes'):files.extend((src/d).rglob('*.lua'))
         return digest(source,files)
     game_hash='database:'+db_hash if not game else index_hash(bundle,spans)
-    state={'game':game_hash,'pob':scan(),'font':font,'kit':digest(HERE,[*HERE.glob('*.py'),*HERE.glob('*.tsv'),*HERE.glob('*.lua'),HERE/'extract.mjs',HERE/'runtime-lock.json',*(HERE/'support').glob('*.lua')]),
+    state={'game':game_hash,'pob':scan(),'font':font,'kit':digest(HERE,[*HERE.glob('*.py'),*HERE.glob('*.tsv'),HERE/'Atlas.cs',*HERE.glob('*.lua'),HERE/'extract.mjs',HERE/'runtime-lock.json',*(HERE/'support').glob('*.lua')]),
            'overrides':digest(home,[home/'overrides.tsv']),
            'legacy':digest(charm,[charm/'PoeCharm2/Data/Translate/zh-rTW'/n for n in ('GUI.csv','Z.csv')])}
     changes=[k for k,v in state.items() if old.get('state',{}).get(k)!=v]

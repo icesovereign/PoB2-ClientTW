@@ -3,7 +3,7 @@ from pathlib import Path
 import gzip,hashlib,json,re
 
 NAME='PoB2-ClientTW-Data.json.gz'
-DOMAINS=set('rare1 rare2 pattern lore origin league itemtype nodeID baseID keywordID class skill base unique tag keywords node stat desc panel client monster buff flavour world affix derived'.split())
+DOMAINS=set('rare1 rare2 pattern lore story popup origin league itemtype nodeID baseID keywordID class skill base unique tag keywords node stat desc panel client monster buff flavour world affix derived'.split())
 LIMIT=64*1024**2
 
 

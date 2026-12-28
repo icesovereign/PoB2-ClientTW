@@ -26,9 +26,9 @@ class BootstrapTests(unittest.TestCase):
         self.home=self.base/'PoB2-ClientTW'
         self.link=self.base/'PoB2-ClientTW.path'
 
-    def boot(self,*args,fail=False):
+    def boot(self,*args,fail=False,offline=True):
         log=self.path/'boot.log'
-        result=subprocess.run([self.app,'--headless','--offline','--log',log,*args],cwd=self.path,
+        result=subprocess.run([self.app,'--headless',*(['--offline'] if offline else []),'--log',log,*args],cwd=self.path,
                               timeout=30,creationflags=subprocess.CREATE_NO_WINDOW)
         body=log.read_text('utf8')
         self.assertEqual(result.returncode!=0,fail,body)
@@ -41,6 +41,37 @@ class BootstrapTests(unittest.TestCase):
         version.mkdir(parents=True)
         (version/'ready.json').write_text('{}','ascii')
         (version/build.EXE.name).write_bytes(b'never execute a test placeholder')
+
+    def test_update_interval(self):
+        # Use a signed local bundle to exercise online routing without any network calls.
+        import time
+        self.boot('--bundle',build.OUT)
+        self.ready(self.home)
+        self.boot()  # Deploy the three entry points to the simulated installation.
+        tag=(self.home/'current.txt').read_text('ascii')
+        (self.home/'versions'/tag/'clienttw.version').write_text(build.VERSION,'ascii')
+        (self.home/'paths.json').write_text('{"track":"local"}','ascii')
+        self.app=self.home/'PoB2 啟動器.exe'
+        stamp=self.home/'updates/last-check.json'
+        stamp.parent.mkdir(exist_ok=True)
+        def check(expected,*args):
+            body=self.boot('--bundle',build.OUT,*args,offline=False)
+            self.assertIn('Online '+str(expected),body)
+        check(True)
+        stamp.write_text('{bad','ascii')
+        check(True)
+        for hours in (25,-1,0,23):
+            stamp.write_text(json.dumps(dict(build=tag,version=build.VERSION,upstream='local/',
+                utcTicks=str(int((time.time()+62135596800-hours*3600)*10000000)))),'ascii')
+            check(hours>=24 or hours<0)
+        check(True,'--probe')
+        self.app=self.home/'PoB2 更新器.exe'
+        check(True)
+        self.app=self.home/'PoB2 啟動器.exe'
+        (self.home/'versions'/tag/'clienttw.version').write_text('0.0.1','ascii')
+        check(True)
+        (stamp.parent/'manual-only').touch()
+        check(False)
 
     def test_default_and_launch(self):
         self.assertIn('Worker '+build.SETUP.name,self.boot('--bundle',build.OUT))

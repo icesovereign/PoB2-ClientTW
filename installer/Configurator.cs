@@ -28,8 +28,9 @@ internal static class Configurator {
         for(int i=offset;i<offset+length;i+=4)total=unchecked(total+Word(b,i));
         return total;
     }
-    static byte[] Fit(string root,int asc){
-        var b=Feed.CheckedFile(Path.Combine(root,"runtime","SimpleGraphic","Fonts","NotoSansCJKtc-Regular.otf"),BuildInfo.FontHash,32<<20);
+    static byte[] Fit(string home,int asc,bool game){
+        var b=game ? Feed.CheckedFile(Path.Combine(home,"work/cache/art/2dart/fonts/notosanscjktc-regular.ttf"),BuildInfo.GameFontHash,32<<20)
+            : Feed.CheckedFile(Path.Combine(home,"kit/deps/i18n","runtime","SimpleGraphic","Fonts","NotoSansCJKtc-Regular.otf"),BuildInfo.FontHash,32<<20);
         int hhea=0,head=0,limit=12+16*((b[4]<<8)+b[5]);
         for(int i=12;i<limit;i+=16){
             string name=Encoding.ASCII.GetString(b,i,4);
@@ -64,11 +65,13 @@ internal static class Configurator {
                         var summary=(Map)meta["summary"];
                         var folder=Path.Combine(dir,"SimpleGraphic","Fonts");
                         int asc=Ascenders[index];
-                        var bytes=Fit(Path.Combine(home,"kit","deps","i18n"),asc);
-                        var tgf=new {fonts=new[]{new {file="ClientTW-Fallback.otf",scale=font.Value/100.0}}};
+                        bool game=summary.ContainsKey("font_file") && (string)summary["font_file"]=="ClientTW-Game.ttf";
+                        string filename=game?"ClientTW-Game.ttf":"ClientTW-Fallback.otf";
+                        var bytes=Fit(home,asc,game);
+                        var tgf=new {fonts=new[]{new {file=filename,scale=font.Value/100.0}}};
                         state["font"]=summary["font_percent"]=font.Value;
                         summary["font_ascender"]=asc;
-                        writes.Add(new KeyValuePair<string,byte[]>(Path.Combine(folder,"ClientTW-Fallback.otf"),bytes));
+                        writes.Add(new KeyValuePair<string,byte[]>(Path.Combine(folder,filename),bytes));
                         writes.Add(new KeyValuePair<string,byte[]>(Path.Combine(folder,"UnicodeFallback.tgf"),Encode(tgf)));
                         writes.Add(new KeyValuePair<string,byte[]>(ready,Encode(meta)));
                     }
@@ -126,9 +129,12 @@ internal static class Configurator {
             before.Dispose();
         };
         scale.SelectedIndex=Array.IndexOf(Sizes,size);
-        TextAt(w,"預覽僅供參考。儲存後請重新開啟 PoB2，英文大小維持原設定。",28,188,522,31,9);
-        TextAt(w,"啟動與更新",28,229,210,33,11,true);
-        var check=new CheckBox{Text="啟動前檢查 PoB2 與繁中套件更新",Left=29,Top=266,Width=500,Height=28,Checked=policy!="manual"};
+        bool gameFont=File.Exists(Path.Combine(Feed.Current(home),"SimpleGraphic/Fonts/ClientTW-Game.ttf"));
+        TextAt(w,(gameFont?"遊戲字型":"後備字型")+" · Noto Sans CJK TC。預覽僅供參考，儲存後請重開 PoB2。",28,188,522,31,9);
+        TextAt(w,"啟動與更新",28,229,170,33,11,true);
+        var last=Feed.LastCheck(home);
+        TextAt(w,last.HasValue?"上次檢查  "+last.Value.ToLocalTime().ToString("yyyy-MM-dd HH:mm"):"手動更新不受時間限制",248,229,300,33,9);
+        var check=new CheckBox{Text="啟動前檢查 PoB2 與繁中更新（每 24 小時一次）",Left=29,Top=266,Width=500,Height=28,Checked=policy!="manual"};
         var auto=new CheckBox{Text="發現更新時自動安裝並啟動，不再詢問",Left=51,Top=298,Width=479,Height=28,Checked=policy=="auto",Enabled=check.Checked};
         check.CheckedChanged+=(s,e)=>{auto.Enabled=check.Checked;if(!check.Checked)auto.Checked=false;};
         var status=TextAt(w,"變更遊戲目錄、資料庫或 PoB2 版本，請開啟「PoB2 更新器」。",28,329,521,44,9);

@@ -18,7 +18,7 @@ internal static class Launcher {
     static void Record(string msg){
         if(log!=null)File.AppendAllText(log,msg+Environment.NewLine,new UTF8Encoding(false));
     }
-    static string Changes(string dir){
+    static string Changes(string dir,bool verified){
         var changes=new List<string>();
         string stamp=Path.Combine(dir,"clienttw.version");
         if(!File.Exists(stamp)||File.ReadAllText(stamp).Trim()!=BuildInfo.Version)changes.Add("繁中套件 "+BuildInfo.Version);
@@ -36,14 +36,15 @@ internal static class Launcher {
                     if(check.Wait(4300)){
                         Record("Git "+branch+" "+check.Result.Substring(0,10));
                         if(!map.ContainsKey("commit") || check.Result!=(map["commit"] as string))changes.Add("PoB2 "+branch);
-                    }else Record("Git check timed out");
+                    }else {verified=false;Record("Git check timed out");}
                 }
             }
-        }catch(Exception ex){Record("Unable to check PoB2: "+ex.GetBaseException().Message);}
+        }catch(Exception ex){verified=false;Record("Unable to check PoB2: "+ex.GetBaseException().Message);}
+        if(verified)Feed.Remember(home,BuildInfo.Version);
         return String.Join("、",changes);
     }
     static int Worker(string name,string[] args,bool auto){
-        var cmd=auto?"--auto":"";
+        var cmd=(auto?"--auto ":"")+(args.Contains("--feed-ok")?"--feed-ok":"");
         Record("Worker "+name);
         if(silent){
             if(!args.Contains("--apply") && !args.Contains("--status") && !args.Contains("--rollback"))return 0;
@@ -70,7 +71,7 @@ internal static class Launcher {
             if(!args.Contains("--play") || args.Contains("--apply") || args.Contains("--status") || args.Contains("--rollback"))
                 return Worker(Feed.Updater,args,false);
             bool check=!args.Contains("--offline") && (Feed.CheckOnStart(home)||args.Contains("--probe"));
-            string updates=check?Changes(dir):"";
+            string updates=check?Changes(dir,args.Contains("--feed-ok")):"";
             Record("Check "+check+"; Updates "+updates);
             if(updates!=""){
                 bool auto=Feed.AutoApply(home);

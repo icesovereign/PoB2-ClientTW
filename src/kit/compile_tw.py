@@ -16,10 +16,29 @@ def emit(name,d):
 def read(name):
     with (CACHE/(name+'.jsonl')).open(encoding='utf8') as f:
         for line in f:yield json.loads(line)
+_keyword_labels={}
+def _link(m):
+    term=m[1]
+    if '|' in term:return term.rsplit('|',1)[-1]
+    # Several client strings omit the separator, e.g. [Totem圖騰].
+    return re.sub(r'^[A-Za-z]+(?=[\u3400-\u9fff])','',term)
 def clean(s):
     s=s.replace('<<support_context_attack>>','Attack' if not zh(s) else '攻擊').replace('<<support_context_spell>>','Spell' if not zh(s) else '法術')
-    s=re.sub(r'\[([^\[\]\r\n]+)\]',lambda m:m[1].split('|')[-1],s)
+    tw=zh(s)
+    s=re.sub(r'<<[a-zA-Z0-9_]+>>','',s)
+    while True:
+        s,n=re.subn(r'<[a-zA-Z_/][^<>]*>\{([^{}]*)\}',r'\1',s)
+        if not n:break
     s=re.sub(r'<[a-zA-Z_/][^<>]*>', '',s)
+    if tw:
+        s=re.sub(r'\[([A-Za-z]+)\]',lambda m:_keyword_labels.get(m[1],m[0]),s)
+    while True:
+        s,n=re.subn(r'\[([^\[\]\r\n]+)\]',_link,s)
+        if not n:break
+    if tw:
+        s=re.sub(r'\[[A-Za-z]+\|','',s)
+        s=re.sub(r'[A-Za-z]+\|([^\[\]\r\n]+)\]',r'\1',s)
+        s=s.replace('Chill持續時間','冰緩持續時間').replace('Slow強度','緩速強度')
     s=s.replace('\r','').replace('\\n','\n').replace('\\b','').replace('\ufeff','').replace('\xa0',' ').replace('\u200b','')
     s=s.replace('%%','%').replace('\\"','"')
     return s.strip()
@@ -84,7 +103,14 @@ def client_terms():
         if p==mapped[d][s]:ambiguity[d][s][z]+=1
     fields={'characters':'class','ascendancy':'class','keywordpopups':'keywords','gemtags':'tag','itemclasses':'tag','supportgemfamily':'skill','grantedeffectlabels':'skill','monstervarieties':'monster','activeskills':'skill','gemeffects':'skill','passiveskills':'node','baseitemtypes':'base','words':'unique','flavourtext':'flavour','clientstrings':'client','clientstrings2':'client','mods':'affix','buffdefinitions':'buff','alternatepassiveskills':'node','shapeshiftforms':'skill','costtypes':'tag','skillgemsforuniquestat':'skill','soulcoretypes':'tag','currencyitems':'flavour','characterpanelstats':'panel','characterpaneltabs':'panel','characterpaneldescriptionmodes':'panel','endgamemaps':'world','worldareas':'world','npcs':'world','leaguenames':'world','passivekeystonelist':'node','uniquestashtypes':'unique','skillgemsearchterms':'tag','passiveskillstatcategories':'tag'}
     variants=defaultdict(lambda:defaultdict(Counter));flags=[]
+    _keyword_labels.clear()
+    _keyword_labels.update({ident:clean(b) for n,col,ident,a,b in read('pairs')
+        if n=='keywordpopups' and col=='Name' and zh(b)})
     for n,col,id,a,b in read('pairs'):
+        if n=='keywordpopups' and col=='Description' and zh(b) and dictonly(b):
+            domains['popup'][id]=clean(b)
+        if (col=='FlavourText' or n=='flavourtext' and col=='Text') and zh(b) and dictonly(b):
+            domains['story'][key(a)]=clean(b)
         if n=='flavourtext' and col=='Text' and zh(b) and dictonly(b):
             domains['lore'][id]=clean(b)
         if n=='origin' and col=='Format' and '{0}' in b:domains['origin'][id]=clean(b)
@@ -205,6 +231,16 @@ def compile_all():
             result=render(k,vals) or first.get(full) or domains['stat'].get(full)
             if result:
                 domains['joined']['\t'.join(vals)]=result
+    for table in ('review','variants','dynamic'):
+        for line in (HERE/(table+'.tsv')).read_text('utf8').splitlines():
+            if not line or line.startswith('//'):continue
+            original,tw=line.split('\t')
+            if original in domains[table]:raise ValueError('Duplicate '+table+' key: '+original)
+            if table=='dynamic':
+                if sorted(map(int,re.findall(r'@(\d+)@',tw)))!=list(range(1,original.count('#')+1)):
+                    raise ValueError('Bad numeric template: '+original)
+                tw='~'+tw
+            domains[table][original]=tw.replace(r'\n','\n')
     # Only expose translations from PoB-related domains to the rendering hook.
     # Short generic verbs are resolved as UI labels, not as game item titles.
     for d in 'class skill base unique tag keywords node stat desc panel client monster buff flavour world'.split():
@@ -253,10 +289,11 @@ def compile_all():
         game=re.search(r'gameId = "([^"]+)"',block)
         real=game[1] if game else gid
         if real in baseID and baseID[real][0]==key(s):
-            check('gems',gid,s,baseID[real][1],'id')
-            domains['gemID'][gid]=baseID[real][1]
-            domains['skill'][s]=baseID[real][1]
-            domains['exact'][s]=baseID[real][1]
+            label=baseID[real][1]
+            # PoB can expose an unbound game parameter as a standalone gem or variant.
+            if '{0}' in label and s in domains['review']:label=domains['review'][s]
+            check('gems',gid,s,label,'id')
+            domains['gemID'][gid]=domains['skill'][s]=domains['exact'][s]=label
         else:checkkey('gems',gid,s,'skill base oldskill')
         if s in domains['skill']:
             for effect in re.findall(r'additionalGrantedEffectId\d+ = "([^"]+)"',block):
@@ -297,7 +334,7 @@ def compile_all():
         writecsv(d+'.csv',[['id','English','繁體中文','source'],*entries])
         print(d,len(entries),totals[d])
     (REPORT/'coverage.json').write_text(json.dumps(totals,indent=2),'utf8')
-    for d in 'exact lower override custom ui legacy skill gemID base unique node nodeID tag keywords keywordID stat pattern oldpattern oldstat oldskill olditem oldnode monster affix rare1 rare2 joined derived lore origin itemtype league'.split():
+    for d in 'exact lower override custom ui legacy skill gemID base unique node nodeID tag keywords keywordID stat pattern oldpattern oldstat oldskill olditem oldnode monster affix rare1 rare2 joined derived lore origin itemtype league review variants dynamic story popup'.split():
         m=domains[d]
         emit(d,m)
     print({k:len(v) for k,v in domains.items()})

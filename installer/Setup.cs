@@ -30,6 +30,7 @@ internal sealed class BuildOptions
     public bool Offline;
     public static readonly string[] Sizes = {"100", "105", "110", "115", "120"};
     public static string Base = AppDomain.CurrentDomain.BaseDirectory;
+    public static bool VerifiedFeed;
     public static bool IsSource(string dir) {
         if (String.IsNullOrWhiteSpace(dir) || !File.Exists(Path.Combine(dir,"manifest.xml"))) return false;
         var git = File.Exists(Path.Combine(dir,"src","GameVersions.lua"));
@@ -168,6 +169,7 @@ internal sealed class BuildOptions
                         process.WaitForExit();
                         if(process.ExitCode!=0)throw new IOException("建立安裝目錄內的程式失敗。請檢查寫入權限及同名檔案後重試。");
                     }
+                    if(VerifiedFeed && !Offline)Feed.Remember(Home,BuildInfo.Version);
                     log("安裝目錄已就緒。請使用 PoB2 啟動器、PoB2 配置器及 PoB2 更新器。");
                     var notice=Path.Combine(Home,"updates","notice.txt");
                     if(File.Exists(notice))File.WriteAllText(notice,"");
@@ -188,6 +190,7 @@ internal static class Setup {
     [STAThread]
     public static int Main(string[] args) {
         bool silent=args.Contains("--headless");
+        BuildOptions.VerifiedFeed=args.Contains("--feed-ok");
         StreamWriter output=null;
         try {
             if(silent && Array.IndexOf(args,"--log")>=0){
@@ -212,7 +215,7 @@ internal static class Setup {
                     case "--font":size=args[++i];break;
                     case "--track":track=args[++i];break;
                     case "--force":case "--rollback":case "--status":action=args[i];break;
-                    case "--apply":case "--offline":case "--settings":case "--headless":break;
+                    case "--feed-ok":case "--apply":case "--offline":case "--settings":case "--headless":break;
                     default:throw new ArgumentException(args[i]);
                 }
             }

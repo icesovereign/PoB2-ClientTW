@@ -1,0 +1,132 @@
+# points to node	到達此天賦需要 @1@ 點
+# point to node	到達此天賦需要 @1@ 點
+# Gold required to unallocate this node	取消配置此天賦需要 @1@ 金幣
+#% reduced Slowing Potency of Debuffs on You while you have a Totem	當你有圖騰時，減少 @1@% 作用於你的減益緩速強度
+#% increased Mana Cost Efficiency of Attacks if you've	攻擊的魔力消耗效率增加 @1@%，條件為
+used a Mana Flask in the past # seconds	在過去 @1@ 秒內使用過魔力藥劑
+#% of Damage is taken from Mana before Life if you've	承受傷害時，@1@% 的傷害先從魔力扣除，條件為
+Recovers # Life instantly	立即恢復 @1@ 生命
+Recovers # Mana instantly	立即恢復 @1@ 魔力
+#m Presence Radius (#%)	存在範圍半徑 @1@ 公尺（@2@%）
+Flask uptime: #% average, #% minimum	藥劑生效時間比例：平均 @1@%，最低 @2@%
+Each Poison affecting enemies you kill is Spread to # enemies within # metres	你擊殺的敵人身上的每個中毒會擴散至 @2@ 公尺內 @1@ 名敵人
+While Honourbound, Strikes Consume # Valour to Trigger Waves of Justice	榮譽附體期間，打擊消耗 @1@ 點勇氣觸發正義波動
+Ignites as though dealing # to # Fire damage, every # seconds	每 @3@ 秒造成點燃，如同造成 @1@ 至 @2@ 火焰傷害
+Inflict #% more Corrupted Blood per # Upfront Life Cost of Triggered Skill	觸發技能每 @2@ 點預付生命消耗，施加 @1@% 更多腐化之血
+Ignite inflicted also Breaks Armour equal to #% of Ignite damage	施加的點燃同時破壞等同於 @1@% 點燃傷害的護甲
+Consumes # Energy per # seconds of Base Skill Attack Time of Socketed Attacks to create a visage which uses that Attack	插入的攻擊每 @2@ 秒基礎技能攻擊時間消耗 @1@ 點能量，產生一個使用該攻擊的幻影
+#% chance to summon an Azmerian Swarm when you Hit a Rare or Unique target affected by an Elemental Ailment	擊中受元素異常狀態影響的稀有或傳奇目標時，有 @1@% 機率召喚阿茲莫里群落
+Swarms have #% chance to inflict # Faerie Fire on Hit	群落擊中時有 @1@% 機率施加 @2@ 層仙靈之火
+Swarms have #% increased Attack Speed per # of your Dexterity	你每有 @2@ 點敏捷，群落增加 @1@% 攻擊速度
+Socketed Skills have # metre to base radius	插入的技能基礎半徑 @1@ 公尺
+#% more Electrocute Buildup for each #% of enemy's Ailment Threshold dealt by the affected Ignite per second	受影響的點燃每秒造成相當於敵人異常狀態門檻 @2@% 的傷害，便有 @1@% 更多觸電累積
+Consumes a Fire Infusion every # seconds while Channelling to remain Infused	引導時每 @1@ 秒消耗一個火焰灌注以維持灌注狀態
+Fire Infusion grants #% more Cone Length	火焰灌注賦予 @1@% 更多錐形範圍長度
+Explosion and Ignited Ground radius are # metres	爆炸和點燃地面的半徑為 @1@ 公尺
+Gain # Guard when you Stun an Enemy Gain an additional # Guard if Heavy Stunning	暈眩一名敵人時獲得 @1@ 點守護，造成沉重暈眩時額外獲得 @2@ 點守護
+Cost: #% Energy Shield per second	消耗：每秒 @1@% 能量護盾
+Convert all trees to #_#	將所有天賦樹轉換至 @1@_@2@
+Convert to #_#	轉換至 @1@_@2@
+Set #:	組合 @1@：
+Roll #:	詞綴數值 @1@：
+Gloves Rune #:	手套符文 @1@：
+Boots Rune #:	鞋子符文 @1@：
+Helmet Rune #:	頭盔符文 @1@：
+Body Rune #:	胸甲符文 @1@：
+# Warnings	@1@ 項警告
+# Warning	@1@ 項警告
+
+Enemy physical damage reduction: #%	敵人物理傷害減免：@1@%
+#% less	@1@% 更少
+# to # (damage from weapon)	@1@ 至 @2@（武器傷害）
+= # to #	= @1@ 至 @2@
+# to # (total damage)	@1@ 至 @2@（總傷害）
+x # (effective DPS modifier)	× @1@（實際每秒傷害倍率）
+Portion of total damage: #%	占總傷害比例：@1@%
+# x (# - #) (damage from non-crits)	@1@ × (@2@ - @3@)（非暴擊傷害）
++ # x # (damage from crits)	+ @1@ × @2@（暴擊傷害）
+# (average hit)	@1@（平均擊中傷害）
+x # (chance to hit)	× @1@（命中率）
+# (average damage)	@1@（平均傷害）
+x # (attack rate)	× @1@（攻擊頻率）
+= # casts per second	= 每秒施放 @1@ 次
+= # seconds per attack	= 每次攻擊 @1@ 秒
+(# - #) (portion of damage from non-crits)	(@1@ - @2@)（非暴擊傷害占比）
+Enemy level: # (can be overridden in the Configuration tab)	敵人等級：@1@（可在設定頁覆寫）
+Enemy evasion: #	敵人閃避值：@1@
+#m: #% (current config)	@1@ 公尺：@2@%（目前設定）
+Enemy poise: #	敵人沉著：@1@
+Avg: #%	平均：@1@%
+Crit Min: #%	暴擊最低：@1@%
+Crit Max: #%	暴擊最高：@1@%
+Crit Avg: #%	暴擊平均：@1@%
+#% more	@1@% 更多
+# + # per Level	@1@ + 每級 @2@
+# per # Mana, Condition: Not No Inherent Mana Regen	@1@／每 @2@ 點魔力，條件：未停用固有魔力回復
+Average enemy accuracy: #	敵人平均命中值：@1@
+Approximate evade chance: #%	估計閃避率：@1@%
+Approximate deflect chance: #%	估計偏斜機率：@1@%
+= # (effective movement speed modifier)	= @1@（實際移動速度倍率）
+# (base from Life)	@1@（來自生命的基礎值）
+#% (stun multiplier)	@1@%（暈眩倍率）
+* # (effective enemy stun damage)	× @1@（敵人實際暈眩傷害）
+from Default: #	來自預設值：@1@
+* # (modifiers to enemy damage)	× @1@（敵人傷害修正）
+* # (enemy crit effect)	× @1@（敵人暴擊效果）
++ Enemy Pen: #	+ 敵人穿透：@1@
+= # (Negative resistance unaffected by penetration)	= @1@（負抗性不受穿透影響）
+# Life (# remaining)	@1@ 生命（剩餘 @2@）
+# Overkill damage	@1@ 過量擊殺傷害
+# incoming damage	@1@ 傳入傷害
+x # damage mult	× @1@ 傷害倍率
+x # enemy attack/cast time	× @1@ 敵人攻擊／施放時間
+= # seconds (total time it would take to die)	= @1@ 秒（致死所需總時間）
+# (used pool)	@1@（使用的資源）
+= # maximum survivable enemy damage	= @1@ 可承受的敵人最大傷害
+#% as Physical	@1@% 視為物理
+/ # (modifiers to damage taken)	÷ @1@（承受傷害修正）
+#% as Lightning	@1@% 視為閃電
+#% as Cold	@1@% 視為冰冷
+#% as Fire	@1@% 視為火焰
+#% as Chaos	@1@% 視為混沌
+Enemy resistance: #%	敵人抗性：@1@%
+# to # (damage from skill)	@1@ 至 @2@（技能傷害）
+x # (cast rate)	× @1@（施放頻率）
+# (level from gem)	@1@（寶石等級）
+# (quality from gem)	@1@（寶石品質）
+# (base mana cost)	@1@（基礎魔力消耗）
+= # per second	= 每秒 @1@
+# (source damage from non-crits)	@1@（非暴擊的來源傷害）
+x # (portion of instances created by non-crits)	× @1@（非暴擊產生的效果占比）
+# (source damage from crits)	@1@（暴擊的來源傷害）
+x # (portion of instances created by crits)	× @1@（暴擊產生的效果占比）
+# (Pinnacle)	@1@（巔峰）
+#% (minimum)	@1@%（最低）
+#% increased	增加 @1@%
+Chance on Non-crit: #%	非暴擊機率：@1@%
+Chance on Crit: #%	暴擊時機率：@1@%
+# x (# - #) (chance from non-crits)	@1@ × (@2@ - @3@)（非暴擊提供的機率）
++ # x # (chance from crits)	+ @1@ × @2@（暴擊提供的機率）
+#% (movement speed penalty from using skill)	@1@%（使用技能的移動速度懲罰）
+x #) (increased/reduced penalty)	× @1@)（增加／減少懲罰）
+x #) (more/less penalty)	× @1@)（更多／更少懲罰）
+= #% (movement speed penalty)	= @1@%（移動速度懲罰）
+#% - #% (# - movement speed penalty)	@1@% - @2@%（@3@ - 移動速度懲罰）
+= #% (movement speed while casting)	= @1@%（施放時移動速度）
+x # (physical damage reduction)	× @1@（物理傷害減免）
+= #% (crit chance)	= @1@%（暴擊率）
++ [ (# x #) (portion of damage from crits)	+ [ (@1@ × @2@)（暴擊傷害占比）
+# (chance for block to fail)	@1@（格擋失敗機率）
+x # (block effect)	× @1@（格擋效果）
+= #% (of damage taken from an Average hit)	= @1@%（平均擊中承受的傷害比例）
+= #% (chance to be hit by an Average hit)	= @1@%（平均被擊中機率）
+# (Number of mitigated hits)	@1@（減傷後承受的擊中次數）
+/ # (Chance to even be hit)	÷ @1@（被擊中機率）
+= # (total average number of hits you can take)	= @1@（平均可承受的擊中總次數）
+# (total average number of hits you can take)	@1@（平均可承受的擊中總次數）
+x # (total incoming damage)	× @1@（傳入總傷害）
+= # (total damage you can take)	= @1@（可承受總傷害）
+x # (resistance)	× @1@（抗性）
+Non-bypassed Energy Shield: #	未被繞過的能量護盾：@1@
+Dot Damage Taken modifier: #	承受持續傷害倍率：@1@
+Total Effective Dot Pool: #	可承受的持續傷害總量：@1@

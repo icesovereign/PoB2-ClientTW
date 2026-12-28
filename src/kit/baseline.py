@@ -5,6 +5,12 @@ from pathlib import Path
 # Fitted to bitmap ink bounds in Liberation Sans, Fontin and Vera, weighted for UI heights 12-20.
 ASCENDERS={100:1087,105:1069,110:1029,115:1015,120:975}
 MAGIC=0xB1B0AFBA
+GAME_FONT='art/2dart/fonts/notosanscjktc-regular.ttf'
+GAME_SHA256='a14b9a4025816e7a305b2ad432092140c3a1f1f66a6b0f01711f2ec1e3cff85c'
+def client_face(cache):
+    from hashlib import sha256
+    p=Path(cache)/GAME_FONT
+    if p.is_file() and p.stat().st_size<32*1024**2 and sha256(p.read_bytes()).hexdigest()==GAME_SHA256:return p
 def checksum(buf):
     if len(buf)%4:buf=bytes(buf)+b'\0'*(-len(buf)%4)
     return sum(int.from_bytes(buf[i:i+4],'big') for i in range(0,len(buf),4)) & 0xffffffff

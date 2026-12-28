@@ -11,7 +11,7 @@ using System.Reflection;
 using System.Diagnostics;
 
 [assembly: AssemblyTitle("PoB2 繁體中文安裝與修復")]
-[assembly: AssemblyVersion("0.2.0.0")]
+[assembly: AssemblyVersion("0.3.0.0")]
 internal static partial class Program {
     static readonly string Root=AppDomain.CurrentDomain.BaseDirectory;
     static readonly string Default=Path.Combine(Root,"PoB2-ClientTW");
