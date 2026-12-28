@@ -37,6 +37,8 @@
 
 「檢查變動」可核對目前安裝與本機資料。「回復上一版」只切換程式版本，無法還原構築或設定。更新前可另備份 `Builds`、`Settings.xml` 和 `overrides.tsv`，請勿公開含帳號授權資訊的設定檔。
 
+安裝器會測試本機 CPython 3.11 至 3.15（Windows x64），確認必要模組正常且可讀取原版檔案清單。找不到相容版本時，先重用安裝目錄內的私有 Python 3.12.10 或快取。若仍缺少，會以小段資料測試 Python 官網、阿里雲、華為雲及 npmmirror 的回應速度，優先使用先成功的來源。每份下載都須符合指定大小與 SHA-256，失敗會改試其他來源。私有環境只放在 kit/deps/py，不更動系統 Python 或 PATH。
+
 程式會從 GitHub Releases 驗證 RSA 簽名清單及各元件的 SHA-256。首次安裝可能需要 GitHub、python.org，本機提取可能另需 nodejs.org 及 registry.npmjs.org。Windows EXE 尚無 Authenticode 簽章，請確認下載來源。這是社群維護的繁中版本。獨立版封裝已用測試資料驗證，仍待實際獨立版環境確認。
 
 <a id="quick-start"></a>

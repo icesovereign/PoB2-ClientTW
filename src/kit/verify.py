@@ -31,6 +31,7 @@ wrapper=support('HeadlessWrapper.lua').replace('dofile("_SimpleGraphic.def.lua")
 must('dofile("Launch.lua")' in wrapper,'Review upstream headless entry point')
 run('function GetScriptPath() return "./isolated/smoke" end; GetRuntimePath=GetScriptPath')
 run(wrapper.replace('dofile("Launch.lua")','dofile("Launch.lua"); function launch:CheckForUpdate() end'))
+run('qaFont='+str(int(os.environ.get('TW_FONT','110'))))
 run('''assert(not launch.promptMsg,launch.promptMsg);assert(build and ClientTW)
 for _,v in ipairs({"TREE","SKILLS","ITEMS","CALCS","CONFIG","IMPORT","NOTES","COMPARE","PARTY"}) do
  build.viewMode=v
@@ -51,6 +52,8 @@ do
  local count=0
  DrawImage=function(tex,x,y,w,h,l,t,r,b)
   assert(tex and w>0 and h>0 and l>=0 and t>=0 and r<1.0001 and b<1.0001)
+  assert(x==math.floor(x) and y==math.floor(y),"Fractional glyph placement")
+  assert(w==math.ceil(16*qaFont*10/1448)+4,"Unexpected UI scaling")
   count=count+1
  end
  DrawString(100,30,"CENTER_X",16,"VAR","^7匯入／^xDD0022匯出配置")
@@ -154,6 +157,15 @@ atlas_dir=DIST/'SimpleGraphic/Fonts/ClientTW'
 chars=(atlas_dir/'index.txt').read_text('utf8')
 summary['transparent_glyphs']=len(chars)
 must(len(set(chars))==len(chars)>10000 and set('匯入／匯出配置')<=set(chars),'Missing glyphs')
+import math
+common=(atlas_dir/'ui.txt').read_text('utf8')
+must(set('匯入／匯出配置天賦樹技能物品暴擊傷害')<=set(common)<=set(chars),'Missing UI glyphs')
+summary['ui_glyphs']=len(common)
+for size in range(8,20):
+    with (atlas_dir/f'ui{size}.png').open('rb') as stream:
+        header=stream.read(26)
+        side=math.ceil(math.sqrt(len(common)))*(size+4)
+        must(header[25]==6 and struct.unpack('>II',header[16:24])==(side,side),'Incorrect UI texture')
 for page in range((len(chars)+7055)//7056):
     with (atlas_dir/f'page{page}.png').open('rb') as stream:
         header=stream.read(26)

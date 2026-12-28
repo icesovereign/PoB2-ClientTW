@@ -26,12 +26,18 @@ def atlas(face,folder):
     framework=Path(os.environ['WINDIR'])/'Microsoft.NET/Framework64/v4.0.30319'
     wpf=framework/'WPF'
     with tempfile.TemporaryDirectory(dir=folder.parent) as tmp:
+        from collections import Counter
+        counts=Counter()
+        for f in sorted(Path(os.environ.get('TW_DICT',HERE/'compiled')).glob('*.lua')):
+            counts.update(f.read_text('utf8'))
+        chars=Path(tmp)/'chars.txt'
+        chars.write_text(''.join(ch for ch,_ in counts.most_common() if ord(ch)>127),'utf8')
         exe=Path(tmp)/'Atlas.exe'
         def run(*cmd):
             subprocess.run(cmd,creationflags=subprocess.CREATE_NO_WINDOW,check=True,timeout=120)
         run(framework/'csc.exe','/nologo','/target:exe','/platform:x64','/optimize+','/r:System.Xaml.dll',
-            '/r:'+str(wpf/'WindowsBase.dll'),'/r:'+str(wpf/'PresentationCore.dll'),'/out:'+str(exe),HERE/'Atlas.cs')
-        run(exe,face,folder)
+            '/r:'+str(wpf/'PresentationFramework.dll'),'/r:'+str(wpf/'WindowsBase.dll'),'/r:'+str(wpf/'PresentationCore.dll'),'/out:'+str(exe),HERE/'Atlas.cs')
+        run(exe,face,folder,chars)
 def build():
     DIST.mkdir(exist_ok=True)
     version=re.search(r'<Version number="([^"]+)"',(SOURCE/'manifest.xml').read_text('utf8'))[1]

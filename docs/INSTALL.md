@@ -6,6 +6,8 @@
 
 - 准备 Windows 10 或 11 x64、.NET Framework 4.8 和 Windows PowerShell 5.1。预留至少 3 GB。第一次需要联网，原版约 500 MB，另有字型等依赖。
 - 不用提前安装 PoB2、Git、Python、Node.js 或其他汉化插件。免客户端模式无需安装游戏。
+- 程序先测试本机 Windows x64 的 CPython 3.11 至 3.15，包括必要模块和 PoB2 文件清单。没有兼容版本时，优先复用私有环境或缓存，再自动选择下载源获取已锁定的 Python 3.12.10。约 11 MB，无需管理员权限，不改 PATH。
+- 若旧版本提示 WindowsPath 缺少 is_reserved，直接重开最新版引导器，选回原来的安装目录即可。若所有下载源都不可用，可将[官方便携包](https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip)保存到安装目录的 kit/deps/python.zip，再重试。
 - 下载页还有三个带后缀的 EXE、两个数据包和清单，由引导器管理。一般用户无需另行下载。Windows EXE 暂无 Authenticode 代码签名，请核实仓库来源和对应版本的 SHA-256。
 
 ### 2. 选择位置

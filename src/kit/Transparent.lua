@@ -9,30 +9,48 @@ local percent=math.floor(tonumber(fonts:read("*a"):match('"scale"%s*:%s*([%d.]+)
 fonts:close()
 local ascent=({[100]=1087,[105]=1069,[110]=1029,[115]=1015,[120]=975})[percent]
 if not ascent then return false end
-local slots,pages,widths={},{},{}
-local n=0
-for ch in index:gmatch("[\194-\244][\128-\191]+") do
-    slots[ch]=n
-    n=n+1
-end
-local function page(id)
-    if pages[id]==nil then
-        local handle=NewImageHandle()
-        handle:Load(root.."ClientTW/page"..id..".png","CLAMP","MIPMAP")
-        pages[id]=handle:IsValid() and handle or false
+local function positions(chars)
+    local out,n={},0
+    for ch in chars:gmatch("[\194-\244][\128-\191]+") do
+        out[ch]=n
+        n=n+1
     end
-    return pages[id]
+    return out,math.ceil(math.sqrt(n))
+end
+local slots=positions(index)
+local common=assert(io.open(root.."ClientTW/ui.txt","rb"))
+local ui,columns=positions(common:read("*a"))
+common:close()
+local pages,widths={},{}
+local function page(name)
+    if pages[name]==nil then
+        local handle=NewImageHandle()
+        handle:Load(root.."ClientTW/"..name..".png","CLAMP")
+        pages[name]=handle:IsValid() and handle or false
+    end
+    return pages[name]
 end
 local function glyph(x,y,h,ch,slot)
-    local tex=page(math.floor(slot/7056))
-    if not tex then return false end
     local em=h*percent*10/1448
-    local factor=em/20
-    local left=(slot%84)/84
-    local top=(math.floor(slot/84)%84)/84
-    local side=24*factor
-    DrawImage(tex,x-2*factor,y+math.ceil(ascent*em/1000)-20*factor,side,side,
-        left,top,left+1/84,top+1/84)
+    local px=math.ceil(em)
+    local topY=y+math.ceil(ascent*em/1000)
+    -- Match texels to screen pixels for UI sizes, keeping fractional positions out of the sampler.
+    local small=px>=8 and px<20 and ui[ch]
+    local tex=small and page("ui"..px)
+    local cols=columns
+    local inset,side=2,px+4
+    if tex then
+        slot=small
+    else
+        tex=page("page"..math.floor(slot/7056))
+        if not tex then return false end
+        slot=slot%7056
+        cols=84
+        inset=math.floor(px/10+0.5)
+        side=px+2*inset
+    end
+    local col,row=slot%cols,math.floor(slot/cols)
+    DrawImage(tex,x-inset,topY-px,side,side,col/cols,row/cols,(col+1)/cols,(row+1)/cols)
     return true
 end
 return function(native,width)

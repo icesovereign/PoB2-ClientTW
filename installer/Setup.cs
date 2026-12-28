@@ -136,11 +136,10 @@ internal sealed class BuildOptions
                     Payload(true,selected);
                 }
                 log("安裝位置  "+Home);
-                var info=new ProcessStartInfo(Path.Combine(Environment.SystemDirectory,"cmd.exe"),"/d /c Update.cmd "+Action) {
-                    WorkingDirectory=Home, UseShellExecute=false, CreateNoWindow=true,
-                    RedirectStandardOutput=true, RedirectStandardError=true, RedirectStandardInput=true,
-                    StandardOutputEncoding=Encoding.UTF8,StandardErrorEncoding=Encoding.UTF8
-                };
+                var python=PythonHost.Resolve(Home,Offline,log);
+                var info=PythonHost.Start(Home,python,Action);
+                info.RedirectStandardOutput=info.RedirectStandardError=info.RedirectStandardInput=true;
+                info.StandardOutputEncoding=info.StandardErrorEncoding=Encoding.UTF8;
                 info.EnvironmentVariables["TW_BATCH"]="1";
                 info.EnvironmentVariables["PYTHONIOENCODING"]="utf-8";
                 info.EnvironmentVariables["PYTHONUNBUFFERED"]="1";

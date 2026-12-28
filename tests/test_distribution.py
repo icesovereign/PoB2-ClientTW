@@ -1,5 +1,6 @@
 """Checks that are safe to run without a game, account or network connection."""
 import hashlib
+import os
 import json
 from pathlib import Path
 import subprocess
@@ -52,6 +53,17 @@ class DistributionTests(unittest.TestCase):
                 self.assertIn(key, files)
         self.assertIsNone(upstream.bundled(index,'0'*40))
 
+    def test_catalog_without_deprecated_path_api(self):
+        index=json.loads((ROOT/'src/kit/upstream-index.json').read_text('utf8'))
+        with patch.object(Path,'is_reserved',create=True,side_effect=AssertionError('Removed in Python 3.15')):
+            for branch in ('master','dev'):
+                self.assertIn('src/Launch.lua',upstream.bundled(index,index[branch]))
+        with patch.object(upstream.os.path,'isreserved',None,create=True):
+            for name in ('COM³.txt','nul.log','aux','file.','CONIN$','a?b','file\x01','NUL .txt'):
+                self.assertTrue(upstream.reserved_component(name),name)
+            for name in ('COM10.dll','AUXiliary','天賦樹.lua','clock.js','normal file.png'):
+                self.assertFalse(upstream.reserved_component(name),name)
+
     def test_git_blob_integrity(self):
         meta=(3,hashlib.sha1(b'blob 3\0abc').hexdigest())
         self.assertTrue(upstream.good(b'abc',meta))
@@ -59,12 +71,49 @@ class DistributionTests(unittest.TestCase):
 
     def test_refuse_unsafe_paths(self):
         index=json.loads((ROOT / 'src/kit/upstream-index.json').read_text('utf8'))
-        for key in ['src/Data/../../other', 'runtime/fake:stream', 'src/Modules/a\\b']:
+        for key in ['src/Data/../../other', 'runtime/fake:stream', 'src/Modules/a\\b',
+                    'runtime/AUX.dll','src/Assets/PRN/icon.png','runtime/CONIN$','runtime/ConOut$.log',
+                    'runtime/Lpt².txt','src/Modules/COM1 .lua','src/Data/NUL',
+                    'runtime/folder./a','runtime/x /a','runtime/a?b','runtime/f\x01ile',
+                    'runtime/a|b','runtime/f*','runtime/a<b','runtime/a>b','runtime/f"ile']:
             with self.subTest(key=key):
                 index['files'][key]=[1,'0'*40]
                 with self.assertRaisesRegex(ValueError,'Invalid Git path'):
                     upstream.bundled(index,index['master'])
                 del index['files'][key]
+
+    @unittest.skipUnless(os.name=='nt', 'Requires .NET Framework')
+    def test_python_selection_and_invalid_cache(self):
+        # This uses explicit candidates and offline mode. It cannot download or modify system Python.
+        with TemporaryDirectory() as tmp:
+            home=Path(tmp)/'模擬安裝'
+            kit=home/'kit'
+            (kit/'deps').mkdir(parents=True)
+            for name in ('upstream.py','upstream-index.json'):
+                (kit/name).write_bytes((ROOT/'src/kit'/name).read_bytes())
+            exe=Path(tmp)/'Probe.exe'
+            source=Path(tmp)/'Probe.cs'
+            source.write_text("""
+using System;
+using System.IO;
+class Probe {
+    static int Main(string[] args) {
+        try {
+            var result=PythonHost.Resolve(Directory.GetCurrentDirectory(),true,s=>{},args);
+            return Array.IndexOf(args,result)>=0?0:1;
+        } catch(IOException){return 2;}
+    }
+}
+""",'utf8')
+            build.csc('/r:System.IO.Compression.dll','/out:'+str(exe),ROOT/'src/kit/PythonHost.cs',source)
+            def status(*args):
+                return subprocess.run([exe,*args],cwd=home,timeout=35,
+                                      creationflags=subprocess.CREATE_NO_WINDOW).returncode
+            (kit/'deps/python.zip').write_bytes(b'invalid cache')
+            self.assertEqual(status(home/'missing.exe'),2)
+            self.assertFalse((kit/'deps/py/python.exe').exists())
+            if (3,11)<=sys.version_info[:2]<=(3,15):
+                self.assertEqual(status(home/'missing.exe',sys.executable),0)
 
     def test_release_urls(self):
         feed=(ROOT/'installer/Protocol.cs').read_text('utf8')

@@ -32,6 +32,15 @@ def bundled(index,sha):
     return parse_tree({'sha':sha,'tree':[dict(type='blob',mode='100644',path=k,size=n,sha=h) for k,(n,h) in entries.items()]},sha)
 def required(key):
     return key in ('manifest.xml','help.txt','changelog.txt','LICENSE.md','src/GameVersions.lua','src/Launch.lua','src/LaunchServer.lua','src/HeadlessWrapper.lua','src/_SimpleGraphic.def.lua','src/Export/spec.lua') or key.startswith(('runtime/','src/Data/','src/Assets/','src/TreeData/','src/Classes/','src/Modules/'))
+# Git paths are POSIX names, but the snapshots are always installed on Windows.
+# Python 3.15 removed Path.is_reserved(). Also check parent components on older hosts.
+_DEVICE=re.compile(r'(?:CON|PRN|AUX|NUL|CONIN\$|CONOUT\$|(?:COM|LPT)[1-9¹²³])',re.I|re.ASCII)
+def reserved_component(name):
+    check=getattr(os.path,'isreserved',None)
+    if check is not None:return check(name)
+    # Python 3.11/3.12 and non-Windows build hosts.
+    return (name.endswith(('.', ' ')) or bool(re.search(r'[\x00-\x1f<>:"/\\|?*]',name))
+            or _DEVICE.fullmatch(name.partition('.')[0].rstrip(' ')) is not None)
 def parse_tree(obj,sha):
     if obj.get('truncated') or obj['sha']!=sha:raise ValueError('Incomplete/incorrect GitHub tree')
     files={}
@@ -41,7 +50,8 @@ def parse_tree(obj,sha):
         if row['type']!='blob' or row['mode'] not in ('100644','100755') or not re.fullmatch('[0-9a-f]{40}',row['sha']):
             raise ValueError('Unexpected Git entry: '+key)
         path=PurePosixPath(key)
-        if path.is_absolute() or key!=path.as_posix() or '..' in path.parts or any(c in key for c in '\\:\x00') or any(x.endswith(('.',' ')) for x in path.parts) or Path(key).is_reserved():
+        if (path.is_absolute() or key!=path.as_posix() or '..' in path.parts or '\\' in key
+                or any(reserved_component(part) for part in path.parts)):
             raise ValueError('Invalid Git path: '+key)
         files[key]=(row['size'],row['sha'])
     if len({k.casefold() for k in files})!=len(files) or sum(v[0] for v in files.values())>MAX_SIZE:raise ValueError('Unexpected file tree')
