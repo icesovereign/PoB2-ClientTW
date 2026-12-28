@@ -1,0 +1,277 @@
+<< Back	<< 返回
+Back	返回
+Save	儲存
+Save As	另存新檔
+Current build	目前配置
+Unnamed build	未命名配置
+Import/Export Build	匯入／匯出配置
+Import/Export	匯入／匯出
+Configuration	配置設定
+Compare	比較
+Compare Builds	比較配置
+Tree	天賦樹
+Skills	技能
+Items	物品
+Calcs	計算
+Notes	筆記
+Party	隊伍
+Options	選項
+About	關於
+New	新增
+New Build	新增配置
+New Folder	新增資料夾
+Builds	配置
+Search	搜尋
+Filter	篩選
+Name	名稱
+Level	等級
+Auto	自動
+Manual	手動
+Class	職業
+Ascendancy	昇華
+None	無
+No Ascendancy	未昇華
+Main Skill	主要技能
+Main Skill Group	主要技能組
+Full DPS	總每秒傷害
+FullDPS	總每秒傷害
+Total DPS	每秒總傷害
+Combined DPS	合計每秒傷害
+Average Damage	平均傷害
+Hit Chance	擊中機率
+Crit Chance	暴擊機率
+Crit Multiplier	暴擊傷害加成
+Crit Damage Bonus	暴擊傷害加成
+Effective Hit Pool	有效生命池
+Effective HP	有效生命
+Max Hit Taken	最大承受擊中
+Phys Max Hit	物理最大承受
+Fire Max Hit	火焰最大承受
+Cold Max Hit	冰冷最大承受
+Lightning Max Hit	閃電最大承受
+Chaos Max Hit	混沌最大承受
+Life Regen	生命回復
+Mana Regen	魔力回復
+ES Recharge	能量護盾充能
+ES Regen	能量護盾回復
+Life Leech/On Hit	生命偷取／擊中
+Mana Leech/On Hit	魔力偷取／擊中
+Life Cost	生命消耗
+Mana Cost	魔力消耗
+Mana Cost Rate	每秒魔力消耗
+Unreserved Life	未保留生命
+Unreserved Mana	未保留魔力
+Unreserved Spirit	未保留精魂
+Phys. Damage Reduction	物理傷害減免
+Phys. Damage Reduct	物理傷害減免
+Evade Chance	閃避機率
+Block Chance	格擋機率
+Movement Speed	移動速度
+Movement Speed Mod	移動速度加成
+Str	力量
+Dex	敏捷
+Int	智慧
+Strength	力量
+Dexterity	敏捷
+Intelligence	智慧
+Resistances	抗性
+Fire Res	火焰抗性
+Cold Res	冰冷抗性
+Lightning Res	閃電抗性
+Chaos Res	混沌抗性
+Maximum	最大值
+Active	啟用
+Disabled	停用
+Forced Active	強制啟用
+Default	預設
+Default Set	預設組合
+Add	新增
+Delete	刪除
+Cancel	取消
+Close	關閉
+Open	開啟
+Copy	複製
+Paste	貼上
+Edit	編輯
+Rename	重新命名
+Reset	重設
+Undo	復原
+Redo	重做
+Yes	是
+No	否
+Any	不限
+All	全部
+OK	確定
+Show	顯示
+Hide	隱藏
+No matches	沒有相符項目
+<No matches>	<沒有相符項目>
+No results	沒有結果
+Search Mode	搜尋模式
+Anywhere	全部欄位
+Names	名稱
+Modifiers	詞綴
+Socket Groups	技能組
+Socket Group	技能組
+Gem	寶石
+Gems	寶石
+Order	排序
+Quality	品質
+Corrupted	已汙染
+Enabled	啟用
+Sorting	排序中
+Level required	需求等級
+Requires	需求
+Requirement	需求
+Requirements	需求
+Reservation	保留
+Reservation Multiplier	保留倍率
+MCM	保留倍率
+Cost Multiplier	消耗倍率
+Additional Reservation	額外保留
+Attack Damage	攻擊傷害
+Attack Speed	攻擊速度
+Attack Time	攻擊時間
+Cast Time	施放時間
+Cast Speed	施放速度
+Cooldown Time	冷卻時間
+Critical Hit Chance	暴擊機率
+of base	基礎值
+sec	秒
+secs	秒
+%Inc Life from Tree	天賦生命加成
+%Inc Mana from Tree	天賦魔力加成
+%Inc Armour from Tree	天賦護甲加成
+%Inc Evasion from Tree	天賦閃避加成
+%Inc ES from Tree	天賦護盾加成
+Weapon Set 1	武器組 1
+Weapon Set 2	武器組 2
+Weapon Set I	武器組 I
+Weapon Set II	武器組 II
+Main Hand	主手
+Off Hand	副手
+Weapon 1	武器 1
+Weapon 2	武器 2
+Weapon 1 Swap	副武器 1
+Weapon 2 Swap	副武器 2
+Ring 1	戒指 1
+Ring 2	戒指 2
+Support	輔助
+Normal	普通
+Magic	魔法
+Rare	稀有
+Unique	傳奇
+Current	目前
+Current level	目前等級
+Current attributes	目前能力
+Current useable	目前可用
+Any requirements	不限需求
+Any source	不限來源
+Obtainable	可取得
+Unobtainable	無法取得
+Boss Item	頭目物品
+Vendor Recipe	商店配方
+Upgraded	已升級
+Talisman Rake	護符爪擊
+Deal your thorns damage.	造成你的荊棘傷害。
+Deal twice your thorns damage.	造成兩倍你的荊棘傷害。
+Check for Update	繁中版說明
+Supporter Packs	贊助者包
+Donate	贊助
+Patreon	Patreon
+Cost	消耗
+Cost:	消耗：
+Hit DPS	擊中每秒傷害
+Total Spirit	總精魂
+Life regen	生命回復
+Mana regen	魔力回復
+Total DPS inc. Bleed	含流血每秒總傷害
+Total DPS inc. Ignite	含點燃每秒總傷害
+Total DPS inc. Poison	含中毒每秒總傷害
+Mana Leech Amount	魔力偷取量
+Mana Leech Duration	魔力偷取持續時間
+Life Leech Amount	生命偷取量
+Life Leech Duration	生命偷取持續時間
+Active Skill	主動技能
+Skill Set	技能組合
+Gem name	寶石名稱
+Gem name:	寶石名稱：
+Socket Groups:	技能組：
+Socket	插槽
+Add Socket Group	新增技能組
+Delete Socket Group	刪除技能組
+Bonded	命定
+Lasts	持續
+metres	公尺
+metre	公尺
+Seconds	秒
+Second	秒
+per second	每秒
+over	持續
+Charges generated	產生的充能
+Charges generated:	產生的充能：
+Charm effect duration	護符效果持續時間
+Charm effect duration:	護符效果持續時間：
+Mana recovered	恢復魔力
+Mana recovered:	恢復魔力：
+Life recovered	恢復生命
+Life recovered:	恢復生命：
+Not supported in PoB yet	PoB 尚未支援
+Tip: Press Ctrl+D in the Items tab to disable the display of stat differences.	提示：在物品頁按 Ctrl+D 可隱藏屬性差異。
+(replacing	（取代
+Any Loadout	所有配置
+Current Loadout	目前配置
+Unused Items	未使用的物品
+Critical Quiver	暴擊箭袋
+Poison Quiver	中毒箭袋
+Chaos Bow	混沌弓
+Elemental Spear	元素長矛
+Minion Sceptre	召喚物權杖
+Physical Spear	物理長矛
+Elemental Crossbow	元素十字弓
+Physical Max Hit	物理最大承受
+Attack/Cast Speed	攻擊／施放速度
+DoT DPS	每秒持續傷害
+Bleed DPS	每秒流血傷害
+Ignite DPS	每秒點燃傷害
+Poison DPS	每秒中毒傷害
+Impale + Hit DPS	穿刺與擊中每秒傷害
+Effective DPS	有效每秒傷害
+MH Eff. DPS Mod:	主手有效每秒傷害修正：
+MH Mana Leech Base:	主手魔力偷取基礎值：
+Skill DPS:	技能每秒傷害：
+% to not Consume:	不消耗機率：
+Charge on crit %:	暴擊獲得充能機率：
+Unmitigated %:	未減免比例：
+Manage trees... (ctrl-m)	管理天賦樹…（Ctrl+M）
+Manage...	管理…
+Manage	管理
+Click	點擊
+Import...	匯入…
+above to import a build to compare against.	，匯入要比較的配置。
+Import Skills	匯入技能
+Character import status	角色匯入狀態
+Character import status:	角色匯入狀態：
+Not authenticated	尚未驗證
+In-game build planner	遊戲內配置規劃器
+Save location	儲存位置
+Save location:	儲存位置：
+Save this build as a .build file the in-game build planner can load, or import a tree from one.	儲存為遊戲內配置規劃器可讀取的 .build 檔，或從檔案匯入天賦樹。
+Import a passive tree or skills from a .build file in the save folder:	從儲存資料夾中的 .build 檔匯入天賦樹或技能：
+You can use Ctrl +/- (or Ctrl+Scroll) to zoom in and out and Ctrl+0 to reset.	按 Ctrl 加減號或按住 Ctrl 捲動滑鼠滾輪可縮放文字，按 Ctrl+0 重設。
+This field also supports different colors. Using the caret symbol (^) followed by a Hex code or a number (0-9) will set the color.	在 ^ 後輸入十六進位色碼或數字（0–9）即可設定文字顏色。
+Below are some common color codes PoB uses:	PoB 常用色碼如下：
+To import a build it must be exported with "Export support" enabled in the import/export tab	匯入隊友配置前，請先在匯入／匯出頁勾選「匯出輔助效果」再匯出。
+Auras with the highest effect will take priority, your curses will take priority over a support's	光環以效果最高者優先，你的詛咒優先於隊友的詛咒。
+Export support	匯出輔助效果
+Double-click an item from one of the lists,	按兩下清單中的物品，或在遊戲中將游標
+or copy and paste an item from in game	移至物品上，按 Ctrl+C 複製，再到此處
+(hover over the item and Ctrl+C) to view or edit	按 Ctrl+V 貼上，即可檢視、編輯物品或
+the item and add it to your build. You can	將它加入配置。也可以使用相同的快捷鍵
+also clone an item within Path of Building by	在 PoB 裡複製物品，保留原件並編輯副本。
+copying and pasting it with Ctrl+C and Ctrl+V.	複製用 Ctrl+C，貼上用 Ctrl+V。
+You can Control + Click an item to equip it, or	按住 Ctrl 並點擊物品即可裝備，也可以
+drag it onto the slot. This will also add it to	直接拖曳至欄位。若物品來自傳奇清單
+your build if it's from the unique/template list.	或範本清單，系統會一併將它加入配置。
+If there's 2 slots an item can go in,	若物品可放入兩個欄位，
+holding Shift will put it in the second.	按住 Shift 可放入第二個欄位。

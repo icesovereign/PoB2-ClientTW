@@ -1,0 +1,370 @@
+-- Local display adapter for the portable PoB2 copy. Inputs and PoB data stay English.
+local TW = { enabled = true, rawDraw = DrawString, rawWidth = DrawStringWidth }
+local D = {}
+for name in ("exact lower custom ui legacy skill gemID base unique node nodeID tag keywords keywordID stat pattern oldpattern oldstat oldskill olditem oldnode monster affix rare1 rare2 joined derived lore origin itemtype league"):gmatch("%S+") do
+    D[name] = LoadModule("ClientTW/"..name)
+end
+TW.tables = D
+D.override=LoadModule("ClientTW/override")
+local function trim(s)
+    return s:match("^%s*(.-)%s*$")
+end
+local function normalize(s)
+    return (s:gsub("\r",""):gsub("’","'"):gsub("‘","'"):gsub("–","-"):gsub("—","-"):gsub("−","-"):gsub(" "," "):gsub("%s+"," "))
+end
+local function numkey(s)
+    local numbers, parts = {}, {}
+    local pos=1
+    while true do
+        local i=s:find("[+%-]?%d",pos)
+        local r=s:find("[+%-]?%(%-?%d",pos)
+        if r and (not i or r<i) then
+            local range=s:match("^[+%-]?%(%-?%d+%.?%d*%-%-?%d+%.?%d*%)",r)
+            if range then i=r else r=nil end
+        end
+        if not i then break end
+        local v
+        if i==r then v=s:match("^[+%-]?%(%-?%d+%.?%d*%-%-?%d+%.?%d*%)",i)
+        else v=s:match("^[+%-]?%d+%.%d+",i) or s:match("^[+%-]?%d+",i) end
+        parts[#parts+1]=s:sub(pos,i-1).."#"
+        numbers[#numbers+1]=v
+        pos=i+#v
+    end
+    parts[#parts+1]=s:sub(pos)
+    return table.concat(parts),numbers
+end
+local function pattern(s,tab)
+    if not s:find("%d") then return end
+    local k,nums=numkey(s)
+    local patterns=tab[k]
+    if not patterns then return end
+    for row in patterns:gmatch("[^\t]+") do
+        local guard,template=row:match("^(.-)~(.*)$")
+        local ok=true
+        for i,v in guard:gmatch("(%d+)=([^;]+)") do
+            if nums[tonumber(i)]~=v then ok=false break end
+        end
+        if ok then return (template:gsub("@(%d+)@",function(i) return nums[tonumber(i)] end)) end
+    end
+end
+function TW.stat(s)
+    s=normalize(trim(s))
+    local skill=s:match("^Grants Skill: (.+)")
+    if skill and D.skill[skill] then return D.exact["Grants Skill"]..": "..D.skill[skill] end
+    return D.stat[s] or pattern(s,D.pattern)
+end
+function TW.group(lines,i)
+    if not TW.enabled then return end
+    for count=6,2,-1 do
+        if i+count-1<=#lines then
+            local keys={}
+            for k=i,i+count-1 do keys[#keys+1]=normalize(trim(lines[k])) end
+            local z=D.joined[table.concat(keys,"\t")]
+            if z then return z,count end
+        end
+    end
+end
+function TW.nodeLines(lines)
+    if not TW.enabled or #lines<2 then return lines end
+    local i,out=1,{}
+    while i<=#lines do
+        local z,n=TW.group(lines,i)
+        if z then
+            local parts={}
+            for v in z:gmatch("[^\n]+") do parts[#parts+1]=v end
+            if #parts>n then parts[n]=table.concat(parts,"\n",n) end
+            for k=1,n do out[#out+1]=parts[k] or " " end
+            i=i+n
+        else out[#out+1]=lines[i];i=i+1 end
+    end
+    return out
+end
+function TW.gem(g)
+    if not g then return "" end
+    if not TW.enabled then return g.name end
+    return D.override[g.name] or D.gemID[g.id] or D.skill[g.name] or TW.text(g.name)
+end
+function TW.node(n)
+    if not TW.enabled then return n.dn end
+    return D.override[n.dn] or D.nodeID[tostring(n.id).."|"..n.dn] or D.node[n.dn] or TW.text(n.dn)
+end
+local function flat(s)
+    return D.override[s] or D.custom[s] or D.exact[s] or D.derived[s] or TW.stat(s) or D.ui[s] or D.lower[s:lower()]
+        or D.oldstat[s] or pattern(s,D.oldpattern) or D.oldskill[s] or D.olditem[s] or D.oldnode[s] or D.legacy[s]
+end
+function TW.itemLabel(s,category)
+    if not TW.enabled then return s end
+    return D.override[s] or D[category][s] or TW.text(s)
+end
+function TW.lore(id,lines)
+    if not TW.enabled or not D.lore[id] then return lines end
+    local text=D.override[table.concat(lines," ")] or D.lore[id]
+    local out={}
+    for line in text:gmatch("[^\n]+") do out[#out+1]=line end
+    return out
+end
+function TW.itemType(origin,kind)
+    if not TW.enabled then return origin and origin.." "..kind or kind end
+    local label=D.override[kind] or D.itemtype[kind] or flat(kind) or kind
+    if origin then
+        local template=D.origin[origin] or (TW.text(origin).." {0}")
+        return (template:gsub("{0}",function() return label end))
+    end
+    return label
+end
+-- PoB sorts some split stats out of order. Match whole client sentences only.
+function TW.joinMods(item,list,dbMode,scale)
+    if not TW.enabled or scale~=1 or #list<2 then return end
+    local rows,joined={},{}
+    for i,mod in ipairs(list) do
+        if mod.extra and item:GetModLineVariantCount(mod)==1 then
+            local s=itemLib.formatModLine(mod,dbMode) or ""
+            local colour,body=s:match("^(%^x%x%x%x%x%x%x)(.+)$")
+            if body then
+                local a,suffix=body:match("^(.-)( %^8%(Not supported in PoB yet%))$")
+                if not D.override[a or body] then rows[#rows+1]={i=i,text=a or body,colour=colour,suffix=suffix or ""} end
+            end
+        end
+    end
+    for _,a in ipairs(rows) do
+        for _,b in ipairs(rows) do
+            if a.i~=b.i and joined[a.i]==nil and joined[b.i]==nil and a.colour==b.colour and a.suffix==b.suffix then
+                local full=a.text.." "..b.text
+                local z=D.override[full] or TW.stat(full)
+                if z then joined[a.i]=a.colour..z..a.suffix;joined[b.i]=false;break end
+            end
+        end
+    end
+    return joined
+end
+local function randomName(s)
+    local a,b=s:match("^([^ ]+) (.+)$")
+    if a and D.rare1[a] and D.rare2[b] then return D.rare1[a].." "..D.rare2[b] end
+    local stem,suffix=s:match("^(.+) (of .+)$")
+    if suffix and not D.affix[suffix] then return end
+    stem=stem or s
+    local pre,base=stem:match("^([^ ]+) (.+)$")
+    local tail=suffix and D.affix[suffix] or ""
+    if suffix and D.base[stem] then return tail..D.base[stem] end
+    if pre and D.affix[pre] and D.base[base] then return D.affix[pre]..tail..D.base[base] end
+end
+local prefixes={ ["Spectre"]="幽魂", ["Command"]="號令", ["Companion"]="盟友", ["Soul Crystal"]="靈魂水晶" }
+local function phrase(s,depth)
+    if #s<2 or not s:find("%a") or depth>5 then return s end
+    local t=s:match("^Logging in%.%.%. %((%d+)%) %- URL copied to clipboard$")
+    if t then return "正在登入（剩餘 "..t.." 秒）· 授權網址已複製" end
+    t=s:match("^Requests are being sent too fast, try again in (%d+) seconds%.$")
+    if t then return "請求過於頻繁，請在 "..t.." 秒後重試。" end
+    t=s:match("^Items and skills imported, but (%d+) unrecognised gem")
+    if t then return "已匯入物品與技能，略過 "..t.." 顆無法辨識的寶石。" end
+    local err=s:match("^Error retrieving character list, try again %((.+)%)$")
+    if err then return "無法取得角色清單，請重試（"..phrase(err,depth+1).."）" end
+    err=s:match("^Error importing character data, try again %((.+)%)$")
+    if err then return "無法匯入角色資料，請重試（"..phrase(err,depth+1).."）" end
+    if D.override[s] or D.custom[s] then return D.override[s] or D.custom[s] end
+    local slot=s:match("^Removing this item from (.-) will give you:$")
+    if slot then return "移除"..phrase(slot,depth+1).."的物品後，屬性變化如下：" end
+    slot=s:match("^Equipping this item in (.-) will give you:$")
+    if slot then return "將此物品裝備於"..phrase(slot,depth+1).."後，屬性變化如下：" end
+    local minion=s:match("^Minion (.*)$")
+    if minion and (flat(minion) or minion:match("Max Hit$")) then return "召喚物"..phrase(minion,depth+1) end
+    local seconds,category=s:match("^([+%-]?[%d.]+)s (.+)$")
+    if seconds and flat(category) then return seconds.." 秒 "..flat(category) end
+    local set=s:match("^Set (%d+)$")
+    if set then return "組合 "..set end
+    local hand,line=s:match("^([MO]H) (.+)$")
+    if hand then return (hand=="MH" and "主手" or "副手")..phrase(line,depth+1) end
+    local ms=s:match("^([%d.]+) ms$")
+    if ms then return ms.." 毫秒" end
+    local key=s:match("^Passives in radius of (.+) can be Allocated without being connected to your tree$")
+    if key and D.node[key] then return "範圍"..D.node[key].."內的天賦可以在沒有連結你的天賦樹下被配置" end
+    local kind,bonus=s:match("^(%a+) Passive Skills in Radius also grant (.+)$")
+    if (kind=="Small" or kind=="Notable") and not TW.stat(s) then
+        local z=flat(bonus) or flat(bonus:gsub("Shock duration","Shock Duration"))
+        if z then return (kind=="Small" and "範圍內小型天賦也會賦予" or "範圍內核心天賦也會賦予")..z end
+    end
+    local v=flat(s) or randomName(s)
+    if v then return v end
+    local league=s:match("^Exclusive to: (.+)$")
+    if league then return "限定聯盟："..(D.league[league:lower()] or phrase(league,depth+1)) end
+    local allocated=s:match("^Allocates (.+)$")
+    if allocated and D.node[allocated] then return "配置"..D.node[allocated] end
+    local affinity=s:match("^Grants (.+ Affinity)$")
+    if affinity and flat(affinity) then return "賦予"..flat(affinity) end
+    local value,res=s:match("^Small Passive Skills in Radius also grant ([+%d().%%%-]+) to (.+ Resistance)$")
+    if value and flat(res) then return "範圍內小型天賦也會賦予"..value..flat(res) end
+    local inc,skillName=s:match("^([+%d().%-]+) to Level of all (.+) Skills$")
+    if inc and D.skill[skillName] then return "所有"..D.skill[skillName].."技能等級"..inc end
+    local prop,total=s:match("^Per Equipped Item with a (.+) modifier %((%d+)%):$")
+    if prop then return "每件具有"..(({Speed="速度",Critical="暴擊"})[prop] or TW.text(prop)).."詞綴的裝備（"..total.."）：" end
+    local label,which=s:match("^(Variants?): (.*)$")
+    if label then
+        local choice,n=which:match("^(.-) %((%d+) variants%)$")
+        if which:match("^Max Res: ") then
+            return "變體："..which:gsub("Max Res: ","最大抗性："):gsub("Level: ","等級："):gsub("Fire","火焰"):gsub("Cold","冰冷"):gsub("Lightning","閃電"):gsub(", ","，")
+        end
+        return "變體："..phrase(choice or which,depth+1)..(n and ("（共 "..n.." 種）") or "")
+    end
+    local lv,name=s:match("^Level ([%d().%-]+) (.+)$")
+    if lv then return lv.." 級 "..phrase(name,depth+1) end
+    local intro,id,colon=s:match("^(.-) #(%d+)(:?)$")
+    if intro and flat(intro) then return flat(intro).." #"..id..(colon==":" and "：" or "") end
+    local granted,gn=s:match("^Grants Skill: Level ([%d().%-]+) (.+)$")
+    if granted then return "賦予技能："..granted.." 級 "..(D.override[gn] or D.skill[gn] or phrase(gn,depth+1)) end
+    local a,b=s:match("^([^:]+):%s*(.*)$")
+    if a then
+        local l=prefixes[a] or flat(a)
+        local r=phrase(b,depth+1)
+        if l or r~=b then return (l or a).."："..r end
+    end
+    a,b=s:match("^(.-)%s+(%b())$")
+    if a then
+        local m=phrase(a,depth+1)
+        local t=phrase(b:sub(2,-2),depth+1)
+        if m~=a or t~=b:sub(2,-2) then return m.." ("..t..")" end
+    end
+    a,b=s:match("^(.-),%s+(.+)$")
+    if a then
+        local left=D.unique[a] or phrase(a,depth+1)
+        local right=D.base[b] or phrase(b,depth+1)
+        if left~=a or right~=b then return left.."，"..right end
+    end
+    a,b=s:match("^(.+) / (.+)$")
+    if a then return phrase(a,depth+1).." / "..phrase(b,depth+1) end
+    a,b=s:match("^([+%-]?[%d.,%%/()%-]+)%s+(.+)$")
+    if a then
+        local label=phrase(b,depth+1)
+        if label~=b then return a.." "..label end
+    end
+    a,b=s:match("^(.-)%s+([%+%-]?[%d.,%%/()%-]+)$")
+    if a and flat(a) then return flat(a).." "..b end
+    a,b=s:match("^(.-) (%d+%.?%d*%%?) of base$")
+    if a then return phrase(a,depth+1).." 基礎值的 "..b end
+    a=s:match("^([%d%(%)%.%+%-]+%%?) of base$")
+    if a then return "基礎值的 "..a end
+    a=s:match("^([%d%.%-%(%)]+) sec$")
+    if a then return a.." 秒" end
+    a=s:match("^%((.-)%)$")
+    if a then return "("..phrase(a,depth+1)..")" end
+    a,b=s:match("^(%b[])%s*(.*)$")
+    if a then return "["..phrase(a:sub(2,-2),depth+1).."] "..phrase(b,depth+1) end
+    a,b=s:match("^(.-)([%.!%?]+)$")
+    if a and flat(a) then return flat(a)..b end
+    return s
+end
+local function part(s)
+    if not s:find("%a") then return s end
+    local pre,body,post=s:match("^(%s*)(.-)(%s*)$")
+    local k=normalize(body)
+    local v=phrase(k,0)
+    return v==k and s or (pre..v..post)
+end
+local function convert(s)
+    if not s:find("%a") or #s>12000 then return s end
+    local direct=D.override[s] or D.custom[s] or D.exact[s]
+    if direct then return direct end
+    -- Keep leading/trailing PoB colour escapes. Try whole lines before runs.
+    local first,last=1,#s
+    while first<=last do
+        local esc=s:match("^%^x%x%x%x%x%x%x",first) or s:match("^%^%d",first)
+        if not esc then break end
+        first=first+#esc
+    end
+    while last>=first+1 and s:sub(last-1,last):match("^%^%d$") do last=last-2 end
+    local core=s:sub(first,last)
+    if not core:find("%a") then return s end
+    local unsupported=core:match("^(.-) %^8%(Not supported in PoB yet%)$")
+    if unsupported then return s:sub(1,first-1)..TW.text(unsupported).." ^8（PoB 尚未支援）"..s:sub(last+1) end
+    local plain=core:gsub("%^x%x%x%x%x%x%x",""):gsub("%^%d","")
+    local k=normalize(trim(plain))
+    if plain~=core and (D.override[k] or D.custom[k]) then
+        local z=D.override[k] or D.custom[k]
+        for color,words in core:gmatch("(%^x%x%x%x%x%x%x)([^^]+)") do
+            local noun=flat(trim(words):gsub("[:?]$","")) or flat(words:match("^([A-Za-z]+)") or "")
+            if noun then
+                local i,j=z:find(noun,1,true)
+                if i then z=z:sub(1,i-1)..color..noun.."^7"..z:sub(j+1) end
+            end
+        end
+        return s:sub(1,first-1)..plain:match("^%s*")..z..s:sub(last+1)
+    end
+    if k:match("^Source: Drops from ") then
+        local boss,place=core:match("^Source: Drops from (.+) in (%^x.+)$")
+        boss=boss or core:match("^Source: Drops from (.+)$")
+        if boss then return s:sub(1,first-1).."來源："..(place and TW.text(place).." · " or "")..TW.text(boss).."掉落"..s:sub(last+1) end
+    end
+    local whole=D.custom[trim(plain)] or D.custom[k] or D.exact[k] or pattern(k,D.pattern)
+    if whole and (core:find("\n",1,true) or (plain~=core and k:find("%d") and not k:find("[\194-\244]"))) then
+        return s:sub(1,first-1)..plain:match("^%s*")..whole..s:sub(last+1)
+    end
+    if core:find("\n",1,true) then
+        return s:sub(1,first-1)..core:gsub("[^\n]+",function(line) return TW.text(line) end)..s:sub(last+1)
+    end
+    if core:find("^",1,true) then
+        local result,pos={},1
+        while true do
+            local a,b=core:find("%^x%x%x%x%x%x%x",pos)
+            local i,j=core:find("%^%d",pos)
+            if i and (not a or i<a) then a,b=i,j end
+            if not a then break end
+            result[#result+1]=part(core:sub(pos,a-1))..core:sub(a,b)
+            pos=b+1
+        end
+        result[#result+1]=part(core:sub(pos))
+        return s:sub(1,first-1)..table.concat(result)..s:sub(last+1)
+    end
+    return s:sub(1,first-1)..part(core)..s:sub(last+1)
+end
+local memo,count={},0
+function TW.clear() memo,count={},0 end
+function TW.text(s)
+    if not TW.enabled or type(s)~="string" or #s<2 then return s end
+    if memo[s] then return memo[s] end
+    if count>48000 then memo,count={},0 end
+    local v=convert(s)
+    memo[s]=v
+    count=count+1
+    if TW.observe then TW.observe(s,v) end
+    return v
+end
+function TW.alias(s,translated)
+    if type(s)~="string" then return s end
+    local v=translated or TW.text(s)
+    return v~=s and (s.."\n"..v) or s
+end
+function TW.item(item)
+    if not TW.enabled then return item.name end
+    local a,b=item.title,item.baseName
+    if a and b and item.name==a..", "..b then
+        return (D.unique[a] or TW.text(a)).."，"..(D.base[b] or TW.text(b))
+    end
+    return TW.text(item.name)
+end
+function TW.wrap(s,height,width)
+    -- UTF-8 tokens and PoB colour sequences stay intact even on narrow tooltips.
+    local out,first,pos,w={},1,1,0
+    while pos<=#s do
+        local token=s:match("^%^x%x%x%x%x%x%x",pos) or s:match("^%^%d",pos)
+        local tw=0
+        if not token then
+            token=s:match("^[%w_./%%+%-]+",pos) or s:match("^[\194-\244][\128-\191]*",pos) or s:sub(pos,pos)
+            tw=TW.rawWidth(height,"VAR",token)
+        end
+        if w>0 and w+tw>width then
+            out[#out+1]=s:sub(first,pos-1)
+            first=pos
+            w=0
+        end
+        pos=pos+#token
+        w=w+tw
+    end
+    out[#out+1]=s:sub(first)
+    return out
+end
+function DrawString(x,y,align,size,font,s,...)
+    return TW.rawDraw(x,y,align,size,font,TW.text(s),...)
+end
+function DrawStringWidth(size,font,s,...)
+    return TW.rawWidth(size,font,TW.text(s),...)
+end
+return TW

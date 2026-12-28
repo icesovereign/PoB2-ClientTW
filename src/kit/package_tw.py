@@ -1,0 +1,151 @@
+from tables import *
+import shutil
+DIST=Path(os.environ.get('TW_DIST',HERE.parent/'PoB2-ClientTW'))
+def copy(src,dst):
+    dst.parent.mkdir(parents=True,exist_ok=True)
+    if not dst.exists() or src.stat().st_size!=dst.stat().st_size or src.stat().st_mtime_ns!=dst.stat().st_mtime_ns:
+        shutil.copy2(src,dst)
+def sync(src,dst):
+    for f in src.rglob('*'):
+        if f.is_file():copy(f,dst/f.relative_to(src))
+def build():
+    DIST.mkdir(exist_ok=True)
+    version=re.search(r'<Version number="([^"]+)"',(SOURCE/'manifest.xml').read_text('utf8'))[1]
+    for d in ('Assets','Data','TreeData'):sync(SRC/d,DIST/d)
+    for f in RUNTIME.iterdir():
+        if f.name in ('lua','SimpleGraphic'):sync(f,DIST/f.name)
+        elif f.suffix=='.dll' and f.name!='SimpleGraphic.dll':copy(f,DIST/f.name)
+        elif f.name.replace('{space}',' ')=="Path of Building-PoE2.exe":copy(f,DIST/'PoB2-ClientTW.exe')
+    copy(I18N/'runtime/SimpleGraphic.dll',DIST/'SimpleGraphic.dll')
+    for f in (I18N/'runtime/SimpleGraphic/Fonts').iterdir():
+        if f.name.startswith(('NotoSans','UnicodeFallback')) and f.suffix!='.otf':copy(f,DIST/'SimpleGraphic/Fonts'/f.name)
+    fonts=DIST/'SimpleGraphic/Fonts/UnicodeFallback.tgf'
+    config=json.loads(fonts.read_text('utf8'))
+    from baseline import fit
+    percent=int(os.environ.get('TW_FONT','110'))
+    fit(I18N/'runtime/SimpleGraphic/Fonts'/config['fonts'][0]['file'],fonts.parent/'ClientTW-Fallback.otf',percent)
+    config['fonts'][0].update(file='ClientTW-Fallback.otf',scale=percent/100)
+    fonts.write_text(json.dumps(config,indent=2),'utf8')
+    for f in ('LICENSE.md','changelog.txt','help.txt'):copy(SOURCE/f,DIST/f)
+    copy(I18N/'LICENSE.md',DIST/'LICENSE-i18n.md')
+    (DIST/'manifest.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<PoBVersion><Version number="{version}" branch="master" platform="win32" /></PoBVersion>\n','utf8')
+    sync(Path(os.environ.get('TW_DICT',HERE/'compiled')),DIST/'ClientTW')
+    copy(HERE/'ClientTW.lua',DIST/'Modules/ClientTW.lua')
+    # PoEAPI opens this file relative to the application directory on sign-in.
+    copy(SRC/'LaunchServer.lua',DIST/'LaunchServer.lua')
+    if 'TW_DIST' not in os.environ:(DIST/'Builds').mkdir(exist_ok=True)
+    # Patch source files in the portable copy only. Never edit Data or TreeData.
+    for path in [SRC/'Launch.lua',SRC/'GameVersions.lua',*(SRC/'Classes').rglob('*.lua'),*(SRC/'Modules').rglob('*.lua')]:
+        s=path.read_text('utf8')
+        def replace(old,new):
+            nonlocal s
+            if old not in s:raise RuntimeError(f'{path.name}: anchor changed: {old}')
+            s=s.replace(old,new)
+        n=path.stem
+        if n=='Launch':
+            replace('APP_NAME = "Path of Building (PoE2)"','APP_NAME = "PoB2 Client TW"')
+            replace('errMsg, self.main = PLoadModule("Modules/Main")','ClientTW = LoadModule("Modules/ClientTW")\n\terrMsg, self.main = PLoadModule("Modules/Main")')
+            start=s.index('function launch:CheckForUpdate(')
+            end=s.find('\nfunction ',start+1)
+            assert end>0
+            s=s[:start]+'''function launch:CheckForUpdate(inBackground)
+    if not inBackground and self.main then
+        self.main:OpenMessagePopup("PoB2 Client TW", "PoB2 繁體中文版  ·  F9 切換英繁顯示\\n請從安裝目錄開啟「PoB2 更新器」更新。\\n字級和啟動時的更新方式可在「PoB2 配置器」調整。")
+    end
+end
+'''+s[end:]
+            replace('if key == "F5" and self.devMode then','if key == "F9" and ClientTW and not self.promptMsg then\n\t\tClientTW.enabled = not ClientTW.enabled\n\t\tif main then table.insert(main.toastMessages, ClientTW.enabled and "繁體中文" or "English") end\n\telseif key == "F5" and self.devMode then')
+        if n=='ButtonControl':
+            # In a notification, Dismiss closes a message, not a companion.
+            s=s.replace('local label = self:GetProperty("label")',
+                'local label = self:GetProperty("label")\n\tif label == "Dismiss" and ClientTW.enabled then label = "關閉" end')
+        if n=='PoEAPI':
+            replace('''local server = io.open("LaunchServer.lua", "r")
+\tlocal id = LaunchSubScript(server:read("*a"), "", "ConPrintf,OpenURL,Copy", authUrl)''','''local server = io.open("LaunchServer.lua", "r")
+    local script = server and server:read("*a")
+    if server then server:close() end
+    if not script or #script==0 then
+        callback(nil,"Authorization helper missing. Rebuild with the installer.",false)
+        return false
+    end
+    local id = LaunchSubScript(script, "", "ConPrintf,OpenURL,Copy", authUrl)
+    if not id then
+        callback(nil,"Could not start the authorization helper.",false)
+        return false
+    end''')
+        if n=='ImportTab':
+            replace('main.api:FetchAuthToken(function(_, errCode)','local started = main.api:FetchAuthToken(function(_, errCode)')
+            replace('local clickTime = os.time()', 'if started == false then return end\n\t\tlocal clickTime = os.time()')
+        if n=='Main':
+            if 'TW_DIST' in os.environ:
+                replace('self.userPath = GetScriptPath().."/"', 'self.userPath = GetScriptPath().."/../../"')
+            replace('self.unicode = type(_G.utf8) == "table"', 'self.unicode = true')
+            replace('function main:WrapString(str, height, width)','''function main:WrapString(str, height, width)
+        str=ClientTW.text(str)
+        if str:find("[\\194-\\244]") then return ClientTW.wrap(str,height,width) end''')
+            replace('^8PoB Community Fork','^8Client TW  ·  F9')
+        if n=='Tooltip':
+            replace('local fontToUse\n','text = ClientTW.text(text)\n\t\tlocal fontToUse\n')
+            replace('local popup = data.keywordPopups[id]', '''local popup = data.keywordPopups[id]
+        if ClientTW.enabled then
+            local z=ClientTW.tables.keywordID[id] or ClientTW.text(word)
+            if z~="" and plain:find(z,1,true) then word=z end
+        end''')
+            replace('rowStart = rowStart + rowLength + 1','rowStart = rowStart + rowLength + (line:find("[\\194-\\244]") and 0 or 1)')
+        if n=='PassiveTreeView':
+            replace('local nodeName = node.dn','local nodeName = ClientTW.node(node)')
+            replace('"^xF8E6CA" .. node.dn','"^xF8E6CA" .. nodeName')
+            replace('PCall(search, node.dn:lower(),','PCall(search, ClientTW.alias(node.dn,ClientTW.node(node)):lower(),')
+            replace('PCall(search, line:lower(),','PCall(search, ClientTW.alias(line):lower(),')
+            replace('for i, line in ipairs(mNode.sd) do','for i, line in ipairs(((incSmallPassiveSkillEffect or 0) == 0 and localIncEffect == 0) and ClientTW.nodeLines(mNode.sd) or mNode.sd) do')
+        if n=='PassiveSpec':
+            replace('self.build.buildName, self.curAscendClassId == 0 and self.curClassName or self.curAscendClassName))','ClientTW.text(self.build.buildName), ClientTW.text(self.curAscendClassId == 0 and self.curClassName or self.curAscendClassName)))')
+        if n=='GemSelectControl':
+            replace('''nil, nil, "^ %a':-"''','''nil, nil, "^ %a%d':\\128-\\255%-"''')
+            replace('((" "..gemData.name:lower()):match(pattern))','((" "..gemData.name:lower()):match(pattern) or (" "..ClientTW.gem(gemData):lower()):match(pattern))')
+            replace('self.buf:lower() == self.gems[gemId].name:lower()', '(self.buf:lower() == self.gems[gemId].name:lower() or self.buf:lower() == ClientTW.gem(self.gems[gemId]):lower())')
+            replace('self.gems[gemId].name:lower() == self.buf:lower()', '(self.gems[gemId].name:lower() == self.buf:lower() or ClientTW.gem(self.gems[gemId]):lower() == self.buf:lower())')
+            replace('gemData and gemData.name or "<No matches>"','gemData and ClientTW.gem(gemData) or "<No matches>"')
+            replace('self.skillsTab = skillsTab','self.skillsTab = skillsTab\n\tself.inactiveText = function(s) return ClientTW.tables.skill[s] and ClientTW.enabled and ClientTW.tables.skill[s] or ClientTW.text(s) end')
+        if n=='GemTooltip':
+            replace('.. gemInstance.gemData.name, "FONTIN SC"', '.. ClientTW.gem(gemInstance.gemData), "FONTIN SC"')
+        if n=='ItemsTab':
+            replace('text = entry.text,','text = entry.text, clientID = entry.id,')
+            replace('flavourText = flavour.text or flavour','flavourText = ClientTW.lore(flavour.clientID,flavour.text or flavour)')
+            replace('typeStr = itemOrigin .. " " .. typeStr','typeStr = ClientTW.itemType(itemOrigin,typeStr)')
+            replace('s_format("^x7F7F7F%s", typeStr)','s_format("^x7F7F7F%s", ClientTW.itemType(nil,typeStr))')
+            replace('rarityCode..item.title,','rarityCode..ClientTW.itemLabel(item.title,"unique"),')
+            replace('rarityCode..item.baseName:gsub(" %(.+%)",""),','rarityCode..ClientTW.itemLabel((item.baseName:gsub(" %(.+%)","")),"base"),')
+            replace('for _, modLine in ipairs(modList) do\n\t\t\t\tlocal variantCount = item:GetModLineVariantCount(modLine)', '''local joined=ClientTW.joinMods(item,modList,dbMode,scale)
+            for lineIdx, modLine in ipairs(modList) do
+                local variantCount = item:GetModLineVariantCount(modLine)''')
+            replace('for _ = 1, variantCount do\n\t\t\t\t\t\ttooltip:AddLine(fontSizeBig, formattedModLine,','''if joined and joined[lineIdx]~=nil then formattedModLine=joined[lineIdx] end
+                    for _ = 1, formattedModLine and variantCount or 0 do
+                        tooltip:AddLine(fontSizeBig, formattedModLine,''')
+        if n=='ItemDBControl':
+            replace('item.name:lower(), searchStr','ClientTW.alias(item.name,ClientTW.item(item)):lower(), searchStr')
+            replace('line.line:lower(), searchStr','ClientTW.alias(line.line):lower(), searchStr')
+            replace('colorCodes[item.rarity] .. item.name','colorCodes[item.rarity] .. ClientTW.item(item)')
+        if n=='MinionSearchListControl':
+            for key in ('self.data.minions[minionId].name','self.data.skills[skillId].name'):
+                replace(key+':lower(), searchStr','ClientTW.alias('+key+'):lower(), searchStr')
+        if n=='SearchHost':
+            replace('local searchInfo = { ranges = {}, matches = true }','''local translated=type(value)=="string" and ClientTW.text(value) or value
+    if translated~=value and table.concat(searchWords):find("[\\194-\\244]") then value=translated end
+    local searchInfo = { ranges = {}, matches = true }''')
+            replace('self.searchTerm = self.searchTerm:sub(1, -2)','self.searchTerm = self.searchTerm:gsub("[^\\128-\\191][\\128-\\191]*$", "")')
+        if n=='DropDownControl':
+            replace('local strippedLabel = StripEscapes(label)','local strippedLabel = StripEscapes(ClientTW.text(label))\n\t\tif strippedLabel ~= StripEscapes(label) and not self.searchTerm:find("[\\194-\\244]") then return end')
+        if n=='EditControl':
+            # Keep user text, offsets and clipboard edits in the original language.
+            s='\n'.join(line.replace('DrawStringWidth(','ClientTW.rawWidth(').replace('DrawString(','ClientTW.rawDraw(') if 'self.prompt' not in line and 'self.placeholder' not in line and 'inactiveText' not in line else line for line in s.split('\n'))
+            replace('self.buf = self.buf:sub(1, self.caret - 1 - len) .. self.buf:sub(self.caret)','''while self.caret-len>1 and self.buf:byte(self.caret-len)>=128 and self.buf:byte(self.caret-len)<192 do len=len+1 end
+            self.buf = self.buf:sub(1, self.caret - 1 - len) .. self.buf:sub(self.caret)''')
+            replace('self.buf = self.buf:sub(1, self.caret - 1) .. self.buf:sub(self.caret + len)','''while self.caret+len<=#self.buf and self.buf:byte(self.caret+len)>=128 and self.buf:byte(self.caret+len)<192 do len=len+1 end
+            self.buf = self.buf:sub(1, self.caret - 1) .. self.buf:sub(self.caret + len)''')
+        target=DIST/path.relative_to(SRC)
+        target.parent.mkdir(exist_ok=True,parents=True)
+        if s==path.read_text('utf8'):copy(path,target)
+        else:target.write_text(s,'utf8')
+    print('Packaged',version,DIST)
+if __name__=='__main__':build()

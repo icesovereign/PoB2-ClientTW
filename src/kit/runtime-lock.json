@@ -1,0 +1,15 @@
+{
+  "commit": "8bca2c7351c7f18cd8eb4b5ba345e0b49f3c11ed",
+  "files": {
+    "src/Data/Lang/zh_TW/items.lua": "08b613257651a33f5ca6456c64fe527e55fa3108d60072ec9d0f30a006fc66a0",
+    "src/Data/Lang/zh_TW/passives.lua": "21de7b6ce38dda64cc7b2eb52a72800d0b1ec7ca900afb9aaf785039af075dc1",
+    "src/Data/Lang/zh_TW/pob.lua": "a94213d7b4867cefeb808cdf483252ef2a78e897dde2e5ed78692929b4056ac3",
+    "src/Data/Lang/zh_TW/skills.lua": "b3b063e30172d842a0f20795626e65634906fc3d0051325d9c8fefc4fdda2e70",
+    "src/Data/Lang/zh_TW/stats.lua": "98383ec9ff2561b9c4b77b48e7a744087f4effdfc0ed7be3dd36e443399b68d3",
+    "LICENSE.md": "b61f62cf2b8e301ef2a4a3c5f7de9460fea53327edf9f260b7c746502fc6bf97",
+    "runtime/SimpleGraphic.dll": "148908d0ad211769da3a5805d4fdff9e561ee3fb3bbcf87d04cc511323fb457a",
+    "runtime/SimpleGraphic/Fonts/NotoSansCJK-LICENSE.txt": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+    "runtime/SimpleGraphic/Fonts/NotoSansCJKtc-Regular.otf": "dce08bd4fd91aa8aa76ed8fea4b694c2dfb8550f67871e326843212ddbeb88b4",
+    "runtime/SimpleGraphic/Fonts/UnicodeFallback.tgf": "0d52acbb6baaf81b2c9be626c0fca98394d88819c2b583a1cd5f207e6c7f03ab"
+  }
+}

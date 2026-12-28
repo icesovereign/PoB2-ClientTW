@@ -1,0 +1,62 @@
+Offence/Defence	攻擊／防禦
+Usage Tips:	使用提示：
+- You can copy/paste socket groups using Ctrl+C and Ctrl+V.	- 使用 Ctrl+C 和 Ctrl+V 複製及貼上技能組。
+- Ctrl + Click to enable/disable socket groups.	- 按住 Ctrl 點擊可啟用或停用技能組。
+- Ctrl + Right click to include/exclude in FullDPS calculations.	- 按住 Ctrl 點右鍵可切換是否計入總秒傷。
+- Right click to set as the Main skill group.	- 點右鍵可設為主要技能組。
+This is a list of items that will be shared between all of	此處的物品可供所有
+your builds.	角色配置共用。
+You can add items to this list by dragging them from	從其他清單拖曳物品至此，
+one of the other lists.	即可加入共用清單。
+Elemental Bow	元素弓
+Physical Bow	物理弓
+% to not Consume:	不消耗機率：
+Charge on crit %:	暴擊時獲得充能機率：
+Unmitigated %:	未減免比例：
+Are you always on Full Life?	你是否始終處於滿血狀態？
+Are you always on Low Life?	你是否始終處於貧血狀態？
+Do you always have Energy Shield?	你是否始終擁有能量護盾？
+Chance To Ignore PDR Mode:	無視物理傷害減免機率模式：
+Have you Frozen an enemy Recently?	你近期是否冰凍過敵人？
+Infusion consumed recently?	近期消耗的灌注？
+Are you in Stealth?	你是否處於潛行狀態？
+Has Stealth broken Recently?	你近期是否解除潛行？
+Is the enemy Burning?	敵人是否正在燃燒？
+Is the enemy Ignited?	敵人是否被點燃？
+Is the enemy Chilled?	敵人是否受到冰緩？
+Is the enemy Frozen?	敵人是否被冰凍？
+Is the enemy Shocked?	敵人是否受到感電？
+Is the enemy a Boss?	敵人是否為頭目？
+Enemy Max Resistance is always 75%	敵人最大抗性固定為 75%
+Enemy Base Evasion:	敵人基礎閃避值：
+Boss Skill Preset	頭目技能預設
+Enemy attack / cast time in ms:	敵人攻擊／施放時間（毫秒）：
+Enemy Skill Lightning Damage:	敵人技能閃電傷害：
+Enemy Skill Lightning Pen:	敵人技能閃電穿透：
+Enemy Skill Cold Damage:	敵人技能冰冷傷害：
+Enemy Skill Cold Pen:	敵人技能冰冷穿透：
+Enemy Skill Fire Damage:	敵人技能火焰傷害：
+Enemy Skill Fire Pen:	敵人技能火焰穿透：
+Enemy Skill Chaos Damage:	敵人技能混沌傷害：
+Enemy Skill Chaos Pen:	敵人技能混沌穿透：
+Enemy Skill Physical Damage:	敵人技能物理傷害：
+Save this build as a .build file the in-game build planner can load, or import a tree from one.	將配置存成遊戲內規劃器可讀取的 .build 檔，或從檔案匯入天賦樹。
+Generate a code to share this build with other Path of Building users:	產生代碼，與其他 PoB 使用者分享此配置：
+Note: this code can be very long; you can use 'Share' to shrink it.	代碼可能很長，可使用「分享」縮短。
+To import a build, enter URL or code here:	在此輸入網址或代碼以匯入配置：
+Import a passive tree or skills from a .build file in the save folder:	從儲存資料夾的 .build 檔匯入天賦樹或技能：
+Save location	儲存位置
+All of these effects can be found in the Calcs tab	可在「計算」頁查看這些效果。
+Enter a build code/URL below:	請在下方輸入配置代碼或網址：
+Main Hand	主手
+Off Hand	副手
+MH Inc. Att. Speed:	主手攻擊速度增加：
+MH More Att. Speed:	主手更多攻擊速度：
+MH Att. per second:	主手每秒攻擊次數：
+Inc. Att. Speed	攻擊速度增加
+More Att. Speed	更多攻擊速度
+Att. per second	每秒攻擊次數
+Eff. DPS Mod	有效每秒傷害修正
+Mana Leech Base	魔力偷取基礎值
++(1-3) to Level of all Soul Crystal:  Skills	所有靈魂水晶技能等級 +(1-3)
++(1-3) to Level of all Soul Crystal: Skills	所有靈魂水晶技能等級 +(1-3)

@@ -1,0 +1,132 @@
+"""Smoke-test the real packaged LuaJIT and every new tree row before publishing."""
+from package_tw import *
+from compile_tw import writecsv
+import ctypes as ct,csv,itertools
+os.chdir(DIST)
+if not (DIST/'PoB2-ClientTW.exe').is_file():raise FileNotFoundError('Missing PoB runtime')
+dllDir=os.add_dll_directory(str(DIST))
+lib=ct.CDLL(str(DIST/'lua51.dll'))
+lib.luaL_newstate.restype=ct.c_void_p
+L=ct.c_void_p(lib.luaL_newstate())
+lib.luaL_openlibs(L)
+lib.lua_tolstring.restype=ct.c_char_p
+def run(code):
+    if lib.luaL_loadstring(L,code.encode()) or lib.lua_pcall(L,0,0,0):
+        msg=lib.lua_tolstring(L,-1,None)
+        raise RuntimeError(msg.decode('utf8','replace'))
+def support(name):
+    p=SRC/name
+    if not p.is_file():p=HERE/'support'/name
+    return p.read_text('utf8').removeprefix('#@\n')
+def must(ok,msg):
+    if not ok:raise ValueError(msg)
+def q(s):return json.dumps(s,ensure_ascii=False)
+def batch(cmds):
+    for i in range(0,len(cmds),250):run('\n'.join(cmds[i:i+250]))
+for name in ('Modules','Classes','ClientTW'):
+    batch(['assert(loadfile('+q(p.relative_to(DIST).as_posix())+'))' for p in (DIST/name).rglob('*.lua')])
+run('package.path="./lua/?.lua;./lua/?/init.lua;"..package.path; package.cpath="./?.dll;"..package.cpath; arg={}; io.read=function() end')
+run(support('_SimpleGraphic.def.lua'))
+wrapper=support('HeadlessWrapper.lua').replace('dofile("_SimpleGraphic.def.lua")','')
+must('dofile("Launch.lua")' in wrapper,'Review upstream headless entry point')
+run('function GetScriptPath() return "./isolated/smoke" end; GetRuntimePath=GetScriptPath')
+run(wrapper.replace('dofile("Launch.lua")','dofile("Launch.lua"); function launch:CheckForUpdate() end'))
+run('''assert(not launch.promptMsg,launch.promptMsg);assert(build and ClientTW)
+for _,v in ipairs({"TREE","SKILLS","ITEMS","CALCS","CONFIG","IMPORT","NOTES","COMPARE","PARTY"}) do
+ build.viewMode=v
+ runCallback("OnFrame");assert(not launch.promptMsg,launch.promptMsg)
+end
+assert(ClientTW.text("Ice Shot"):find("[\\194-\\244]"))
+assert(ClientTW.text("+123 to maximum Life"):find("123"))
+assert(ClientTW.text("Ice Shot^x60C060 (Active)"):find(ClientTW.text("Ice Shot"),1,true))
+runCallback("OnKeyDown","F9")
+assert(ClientTW.text("Ice Shot")=="Ice Shot")
+runCallback("OnKeyDown","F9")
+assert(ClientTW.enabled)
+local g=build.skillsTab.gemSlots[1].nameSpec
+g:PopulateGemList()
+g.sortCache={canSupport={},dps={}}
+for _,s in ipairs({"Ice Shot","Lightning Arrow","Arc"}) do
+ g:BuildList(ClientTW.text(s))
+ assert(not g.noMatches and g.gems[g.list[1]].name==s,"Gem search: "..s)
+end
+file=assert(io.open("report/stat-runtime.jsonl","w"))
+json=require("dkjson")
+function test(t)
+ local out=ClientTW.nodeLines(t)
+ assert(#out==#t)
+ for i,s in ipairs(t) do
+  local z=(s~=out[i] and out[i]) or ClientTW.stat(s) or ClientTW.tables.exact[s]
+  local rendered=ClientTW.text(out[i])
+  local source=z and "client" or (rendered==s and "unmatched" or "other")
+  if rendered:find("@%d+@") then error(rendered) end
+  file:write(json.encode({rendered,source}),"\\n")
+ end
+end''')
+def rows(d):
+    with (REPORT/(d+'.csv')).open(encoding='utf-8-sig',newline='') as f:return list(csv.reader(f))[1:]
+stats=rows('node_stats')
+batch(['test({'+','.join(q(r[1]) for r in items)+'})' for _,items in itertools.groupby(stats,key=lambda r:r[0])])
+run('file:close()')
+results=[json.loads(r) for r in (REPORT/'stat-runtime.jsonl').read_text('utf8').splitlines()]
+must(len(results)==len(stats)>1000,'Tree layout changed')
+writecsv('node_stats_result.csv',[['id','en','tw','source'],*[[r[0],r[1],*z] for r,z in zip(stats,results)]])
+counts=Counter(r[1] for r in results)
+must(counts['client']/len(results)>.95,'Tree coverage regression')
+summary=json.loads((REPORT/'coverage.json').read_text('utf8'))
+must((DIST/'LaunchServer.lua').read_bytes()==(SRC/'LaunchServer.lua').read_bytes(),'Authorization helper differs from upstream')
+run('''do
+    local sub,open,openURL,clipboard=LaunchSubScript,io.open,OpenURL,Copy
+    local calls=0
+    function OpenURL() error("Unexpected browser launch") end
+    function Copy() error("Unexpected clipboard access") end
+    local socket=require("socket")
+    assert(type(socket.tcp4)=="function")
+    local file=assert(open("LaunchServer.lua","r"))
+    local expected=file:read("*a");file:close()
+    assert(loadstring(expected))
+    function LaunchSubScript(script)
+        assert(script==expected)
+        calls=calls+1
+        return -9801
+    end
+    local api=new("PoEAPI"):PoEAPI()
+    api:FetchAuthToken(function() error("Unexpected completion") end)
+    assert(calls==1 and launch.subScripts[-9801].callback)
+    launch.subScripts[-9801]=nil
+    io.open=function(name,...) if name~="LaunchServer.lua" then return open(name,...) end end
+    local err
+    assert(api:FetchAuthToken(function(_,msg) err=msg end)==false)
+    assert(calls==1 and err and err:find("helper missing",1,true))
+    LaunchSubScript,io.open,OpenURL,Copy=sub,open,openURL,clipboard
+end''')
+summary['auth_helper']='original file + socket + stubbed launch + missing-file handling OK'
+from audit_ui import scan
+summary['ui']=scan(SRC,REPORT,run)
+summary['node_stats']=dict(counts)
+run('savedOverrides=ClientTW.tables.override;ClientTW.tables.override={};ClientTW.clear()')
+for d,minimum in [('nodes',2000),('classes',20),('gems',500),('bases',700),('uniques',200),('descriptions',500)]:
+    data=rows(d)
+    actual=sum(r[3] in ('id','class','node','skill','base','unique','desc') for r in data)
+    must(len(data)>=minimum and actual/len(data)>.97,'Review '+d+' schema or coverage')
+    if d=='gems':
+        batch(['assert(ClientTW.gem({id='+q(i)+',name='+q(s)+'})=='+q(z)+','+q(s)+')' for i,s,z,t in data if z and t=='id'])
+    if d=='nodes':
+        batch(['assert(ClientTW.node({id='+q(i)+',dn='+q(s)+'})=='+q(z)+','+q(i)+')' for i,s,z,t in data if z and t=='id'])
+    if d=='uniques':
+        batch(['assert(ClientTW.tables.unique['+q(s)+']=='+q(z)+','+q(s)+')' for i,s,z,t in data if z and t=='unique'])
+run('ClientTW.tables.override=savedOverrides;ClientTW.clear()')
+run((HERE/'audit.lua').read_text('utf8'))
+from audit import audit
+summary['unique_tips']=tips=audit(REPORT)
+must(tips['items']>=len(rows('uniques'))*.95 and tips['tooltips']==2*tips['items'],'Missing unique tooltips')
+must(tips['lines'].get('lore',0)>500 and tips['lines'].get('mod',0)>2000,'Tooltip content missing')
+must(tips['flagged_items']<tips['items']*.1,'Check report/unique-review.csv before publishing')
+summary['font_percent']=int(os.environ.get('TW_FONT','110'))
+from baseline import check
+summary['font_ascender']=check(DIST/'SimpleGraphic/Fonts/ClientTW-Fallback.otf',summary['font_percent'])
+must(json.loads((DIST/'SimpleGraphic/Fonts/UnicodeFallback.tgf').read_text('utf8'))['fonts'][0]['scale']==summary['font_percent']/100,'Font scale mismatch')
+lib.lua_close(L)
+summary.update(tree=LATEST,smoke='OK')
+(REPORT/'checks.json').write_text(json.dumps(summary,indent=2,ensure_ascii=False),'utf8')
+print('Smoke OK',summary)

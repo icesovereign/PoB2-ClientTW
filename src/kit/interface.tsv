@@ -1,0 +1,350 @@
+Endgame (-60%)	終局（-60%）
+Enemy Corpse Life:	敵人屍體生命：
+Are you always on Full Mana?	你是否始終滿魔？
+Are you always on High Mana?	你是否始終處於高魔力狀態？
+Are you always on Low Mana?	你是否始終處於低魔力狀態？
+Are you always on Full Energy Shield?	你是否始終擁有全滿的能量護盾？
+Are you always on Low Energy Shield?	你是否始終處於低能量護盾狀態？
+Current Energy Shield percentage:	目前能量護盾百分比：
+Are you on low Runic Ward?	你的符文保護是否偏低？
+Are you missing Runic Ward?	你的符文保護是否未滿？
+Do you have no Runic Ward?	你是否沒有符文保護？
+Are your Minions always on Full Life?	你的召喚物是否始終滿血？
+Minion is always on Full Energy Shield?	召喚物是否始終擁有全滿的能量護盾？
+Life regen calculation mode:	生命再生計算方式：
+Disable EHP gain on block/suppress:	停用格擋／壓抑時的有效生命增益：
+Disable Emperor's Vigilance Bypass	停用帝王的警惕之穿透效果
+# of seconds stationary:	靜止秒數：
+Include in Mana spent Recently?	計入近期消耗的魔力？
+Is Avian's Might active?	飛羽意志是否生效？
+Is Avian's Flight active?	飛羽飄翔是否生效？
+Is Cat's Stealth active?	傲貓隱身是否生效？
+Is Cat's Agility active?	傲貓姣捷是否生效？
+Last 25% of attached duration?	處於附著持續時間的最後 25%？
+Last 50% of attached duration?	處於附著持續時間的最後 50%？
+Enemy Life % higher than Player?	敵人的生命百分比是否高於玩家？
+Damage % (if not maximum):	傷害百分比（未達最大值時）：
+Cyclone Elemental Ground:	旋風斬的元素地面：
+Demonflame Stacks	惡魔烈焰層數
+Is Embrace Madness active?	擁抱瘋癲是否生效？
+Eye of Winter gained Cold Damage:	凜冬之眼獲得的冰冷傷害：
+Eye of Winter gained Fire Damage:	凜冬之眼獲得的火焰傷害：
+Eye of Winter gained Lightning Damage:	凜冬之眼獲得的閃電傷害：
+Glorious Madness Stacks	榮耀瘋癲層數
+Is Fresh Meat active?	小鮮肉是否生效？
+Is Slipstream active?:	激流是否生效？
+Overkill damage:	溢出傷害：
+Incision Support:	切割輔助：
+Is Infusion active?	灌注是否生效？
+# of Jagged Edge Shards:	裂碎刺刃碎片數量：
+Source rate for Intuitive Link	連結：直覺的觸發來源頻率
+Missing Unreserved Mana %:	已損失的未保留魔力百分比：
+Seconds building Stoicism:	累積堅忍的秒數：
+Enemy has Parry Debuff	敵人受到招架減益效果
+Is Physical Aegis depleted?	物理聖盾是否耗盡？
+Is the enemy marked with Signal Prey?	敵人是否已被標記為獵物？
+Amount of Rage Sacrificed (if not maximum):	獻祭的怒火（未達最大值時）：
+Scorching Ray Totem stage count:	熾灼奔流圖騰階段數：
+Enable Summoned Ursa's Rallying Cry:	啟用召喚巨熊的激勵戰吼：
+Disable Slashing Horror's Enrage:	停用斬擊恐魔的狂怒：
+Sanguimancer Demon not on Low Life:	血術惡魔未處於貧血狀態：
+Enable Holy Relic's Boon Aura:	啟用聖物的恩惠光環：
+% chance for second proj to hit:	第二個投射物擊中機率：
+Pustule Damage Taken %:	膿包承受傷害百分比：
+Twister gained Cold Element:	龍捲風獲得冰冷元素：
+Twister gained Fire Element:	龍捲風獲得火焰元素：
+Twister gained Lightning Element:	龍捲風獲得閃電元素：
+Charm Charges used per second:	每秒消耗的護符充能：
+Whirlwind gained Cold Element:	旋風獲得冰冷元素：
+Whirlwind gained Fire Element:	旋風獲得火焰元素：
+Whirlwind gained Lightning Element:	旋風獲得閃電元素：
+% Wave of Conviction duration expired:	信念浪湧已過的持續時間百分比：
+Total life pool of Sentinel of Radiance	光輝哨兵的總生命
+Total Vaal Rejuvenation Totem Life:	瓦爾．回春圖騰的總生命：
+# of Sacrificial Flames:	獻祭烈焰數量：
+# of Leviathan Scales:	利維坦鱗片數量：
+# of Dark Whispers:	黑暗低語數量：
+Ruthless Support Mode:	殘暴輔助模式：
+Are you Leeching Life?	你是否正在偷取生命？
+Are you Leeching Energy Shield?	你是否正在偷取能量護盾？
+Are you Leeching Mana?	你是否正在偷取魔力？
+Minion is Leeching Energy Shield?	召喚物是否正在偷取能量護盾？
+Do you have a Life Flask active?	生命藥劑是否生效？
+Do you have a Mana Flask active?	魔力藥劑是否生效？
+Used a Life Flask in past 8 Seconds?	過去 8 秒內使用過生命藥劑？
+Used a Mana Flask in past 8 Seconds?	過去 8 秒內使用過魔力藥劑？
+Flask charges consumed for Bloodwell:	鮮血之井消耗的藥劑充能：
+# of Buried Blades in your Presence:	你存在範圍內的埋藏之刃數量：
+Are you on Burning Ground?	你是否位於燃燒地面？
+Are you on Ignited Ground?	你是否位於點燃地面？
+Are you on Chilled Ground?	你是否位於冰緩地面？
+Are you on Shocked Ground?	你是否位於感電地面？
+Are you Burning?	你是否正在燃燒？
+Are you Ignited?	你是否被點燃？
+Are you Scorched?	你是否受到焦灼？
+Are you Chilled?	你是否受到冰緩？
+Effect of Chill:	冰緩效果：
+Did you Chill yourself?	你是否使自己受到冰緩？
+Are you Frozen?	你是否被冰凍？
+Are you Brittle?	你是否處於易碎狀態？
+Are you Shocked?	你是否受到感電？
+Are you Sapped?	你是否受到殘喘？
+Is the hit an Opening Blow?	此次擊中是否為先手打擊？
+Is Blazing Critical active?	燃焰暴擊是否生效？
+Have your Herald Skills Crit Recently?	你的捷技能近期是否造成暴擊？
+Lost a Non-Vaal Guard Skill buff recently?	近期失去過非瓦爾守護技能的增益效果？
+Killed a Shocked enemy in the last 3 Seconds?	過去 3 秒內擊殺過感電敵人？
+# of Shocked Enemies Killed Recently:	近期擊殺的感電敵人數量：
+# of Non-Shocked Enemies Shocked Recently:	近期使未感電敵人感電的數量：
+Have you Chilled an enemy Recently?	你近期是否冰緩過敵人？
+Have you Shattered an enemy Recently?	你近期是否粉碎過敵人？
+Have you Ignited an enemy Recently?	你近期是否點燃過敵人？
+# of Ignites applied Recently:	近期施加的點燃次數：
+Have you Shocked an enemy Recently?	你近期是否使敵人感電？
+# of Life spent Recently:	近期消耗的生命：
+# of Life spent in past 8s:	過去 8 秒消耗的生命：
+# of Mana spent Recently:	近期消耗的魔力：
+Are you Readied?	你是否已預備？
+Have you been hit by Fire Recently?	你近期是否被火焰擊中？
+Have you been hit by Cold Recently?	你近期是否被冰冷擊中？
+Have you been hit by Light. Recently?	你近期是否被閃電擊中？
+Taken Fire Damage from enemy Hit Recently?	近期是否受到敵人擊中的火焰傷害？
+Energy Shield Recharge started Recently?	能量護盾近期是否開始充能？
+ES Recharge started past 2 seconds?	能量護盾過去 2 秒內開始充能？
+Is Pendulum of Destruction active?	毀滅之鐘是否生效？
+Is Bastion of Hope active?	希望壁壘是否生效？
+Is Magmatic Strikes active?	熔岩打擊是否生效？
+Is Champion's Intimidate active?	冠軍的威嚇是否生效？
+Have you used a Fire Skill Recently?	你近期是否使用過火焰技能？
+Have you used a Cold Skill Recently?	你近期是否使用過冰冷技能？
+Used a Glory Skill in the past 20s?	過去 20 秒內使用過榮耀技能？
+Used a Skill from Ready Stance Recently?	近期從準備姿態使用過技能？
+Gamblesprint Movement Speed	豪賭的移動速度
+PvP Tvalue override (ms):	玩家對戰時間參數（毫秒）：
+Custom PvP Damage multiplier percent:	自訂玩家對戰傷害倍率百分比：
+Reserved Nightguard:	已保留的夜禦：
+# of Hazards triggered in past 8s:	過去 8 秒觸發的危害數量：
+# bolts reloaded past 4 seconds	過去 4 秒裝填的弩箭數量
+Is the enemy on Full Life?	敵人是否滿血？
+Is the enemy on Low Life?	敵人是否處於貧血狀態？
+# of Poisons converted:	轉換的中毒層數：
+Additional Decay inflicted per second:	每秒額外施加的腐蝕：
+Does the enemy always have Decay?	敵人是否持續受到腐蝕？
+#% of Curse Expired on enemy:	敵人身上詛咒已過的持續時間百分比：
+# of Ignites on enemy (if not average):	敵人身上的點燃數量（非平均值）：
+Is the enemy Scorched?	敵人是否受到焦灼？
+Effect of Scorched:	焦灼效果：
+Scorch Stacks	焦灼層數
+Is the enemy on Scorched Ground?	敵人是否位於焦灼地面？
+Chill Stacks	冰緩層數
+Is the enemy Chilled by your Hits?	你的擊中是否使敵人冰緩？
+Hoarfrost Stacks	白霜層數
+Is the enemy on Chilled Ground?	敵人是否位於冰緩地面？
+Is the enemy Brittle?	敵人是否處於易碎狀態？
+Effect of Brittle:	易碎效果：
+Is the enemy on Brittle Ground?	敵人是否位於易碎地面？
+Effect of Shock (if not maximum):	感電效果（未達最大值時）：
+Shock Stacks	感電層數
+Is the enemy Electrocuted?	敵人是否觸電？
+Is the enemy on Shocked Ground?	敵人是否位於感電地面？
+Is the enemy Sapped?	敵人是否受到殘喘？
+Effect of Sap:	殘喘效果：
+Is the enemy on Sapped Ground?	敵人是否位於殘喘地面？
+# of Freeze / Shock / Ignite on enemy:	敵人身上的冰凍／感電／點燃數量：
+Is the enemy Exposed to Fire?	敵人是否受到火焰曝曬？
+Is the enemy Exposed to Cold?	敵人是否受到冰冷曝曬？
+Is the enemy Exposed to Lightning?	敵人是否受到閃電曝曬？
+Critical Weakness stacks:	暴擊弱點層數：
+Does the enemy have Energy Shield?	敵人是否有能量護盾？
+Is the enemy in a Chilling area?	敵人是否位於冰緩區域？
+Is the enemy in the Frost Shield area?	敵人是否位於寒霜護盾範圍內？
+Enemy was Hit by Fire Damage?	敵人曾被火焰傷害擊中？
+Enemy was Hit by Cold Damage?	敵人曾被冰冷傷害擊中？
+Enemy was Hit by Light. Damage?	敵人曾被閃電傷害擊中？
+Is the enemy in RF or Scorching Ray:	敵人位於正義之火或熾灼奔流範圍？
+Is the enemy in your Link beams?	敵人位於你的連結光束內？
+Enemy hit you with Fire Damage?	敵人以火焰傷害擊中你？
+Enemy hit you with Cold Damage?	敵人以冰冷傷害擊中你？
+Enemy hit you with Light. Damage?	敵人以閃電傷害擊中你？
+Guardian/Pinnacle Boss	守護者／巔峰頭目
+20% Delirious	20% 譫妄
+40% Delirious	40% 譫妄
+60% Delirious	60% 譫妄
+80% Delirious	80% 譫妄
+100% Delirious	100% 譫妄
+Enemy Skill Roll Range %:	敵人技能數值範圍百分比：
+PvP Average Hit	對戰平均擊中
+PvP Average Damage	對戰平均傷害
+PvP Hit DPS	對戰每秒擊中傷害
+Decay Inflicted/s	每秒施加腐蝕
+Decay Uptime	腐蝕覆蓋率
+PvP Hit Taken	對戰承受擊中
+Total Nightguard	夜禦總量
+Reserved Nightguard	已保留的夜禦
+%Inc Life	生命增加百分比
+ES Leech Amount	能量護盾偷取量
+ES Leech Duration	能量護盾偷取持續時間
+Full Dot DPS	總持續秒傷
+Damage Type	傷害類型
+Hit Share	擊中佔比
+Leechable Dmg	可偷取傷害
+Base Leech	基礎偷取
+Non-Crit Hits	非暴擊擊中
+Instant Leech Rate:	立即偷取速率：
+Over-Time Leech:	持續偷取：
+Gain on Hit Rate:	擊中回復速率：
+Mult	倍率
+Crit	暴擊
+Final	最終
+Incoming	承受
+Pool	總量
+Multi	倍率
+Multiplier	倍率
+Degen	持續流失
+Inputs	輸入值
+Description	說明
+Skill PvP Average Hit	技能對戰平均擊中
+Tvalue Override (ms)	指定時間參數（毫秒）
+PvP Multiplier	對戰倍率
+MH PvP Average Hit	主手對戰平均擊中
+OH PvP Average Hit	副手對戰平均擊中
+PvP Average Dmg	對戰平均傷害
+Skill PvP DPS	技能對戰秒傷
+Poison Stored/s	每秒儲存的中毒
+Time to Full	蓄滿時間
+Nova Releases/s	每秒釋放新星
+Maximum Energy	最大能量
+Energy per second	每秒能量
+Avg. Overlapping	平均重疊次數
+MH Crit Bifurcates	主手暴擊分岔
+OH Crit Bifurcates	副手暴擊分岔
+MH DMG Mod.	主手傷害修正
+OH DMG Mod.	副手傷害修正
+Spirit % Cost	精魂百分比消耗
+Mana % Cost	魔力百分比消耗
+Mana % per second	每秒魔力百分比
+Life % Cost	生命百分比消耗
+Life % per second	每秒生命百分比
+ES % Cost	能量護盾百分比消耗
+ES % per second	每秒能量護盾百分比
+Runic Ward % Cost	符文保護百分比消耗
+Remnant Recipient	痕跡接收者
+Life per Remnant	每個痕跡的生命
+Mana per Remnant	每個痕跡的魔力
+Decay Debuff	腐蝕減益
+Decay Inflicted	施加腐蝕
+Total Inflicted	施加總量
+Config	配置
+Total Removed	移除總量
+Life Leech Base	生命偷取基礎值
+MH Life Leech Base	主手生命偷取基礎值
+OH Life Leech Base	副手生命偷取基礎值
+Leech Speed	偷取速度
+Recovery Rate	回復率
+Instant Leech	立即偷取
+ES Leech Base	能量護盾偷取基礎值
+MH ES Leech Base	主手能量護盾偷取基礎值
+OH ES Leech Base	副手能量護盾偷取基礎值
+MH K.B. Chance	主手擊退機率
+MH K.B. Dist.	主手擊退距離
+OH K.B. Chance	副手擊退機率
+OH K.B. Dist.	副手擊退距離
+IIQ for Normal Mobs	普通怪物物品數量
+IIR for Magic Mobs	魔法怪物物品稀有度
+% to not Consume	不消耗機率
+Charge on crit %	暴擊獲得充能機率
+Sap Avoid Ch.	避免殘喘機率
+PvP Hit taken	對戰承受擊中
+Enemy PvP Multiplier	敵人對戰倍率
+ES Bypass %	穿透能量護盾比例
+Unmitigated %	未減免比例
+effective	有效
+Increased Small	增加至小型
+Increased Medium	增加至中型
+Increased Large	增加至大型
+Increased Very Large	增加至超大型
+Opt-in to weekly beta test builds:	參加每週測試版：
+Do not Autosave builds while on Dev branch	使用開發分支時停用自動儲存
+More/less	更多／更少
+Inc/red	增加／減少
+Efficiency More/less	效率更多／更少
+Total from	總計來自
+Shift + Right-Click to add a build note (PoE2 .build export)	按住 Shift 點右鍵加入配置筆記（用於遊戲的 .build 匯出）
+Character Import	匯入角色
+Character import status	角色匯入狀態
+Choose character to import data from:	選擇要匯入的角色：
+To start importing a character, select your character's realm:	請先選擇角色所在的伺服器：
+Authorize with Path of Exile	前往流亡黯道授權
+Logout from Path of Exile API	登出流亡黯道帳號
+Authentication failed	授權失敗
+Authentication failed:	授權失敗：
+Authorization helper missing. Rebuild with the installer.	缺少授權程式，請在安裝器中選擇強制重建。
+Could not start the authorization helper.	無法啟動授權程式，請稍後再試。
+Timeout reached without a response received by the local server	本機未收到授權回應，請重新授權。
+OAuth state mismatch	授權狀態不符，請重新授權。
+Not authenticated	尚未授權
+Authenticated	授權成功
+Retrieving character list...	正在取得角色清單…
+Sign-in is required.	請先登入。
+Account profile is private.	帳號個人檔案未公開。
+Account name is incorrect.	帳號名稱不正確。
+Error processing character list, try again later	無法處理角色清單，請稍後再試。
+The account has no characters to import.	這個帳號沒有可匯入的角色。
+Character list successfully retrieved.	已取得角色清單。
+Retrieving character data...	正在取得角色資料…
+Failed to retrieve character data, try again.	無法取得角色資料，請重試。
+Error processing character data, try again later.	無法處理角色資料，請稍後再試。
+Passive tree and jewels successfully imported.	已匯入天賦樹與珠寶。
+Items and skills successfully imported.	已匯入物品與技能。
+Open the build planner save folder.	開啟遊戲內規劃器的儲存資料夾。
+Adds the file's passive tree to this build as a new tree.	將檔案中的天賦樹新增至此配置。
+Adds the file's skills to this build as a new skill set.	將檔案中的技能以新技能組合加入此配置。
+Tree Import	匯入天賦樹
+Skill Import	匯入技能
+Error retrieving character list, try again (	無法取得角色清單，請重試（
+Error importing character data, try again (	無法匯入角色資料，請重試（
+Unrecognised Gems	無法辨識的寶石
+Affix: Tier	詞綴：階級
+Roll	數值
+Allocating	配置
+Bloodmarked	鮮血標記
+Requires Class	職業需求
+Attributes in Radius:	範圍內的能力值：
+Twice Corrupted	雙重汙染
+Tip: Press Ctrl+D	提示：按下 Ctrl+D
+Removing this item from	移除此物品
+Bosses:	頭目：
+World area not found:	找不到區域：
+Can support	可輔助
+Available node options are:	可選擇的天賦：
+This node can only be allocated to a weapon set, but you are not in weapon set allocation mode.	此天賦僅能配置於武器組，請切換至武器組配置模式。
+This node is a quest flag node and may have special allocation requirements in game.	此為任務天賦，遊戲中可能需要滿足特殊條件才能配置。
+Requires allocation of node:	需先配置天賦：
+Tip: Hold Alt and hover an underlined keyword to see what it means.	提示：按住 Alt 並將游標移至有底線的關鍵字，即可查看說明。
+This skill reserves Spirit in all weapon sets and must be enabled in all sets.	此技能在所有武器組中保留精魂，須在所有武器組中啟用。
+This skill cannot be used with the weapons equipped in Set	此技能無法搭配下列武器組中的武器使用
+At +20% Quality:	品質 +20% 時：
+Note: `count` numeric value scales the DPS of associated skill by a scalar.	「數量」會等比例調整對應技能的每秒傷害。
+To be used with totems, minions, shot-gunning of projectiles (e.g., VD, magma-orbs),	適用於圖騰、召喚物、能同時擊中目標的多個投射物、
+multi-hit projectiles (e.g. ball-lightning), traps, mines.	可多次擊中的投射物（如天雷之珠）、陷阱與地雷。
+Active Skill #	主動技能 #
+Specify maximum number of item pages to retrieve per search from PoE Trade.	設定每次向交易市集查詢時取得的最大物品頁數。
+Sorted by	排序依據
+Control + click to open in web-browser	按住 Ctrl 點擊可在瀏覽器中開啟
+Enter a valid trade URL	請輸入有效的交易網址
+Jewel Slot:	珠寶插槽：
+Minimum Runic Ward on the item, including local modifiers and maximum quality.	物品所需的最低符文保護，包含局部詞綴及最高品質。
+Min Runic Ward:	最低符文保護：
+Required Stats	必要屬性
+Blocked Stats	排除屬性
+Points used:	已用點數：
+Resolving PoEURL link...	正在解析天賦樹短網址…
+PoEURL Shortener	天賦樹縮網址
+Xibaqua (Divine Flesh)	夏巴夸（神聖血肉）
+Rakiata (Tempered by War)	萊基亞塔（戰爭淬煉）
+Click to generate and copy a trade URL for searching for jewels in this list.	點擊即可產生並複製用來搜尋清單中珠寶的交易網址。
+Paste the URL in a web browser to search.	將網址貼到瀏覽器即可搜尋。
+Shift + Right-Click to add a build note (PoE2 .build export)	按住 Shift 並按滑鼠右鍵新增構築筆記（供 PoE2 匯出 .build 檔使用）
+Save this build as a .build file the in-game build planner can load, or import a tree from one.	將此構築另存為遊戲內規劃器可讀取的 .build 檔，或從檔案匯入天賦樹。
+Import a passive tree or skills from a .build file in the save folder:	從儲存資料夾的 .build 檔匯入天賦樹或技能：
+Tip: Hold Alt and hover an underlined keyword to see what it means.	按住 Alt 並將游標移到有底線的關鍵字上，即可查看說明。
