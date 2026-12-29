@@ -9,7 +9,7 @@ using System.Windows.Media.Imaging;
 
 static class Atlas {
     static void Page(GlyphTypeface face,string text,int em,int columns,string path) {
-        int cell=em+4, side=columns*cell;
+        int padding=em>32?3:2, cell=em+2*padding, side=columns*cell;
         var visual=new DrawingVisual();
         TextOptions.SetTextRenderingMode(visual,TextRenderingMode.Grayscale);
         TextOptions.SetTextHintingMode(visual,TextHintingMode.Fixed);
@@ -23,7 +23,7 @@ static class Atlas {
                     ids[i]=face.CharacterToGlyphMap[text[start+i]];
                     advances[i]=cell;
                 }
-                var origin=new Point(2,(start/columns)*cell+em);
+                var origin=new Point(padding,(start/columns)*cell+em);
                 var run=new GlyphRun(face,0,false,em,1.0f,ids,origin,advances,null,null,null,null,null,null);
                 draw.DrawGlyphRun(Brushes.White,run);
             }
@@ -74,7 +74,8 @@ static class Atlas {
             string ui=common.ToString();
             int columns=(int)Math.Ceiling(Math.Sqrt(ui.Length));
             File.WriteAllText(Path.Combine(dir,"ui.txt"),ui,new UTF8Encoding(false));
-            for(int em=8;em<20;em++)Page(face,ui,em,columns,Path.Combine(dir,"ui"+em+".png"));
+            // A 20-unit label at 250% UI scale and 120% font size needs 42 pixels.
+            for(int em=8;em<=42;em++)Page(face,ui,em,columns,Path.Combine(dir,"ui"+em+".png"));
             return 0;
         }catch(Exception e){Console.Error.WriteLine(e);return 1;}
     }

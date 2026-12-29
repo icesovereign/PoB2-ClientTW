@@ -1,27 +1,21 @@
 """Manage separate read-only snapshots of the public PoB2 repository without installing Git."""
-import hashlib,json,os,re,shutil,time,urllib.request,urllib.error,urllib.parse,zipfile,uuid
+import hashlib,http.client,json,mmap,os,re,shutil,struct,urllib.error,urllib.parse,zipfile,uuid,zlib
+from concurrent.futures import ThreadPoolExecutor,as_completed
+from transfer import fetch
 from pathlib import Path,PurePosixPath
 REPO='PathOfBuildingCommunity/PathOfBuilding-PoE2'
 API='https://api.github.com/repos/'+REPO+'/'
 MAX_SIZE=1500*1024**2
 BRANCHES=('master','dev')
-def stream(url,timeout):
-    req=urllib.request.Request(url,headers={'User-Agent':'PoB2-ClientTW/3','Accept':'application/vnd.github+json' if url.startswith(API) else '*/*'})
-    r=urllib.request.urlopen(req,timeout=timeout)
-    if not r.url.startswith('https://'):r.close();raise ValueError('Expected HTTPS')
-    return r
-def read(url,limit,timeout=25):
-    with stream(url,timeout) as r:
-        data=r.read(limit+1)
-        if len(data)>limit:raise ValueError('Too large: '+url)
-        return data
+def read(url,limit,timeout=20):
+    return fetch(url,limit,timeout,attempts=3)
 def latest(branch):
     if branch not in BRANCHES:raise ValueError('Unknown branch')
     try:
         refs=read('https://github.com/'+REPO+'.git/info/refs?service=git-upload-pack',8*1024**2)
         head=re.search(rb'([a-f0-9]{40}) refs/heads/'+branch.encode()+rb'(?:\x00|\n)',refs)
         if head:return head[1].decode()
-    except OSError:pass
+    except (OSError,http.client.HTTPException):pass
     sha=json.loads(read(API+'commits/'+branch,12*1024**2))['sha']
     if not re.fullmatch('[0-9a-f]{40}',sha):raise ValueError('Invalid commit id')
     return sha
@@ -53,6 +47,7 @@ def parse_tree(obj,sha):
         if (path.is_absolute() or key!=path.as_posix() or '..' in path.parts or '\\' in key
                 or any(reserved_component(part) for part in path.parts)):
             raise ValueError('Invalid Git path: '+key)
+        if not isinstance(row['size'],int) or row['size']<0:raise ValueError('Invalid blob size')
         files[key]=(row['size'],row['sha'])
     if len({k.casefold() for k in files})!=len(files) or sum(v[0] for v in files.values())>MAX_SIZE:raise ValueError('Unexpected file tree')
     for k in ('manifest.xml','src/Launch.lua','src/LaunchServer.lua','src/GameVersions.lua','runtime/lua51.dll','runtime/socket.dll'):
@@ -64,16 +59,76 @@ def write(dest,data):
     dest.parent.mkdir(exist_ok=True,parents=True)
     dest.write_bytes(data)
 def download(sha,dest):
-    url='https://codeload.github.com/'+REPO+'/zip/'+sha
     print('正在從官方 GitHub 下載 PoB2 原版，首次約 500 MB…',flush=True)
-    with stream(url,150) as r,dest.open('wb') as f:
-        size=0;at=0
-        while block:=r.read(512*1024):
-            size+=len(block)
-            if size>MAX_SIZE:raise ValueError('Oversized Git archive')
-            f.write(block)
-            if time.monotonic()-at>=4:
-                print('已下載 %.1f MB'%(size/1048576),flush=True);at=time.monotonic()
+    url='https://codeload.github.com/'+REPO+'/zip/'+sha
+    return fetch(url,MAX_SIZE,part=dest,valid=zipfile.is_zipfile,archive=True,attempts=3)
+
+def salvage(archive,sha,missing,files,parts):
+    """A streaming ZIP may lack a central directory. Keep only exact Git blobs.
+
+    Read only local headers with known paths and sizes bounded by the Git tree.
+    Never use an archive-provided path for writes. Any unknown format is skipped.
+    """
+    if not archive.exists() or not archive.stat().st_size:return
+    prefix=('PathOfBuilding-PoE2-'+sha+'/').encode()
+    todo=set(missing)
+    with archive.open('rb') as src,mmap.mmap(src.fileno(),0,access=mmap.ACCESS_READ) as buf:
+        pos=0
+        while todo:
+            pos=buf.find(b'PK\x03\x04',pos)
+            if pos<0 or pos+30>len(buf):break
+            method=struct.unpack_from('<H',buf,pos+8)[0]
+            n,extra=struct.unpack_from('<HH',buf,pos+26)
+            pos+=30
+            if n>1024 or not buf[pos:pos+n].startswith(prefix):continue
+            try:key=buf[pos+len(prefix):pos+n].decode('utf8')
+            except UnicodeError:continue
+            if key not in todo:continue
+            start=pos+n+extra
+            size,digest=files[key]
+            if size>64*1024**2:continue
+            if method==0:data=buf[start:start+size]
+            elif method==8:
+                z=zlib.decompressobj(-15)
+                try:data=z.decompress(buf[start:start+size+65536],size+1)
+                except zlib.error:continue
+                if not z.eof:continue
+            else:continue
+            if good(data,files[key]):
+                write(parts/(digest+'.part'),data)
+                todo.remove(key)
+    print('已從中斷的壓縮檔驗證並保留 %d 個檔案。'%(len(missing)-len(todo)),flush=True)
+
+def individual(sha,stage,files,missing,parts):
+    # Identical blobs occur across several tree versions. Only one worker owns each part.
+    groups={}
+    for key in missing:groups.setdefault(files[key],[]).append(key)
+    def obtain(meta,attempts=3):
+        keys=groups[meta]
+        part=parts/(meta[1]+'.part')
+        url='https://raw.githubusercontent.com/'+REPO+'/'+sha+'/'+urllib.parse.quote(keys[0])
+        data=fetch(url,meta[0],part=part,valid=lambda b:good(b,meta),attempts=attempts)
+        for key in keys:write(stage/key,data)
+        return len(keys)
+    failures=0
+    count=0
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        jobs={pool.submit(obtain,meta):meta for meta in groups}
+        for job in as_completed(jobs):
+            try:count+=job.result()
+            except (OSError,http.client.HTTPException):
+                failures+=1
+                # Avoid thousands of doomed requests on a disconnected network.
+                if failures>=4:
+                    for pending in jobs:pending.cancel()
+                    break
+            if count and count%100==0:print('已驗證 %d/%d 個檔案。'%(count,len(missing)),flush=True)
+    if failures:
+        print('降低並行數，逐一續傳未完成的檔案。',flush=True)
+        for meta,keys in groups.items():
+            if all((stage/k).is_file() for k in keys):continue
+            obtain(meta,8)
+
 def unpack(archive,stage,sha,files):
     with zipfile.ZipFile(archive) as z:
         prefix='PathOfBuilding-PoE2-'+sha+'/'
@@ -104,23 +159,27 @@ def materialize(root,sha,files,seed=None,archive=None):
                     if good(data,meta):write(stage/key,data);continue
                 missing.append(key)
         else:missing=list(files)
-        if len(missing)<=80:
-            print('重用 %d 個檔案，僅需下載 %d 個檔案。'%(len(files)-len(missing),len(missing)),flush=True)
-            for key in missing:
-                meta=files[key]
-                url='https://raw.githubusercontent.com/'+REPO+'/'+sha+'/'+urllib.parse.quote(key)
-                data=read(url,meta[0],100)
-                if not good(data,meta):raise ValueError('Git content mismatch: '+key)
-                write(stage/key,data)
-        else:
-            if not archive:
-                archive=stage/'source.zip'
-                download(sha,archive)
-            print('正在驗證官方 Git 清單中的 %d 個檔案…'%len(files),flush=True)
+        parts=root/('.parts-'+sha)
+        if parts.is_symlink() or parts.resolve()!=root.resolve()/parts.name:raise ValueError('Invalid cache directory')
+        parts.mkdir(exist_ok=True)
+        partial=parts/'source.zip.part'
+        if archive and len(missing)>80:
             unpack(archive,stage,sha,files)
-            if archive==stage/'source.zip':archive.unlink()
+        else:
+            print('重用 %d 個檔案，僅需下載 %d 個檔案。'%(len(files)-len(missing),len(missing)),flush=True)
+            if len(missing)>80 and not any(f.stat().st_size and len(f.stem)==40 for f in parts.glob('*.part')):
+                try:
+                    download(sha,partial)
+                    print('正在驗證官方 Git 清單中的 %d 個檔案…'%len(files),flush=True)
+                    unpack(partial,stage,sha,files)
+                    missing=[]
+                except (OSError,http.client.HTTPException,zipfile.BadZipFile,KeyError,ValueError,zlib.error) as err:
+                    print('整包下載未完成，改為多線程逐檔驗證。',type(err).__name__,flush=True)
+                    salvage(partial,sha,missing,files,parts)
+            if missing:individual(sha,stage,files,missing,parts)
         (stage/'.complete').write_text(sha,'ascii')
         stage.rename(dest)
+        shutil.rmtree(parts,ignore_errors=True)
         return dest
     except Exception:
         if stage.parent==root and stage.name.startswith('.build-') and stage.exists() and not stage.is_symlink():
@@ -135,7 +194,7 @@ def manage(home,branch,cfg,local,status,offline=False):
     try:
         if offline:raise ConnectionError('離線模式')
         sha=latest(branch)
-    except (OSError,TimeoutError,urllib.error.URLError) as e:
+    except (OSError,http.client.HTTPException) as e:
         if offline and not cached:raise RuntimeError('未快取此分支，首次安裝需要網路。') from e
         print('暫時無法確認最新版本，沿用快取或安裝器內指定的官方版本。',flush=True)
         sha=old if cached else index[branch]

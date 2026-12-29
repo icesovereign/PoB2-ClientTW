@@ -4,7 +4,7 @@ using System.Reflection;
 using System.Linq;
 
 [assembly: AssemblyProduct("PoB2 Client TW")]
-[assembly: AssemblyVersion("0.3.1.0")]
+[assembly: AssemblyVersion("0.3.2.0")]
 #if PLAY
 [assembly: AssemblyTitle("PoB2 啟動器")]
 #elif CONFIG

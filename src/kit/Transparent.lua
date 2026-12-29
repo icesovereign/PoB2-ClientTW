@@ -21,7 +21,7 @@ local slots=positions(index)
 local common=assert(io.open(root.."ClientTW/ui.txt","rb"))
 local ui,columns=positions(common:read("*a"))
 common:close()
-local pages,widths={},{}
+local pages,widths,lastScale={},{},nil
 local function page(name)
     if pages[name]==nil then
         local handle=NewImageHandle()
@@ -30,15 +30,15 @@ local function page(name)
     end
     return pages[name]
 end
-local function glyph(x,y,h,ch,slot)
+local function glyph(x,y,h,ch,slot,scale)
     local em=h*percent*10/1448
     local px=math.ceil(em)
-    local topY=y+math.ceil(ascent*em/1000)
-    -- Match texels to screen pixels for UI sizes, keeping fractional positions out of the sampler.
-    local small=px>=8 and px<20 and ui[ch]
+    local topY=math.floor(y*scale+0.5)+math.ceil(ascent*em/1000)
+    local small=px>=8 and px<=42 and ui[ch]
     local tex=small and page("ui"..px)
     local cols=columns
-    local inset,side=2,px+4
+    local inset=px>32 and 3 or 2
+    local side=px+2*inset
     if tex then
         slot=small
     else
@@ -50,7 +50,9 @@ local function glyph(x,y,h,ch,slot)
         side=px+2*inset
     end
     local col,row=slot%cols,math.floor(slot/cols)
-    DrawImage(tex,x-inset,topY-px,side,side,col/cols,row/cols,(col+1)/cols,(row+1)/cols)
+    -- DrawImage multiplies by screen scale. Snap in physical space, then pass logical coordinates.
+    DrawImage(tex,(math.floor(x*scale+0.5)-inset)/scale,(topY-px)/scale,
+              side/scale,side/scale,col/cols,row/cols,(col+1)/cols,(row+1)/cols)
     return true
 end
 return function(native,width)
@@ -58,7 +60,12 @@ return function(native,width)
         if type(text)~="string" or not text:find("[\194-\244]") or height<=0 then
             return native(x,y,align,height,font,text,...)
         end
-        local h=math.max(1,math.floor(height))
+        local scale=GetScreenScale and GetScreenScale() or 1
+        if scale<=0 then scale=1 end
+        if scale~=lastScale then pages,widths,lastScale={},{},scale end
+        -- SimpleGraphic rounds the physical font height to the next even pixel.
+        local h=math.floor(height*scale+0.5)
+        h=h<=1 and 1 or h+h%2
         local r,g,b,a=GetDrawColor()
         local key=tostring(font)..":"..h
         local advances=widths[key] or {}
@@ -66,13 +73,13 @@ return function(native,width)
         for line in (text.."\n"):gmatch("([^\n]*)\n") do
             local left=x
             if align~="LEFT" then
-                local w=width(h,font,line)
-                if align=="CENTER_X" then left=math.floor(x-w/2)
-                elseif align=="RIGHT_X" then left=math.floor(x-w)
-                elseif align=="CENTER" then left=math.floor((GetScreenSize()-w)/2+x)
-                elseif align=="RIGHT" then left=math.floor(GetScreenSize()-w-x) end
+                local w=width(height,font,line)
+                if align=="CENTER_X" then left=x-w/2
+                elseif align=="RIGHT_X" then left=x-w
+                elseif align=="CENTER" then left=(GetScreenSize()/scale-w)/2+x
+                elseif align=="RIGHT" then left=GetScreenSize()/scale-w-x end
             end
-            left=math.floor(left+0.5)
+            left=math.floor(left*scale+0.5)/scale
             local i=1
             while i<=#line do
                 local esc=line:match("^%^x%x%x%x%x%x%x",i) or line:match("^%^%d",i)
@@ -83,16 +90,16 @@ return function(native,width)
                     local ch=line:match("^[\194-\244][\128-\191]+",i)
                     local token=ch or line:match("^[^^\128-\255]+",i) or line:sub(i,i)
                     local slot=slots[token]
-                    if not slot or not glyph(left,math.floor(y),h,token,slot) then
-                        native(left,y,"LEFT",h,font,token)
+                    if not slot or not glyph(left,y,h,token,slot,scale) then
+                        native(left,y,"LEFT",height,font,token)
                     end
-                    local advance=advances[token] or width(h,font,token)
+                    local advance=advances[token] or width(height,font,token)
                     if slot then advances[token]=advance end
                     left=left+advance
                     i=i+#token
                 end
             end
-            y=y+h
+            y=y+h/scale
         end
         if r then SetDrawColor(r,g,b,a) end
     end

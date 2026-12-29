@@ -157,6 +157,7 @@ internal sealed class BuildOptions
                     DataReceivedEventHandler pipe=(s,e)=>{if(!String.IsNullOrEmpty(e.Data)) lock(sync) log(e.Data);};
                     p.OutputDataReceived+=pipe; p.ErrorDataReceived+=pipe;
                     p.Start(); p.StandardInput.Close(); p.BeginOutputReadLine();p.BeginErrorReadLine();p.WaitForExit();
+                    if(p.ExitCode==75) throw new DownloadPaused("網路恢復後可繼續，已安裝的版本不受影響。");
                     if(p.ExitCode!=0) throw new Exception("作業未完成。請檢查上方路徑、下載或相容性訊息。");
                 }
                 if(!inspect&&Action!="--check-only") {

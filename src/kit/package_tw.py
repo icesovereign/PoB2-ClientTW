@@ -88,7 +88,16 @@ def build():
     end
 end
 '''+s[end:]
-            replace('if key == "F5" and self.devMode then','if key == "F9" and ClientTW and not self.promptMsg then\n\t\tClientTW.enabled = not ClientTW.enabled\n\t\tif main then table.insert(main.toastMessages, ClientTW.enabled and "繁體中文" or "English") end\n\telseif key == "F5" and self.devMode then')
+            # Update on key-down without queuing a modal toast or changing layout.
+            replace('if key == "F5" and self.devMode then','''if key == "F9" and ClientTW and not self.promptMsg then
+        if not self.clientF9Held then
+            self.clientF9Held = true
+            ClientTW.enabled = not ClientTW.enabled
+        end
+        return
+    elseif key == "F5" and self.devMode then''')
+            replace('function launch:OnKeyUp(key)','''function launch:OnKeyUp(key)
+    if key == "F9" then self.clientF9Held = nil return end''')
         if n=='ButtonControl':
             # In a notification, Dismiss closes a message, not a companion.
             s=s.replace('local label = self:GetProperty("label")',
@@ -117,8 +126,11 @@ end
             replace('function main:WrapString(str, height, width)','''function main:WrapString(str, height, width)
         str=ClientTW.text(str)
         if str:find("[\\194-\\244]") then return ClientTW.wrap(str,height,width) end''')
-            replace('^8PoB Community Fork','^8Client TW  ·  F9')
+            replace('return "^8PoB Community Fork"','return ClientTW.enabled and "^8繁中  ·  F9" or "^8English  ·  F9"')
         if n=='Tooltip':
+            replace('function TooltipClass:CheckForUpdate(...)\n\tlocal doUpdate = false','''function TooltipClass:CheckForUpdate(...)
+    local doUpdate = self.clientLanguage ~= ClientTW.enabled
+    self.clientLanguage = ClientTW.enabled''')
             replace('local fontToUse\n','text = ClientTW.text(text)\n\t\tlocal fontToUse\n')
             replace('local popup = data.keywordPopups[id]', '''local popup = data.keywordPopups[id]
         if ClientTW.enabled then

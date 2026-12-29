@@ -48,26 +48,46 @@ assert(ClientTW.text("Recovers 971 Mana instantly"):find("971 魔力"))
 assert(ClientTW.text("Flask uptime: 31% average, 19% minimum"):find("31%%.-19%%"))
 assert(not ClientTW.keyword("PrismaticRune",""):find("<"))
 do
- local old=DrawImage
- local count=0
- DrawImage=function(tex,x,y,w,h,l,t,r,b)
-  assert(tex and w>0 and h>0 and l>=0 and t>=0 and r<1.0001 and b<1.0001)
-  assert(x==math.floor(x) and y==math.floor(y),"Fractional glyph placement")
-  assert(w==math.ceil(16*qaFont*10/1448)+4,"Unexpected UI scaling")
-  count=count+1
+ local old,oldScale=DrawImage,GetScreenScale
+ for _,scale in ipairs({1,1.25,1.5,1.75,2,2.25,2.5,1}) do
+  GetScreenScale=function() return scale end
+  for _,height in ipairs({14,16,20}) do
+   local count=0
+   local physical=math.floor(height*scale+0.5)
+   local px=math.ceil((physical+physical%2)*qaFont*10/1448)
+   DrawImage=function(tex,x,y,w,h,l,t,r,b)
+    assert(tex and w>0 and h==w and l>=0 and t>=0 and r<1.0001 and b<1.0001)
+    local function snapped(v) return math.abs(v*scale-math.floor(v*scale+0.5))<0.00001 end
+    assert(snapped(x) and snapped(y),"Fractional glyph placement")
+    assert(math.abs(w*scale-px-(px>32 and 6 or 4))<0.00001,"Unexpected UI scaling")
+    count=count+1
+   end
+   DrawString(100.3,30.5,"CENTER_X",height,"VAR","^7匯入／^xDD0022匯出配置")
+   assert(count==7,"RGBA draw count "..count)
+  end
  end
- DrawString(100,30,"CENTER_X",16,"VAR","^7匯入／^xDD0022匯出配置")
- DrawImage=old
- assert(count==7,"RGBA draw count "..count)
+ DrawImage,GetScreenScale=old,oldScale
 end
 assert(ClientTW.text("Ice Shot"):find("[\\194-\\244]"))
 assert(ClientTW.text("+123 to maximum Life"):find("123"))
 assert(ClientTW.text("Ice Shot^x60C060 (Active)"):find(ClientTW.text("Ice Shot"),1,true))
+local tip=new("Tooltip"):Tooltip()
+assert(tip:CheckForUpdate("hover") and not tip:CheckForUpdate("hover"))
+local queued=#main.toastMessages
 runCallback("OnKeyDown","F9")
+runCallback("OnKeyDown","F9")
+assert(tip:CheckForUpdate("hover") and not tip:CheckForUpdate("hover"))
+assert(main.controls.forkLabel.label():find("English"))
+runCallback("OnFrame")
+assert(not launch.promptMsg,launch.promptMsg)
+runCallback("OnKeyUp","F9")
 assert(ClientTW.text("Ice Shot")=="Ice Shot")
 assert(ClientTW.tags("Spell, Strike")=="Spell, Strike")
 assert(ClientTW.variant("Damage As Cold")=="Damage As Cold")
 runCallback("OnKeyDown","F9")
+runCallback("OnKeyUp","F9")
+assert(tip:CheckForUpdate("hover") and not tip:CheckForUpdate("hover"))
+assert(main.controls.forkLabel.label():find("繁中") and #main.toastMessages==queued)
 assert(ClientTW.enabled)
 local g=build.skillsTab.gemSlots[1].nameSpec
 g:PopulateGemList()
@@ -161,10 +181,10 @@ import math
 common=(atlas_dir/'ui.txt').read_text('utf8')
 must(set('匯入／匯出配置天賦樹技能物品暴擊傷害')<=set(common)<=set(chars),'Missing UI glyphs')
 summary['ui_glyphs']=len(common)
-for size in range(8,20):
+for size in range(8,43):
     with (atlas_dir/f'ui{size}.png').open('rb') as stream:
         header=stream.read(26)
-        side=math.ceil(math.sqrt(len(common)))*(size+4)
+        side=math.ceil(math.sqrt(len(common)))*(size+(6 if size>32 else 4))
         must(header[25]==6 and struct.unpack('>II',header[16:24])==(side,side),'Incorrect UI texture')
 for page in range((len(chars)+7055)//7056):
     with (atlas_dir/f'page{page}.png').open('rb') as stream:

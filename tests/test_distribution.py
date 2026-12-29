@@ -89,7 +89,7 @@ class DistributionTests(unittest.TestCase):
             home=Path(tmp)/'模擬安裝'
             kit=home/'kit'
             (kit/'deps').mkdir(parents=True)
-            for name in ('upstream.py','upstream-index.json'):
+            for name in ('upstream.py','transfer.py','upstream-index.json'):
                 (kit/name).write_bytes((ROOT/'src/kit'/name).read_bytes())
             exe=Path(tmp)/'Probe.exe'
             source=Path(tmp)/'Probe.cs'
@@ -105,7 +105,7 @@ class Probe {
     }
 }
 """,'utf8')
-            build.csc('/r:System.IO.Compression.dll','/out:'+str(exe),ROOT/'src/kit/PythonHost.cs',source)
+            build.csc('/r:System.IO.Compression.dll','/out:'+str(exe),ROOT/'src/kit/PythonHost.cs',ROOT/'src/kit/Transfer.cs',source)
             def status(*args):
                 return subprocess.run([exe,*args],cwd=home,timeout=35,
                                       creationflags=subprocess.CREATE_NO_WINDOW).returncode

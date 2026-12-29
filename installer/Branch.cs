@@ -14,7 +14,7 @@ internal static partial class Feed {
         try {
             var refs=Get("https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2.git/info/refs?service=git-upload-pack",8*1024*1024);
             sha=Regex.Match(Encoding.ASCII.GetString(refs),@"([a-f0-9]{40}) refs/heads/"+branch+@"(?:\x00|\n)").Groups[1].Value;
-        }catch(WebException){}
+        }catch(WebException){}catch(IOException){}
         if(sha==""){
             var json=Get("https://api.github.com/repos/PathOfBuildingCommunity/PathOfBuilding-PoE2/commits/"+branch,12*1024*1024);
             sha=new JavaScriptSerializer{MaxJsonLength=12*1024*1024}.Deserialize<CommitInfo>(Encoding.UTF8.GetString(json)).sha;

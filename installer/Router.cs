@@ -37,9 +37,11 @@ internal static partial class Program {
         try{
             byte[] raw;
             if(package!=null)raw=File.ReadAllBytes(Path.Combine(package,"update.json"));
+            else if(manual)raw=Feed.Get(Feed.Manifest,16384,15000,7);
             else{
-                var query=Task.Run(()=>Feed.Get(Feed.Manifest,16384,manual?12000:4200));
-                if(!query.Wait(manual?26000:4800))throw new IOException("更新檢查逾時");
+                // Do not hold up an offline launch for a full manual retry cycle.
+                var query=Task.Run(()=>Feed.Get(Feed.Manifest,16384,2000,2));
+                if(!query.Wait(4800))throw new IOException("更新檢查逾時");
                 raw=query.Result;
             }
             var meta=Feed.Verify(raw);
@@ -49,13 +51,25 @@ internal static partial class Program {
             string id=meta.version+"-"+Guid.NewGuid().ToString("N").Substring(0,12);
             string next=Path.Combine(tools,id);
             Directory.CreateDirectory(next);
-            foreach(string name in new[]{Feed.Launcher,Feed.Installer,Feed.Updater}){
-                var bytes=package==null?Feed.Get(Feed.Asset(meta,name),8<<20,30000):
-                    File.ReadAllBytes(Path.Combine(package,name));
+            var names=new[]{Feed.Launcher,Feed.Installer,Feed.Updater};
+            Parallel.ForEach(names,new ParallelOptions{MaxDegreeOfParallelism=3},name=>{
+                string hash=name==Feed.Launcher?meta.launcher_sha256:name==Feed.Installer?meta.setup_sha256:meta.updater_sha256;
+                byte[] bytes;
+                if(package!=null)bytes=Feed.CheckedFile(Path.Combine(package,name),hash,8<<20);
+                else{
+                    string cache=Path.Combine(tools,hash+".bin");
+                    try{bytes=Feed.CheckedFile(cache,hash,8<<20);}
+                    catch(InvalidDataException){bytes=Feed.FetchAsset(meta,name,hash,cache,8<<20,null);}
+                }
                 Feed.Atomic(Path.Combine(next,name),bytes);
-            }
+            });
             Feed.Atomic(Path.Combine(next,"update.json"),raw);
             Feed.Tools(next);
+            if(package==null){
+                foreach(string hash in new[]{meta.launcher_sha256,meta.setup_sha256,meta.updater_sha256}){
+                    try{File.Delete(Path.Combine(tools,hash+".bin"));}catch(IOException){}
+                }
+            }
             if(old!=null)Feed.Atomic(Path.Combine(tools,"previous.txt"),Encoding.ASCII.GetBytes(Path.GetFileName(old)));
             Feed.Atomic(Path.Combine(tools,"active.txt"),Encoding.ASCII.GetBytes(id));
             return next;

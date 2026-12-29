@@ -15,15 +15,20 @@ internal static partial class Feed {
             catch(InvalidDataException){if(b.Offline)throw;}
         }
         string beside=Path.Combine(b.Home,"downloads",name);
-        byte[] data;
-        if(File.Exists(beside))data=CheckedFile(beside,hash,limit);
-        else{
-            if(b.Offline)throw new IOException("尚未快取此版本，請先連線更新。");
-            log("正在下載  "+name);
-            data=Get(Asset(meta,name),limit,120000);
+        if(File.Exists(beside)){
+            try{
+                var local=CheckedFile(beside,hash,limit);
+                Atomic(cache,local);
+                log("已驗證  "+name);
+                return local;
+            }catch(InvalidDataException){
+                if(b.Offline)throw;
+                log("本機下載檔與本版清單不符，重新取得  "+name);
+            }
         }
-        if(Hash(data)!=hash)throw new InvalidDataException("下載檔案與簽名不符。");
-        Atomic(cache,data);
+        if(b.Offline)throw new IOException("尚未快取此版本，請先連線更新。");
+        log("正在下載  "+name);
+        var data=FetchAsset(meta,name,hash,cache,limit,log);
         log("已驗證  "+name);
         return data;
     }

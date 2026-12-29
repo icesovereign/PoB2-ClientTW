@@ -151,6 +151,11 @@ internal sealed class SetupWindow : Form {
     async void StartJob(string action) {
         if(busy)return;
         busy=true;RefreshButtons();output.Clear();status.ForeColor=accent;
+#if UPDATER
+        install.Text=force.Checked?"重裝並啟動":"更新並啟動";
+#else
+        install.Text="安裝並啟動";
+#endif
         bar.Style=ProgressBarStyle.Marquee;
         status.Text=action=="--rollback"?"正在切換版本…":action=="--status"?"正在檢查本機變動…":"正在準備並驗證繁中版，首次安裝可能需要幾分鐘…";
         var b=new BuildOptions{Home=home.Text.Trim().Trim('"'),Source=source.Text.Trim().Trim('"'),Game=game.Text.Trim().Trim('"'),
@@ -167,6 +172,13 @@ internal sealed class SetupWindow : Form {
                 Feed.StartPoB(b.Home);
                 busy=false;Close();
             }
+        } catch(DownloadPaused e){
+            if(action=="--status")status.Text="下載暫停，網路恢復後請按「檢查變動」。";
+            else{
+                status.Text="下載暫停，已保留進度。網路恢復後請按「繼續下載」。";
+                install.Text="繼續下載";
+            }
+            Log(e.Message);
         } catch(Exception e){Error(e);}
         finally {busy=false;if(!IsDisposed){bar.Style=ProgressBarStyle.Blocks;RefreshButtons();}}
     }

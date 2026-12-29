@@ -37,34 +37,15 @@ internal static partial class Feed {
             (target.Host=="github.com" || target.Host=="api.github.com" ||
              target.Host=="release-assets.githubusercontent.com" || target.Host=="objects.githubusercontent.com");
     }
-    public static byte[] Get(string url,int limit,int timeout=12000) {
-        ServicePointManager.SecurityProtocol|=SecurityProtocolType.Tls12;
-        Uri current=new Uri(url);
-        for(int hop=0;hop<6;hop++) {
-            if(!Allowed(current))throw new InvalidDataException("非預期的更新下載位置。");
-            var req=(HttpWebRequest)WebRequest.Create(current);
-            req.Timeout=req.ReadWriteTimeout=timeout;req.UserAgent="PoB2-ClientTW/4";req.AllowAutoRedirect=false;
-            using(var res=(HttpWebResponse)req.GetResponse()) {
-                int code=(int)res.StatusCode;
-                if(code==301 || code==302 || code==303 || code==307 || code==308) {
-                    string redirect=res.Headers[HttpResponseHeader.Location];
-                    if(String.IsNullOrEmpty(redirect))throw new InvalidDataException("下載位置有誤。");
-                    current=new Uri(current,redirect);
-                    continue;
-                }
-                using(var input=res.GetResponseStream())
-                using(var data=new MemoryStream()) {
-                    if(res.StatusCode!=HttpStatusCode.OK || res.ContentLength>limit) throw new IOException("伺服器回應異常。");
-                    byte[] buf=new byte[16384];int n;
-                    while((n=input.Read(buf,0,buf.Length))>0) {
-                        if(data.Length+n>limit)throw new IOException("回應過大。");
-                        data.Write(buf,0,n);
-                    }
-                    return data.ToArray();
-                }
-            }
-        }
-        throw new IOException("更新下載重新導向次數過多。");
+    public static byte[] Get(string url,int limit,int timeout=12000,int attempts=3){
+        return Transfer.Get(new[]{url},Allowed,limit,timeout,attempts);
+    }
+    public static byte[] FetchAsset(ClientRelease meta,string name,string hash,string cache,int limit,Action<string> log){
+        string part=cache+".part";
+        byte[] bytes=Transfer.Get(new[]{Asset(meta,name)},Allowed,limit,45000,8,part,b=>Hash(b)==hash,log);
+        Atomic(cache,bytes);
+        File.Delete(part);
+        return bytes;
     }
     public static ClientRelease Verify(byte[] json) {
         var parser=new JavaScriptSerializer();

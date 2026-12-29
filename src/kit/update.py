@@ -1,5 +1,7 @@
 """Build a new local overlay. No git writes, no process injection, no original files changed."""
-import argparse,base64,hashlib,json,os,re,shutil,subprocess,sys,tarfile,urllib.request,uuid
+import argparse,base64,hashlib,json,os,re,shutil,subprocess,sys,tarfile,uuid
+from concurrent.futures import ThreadPoolExecutor
+from transfer import fetch,DownloadPaused
 import io,zipfile
 from pathlib import Path
 from datetime import datetime
@@ -27,13 +29,12 @@ def digest(root,files):
             h.update(p.relative_to(root).as_posix().encode())
             h.update(fingerprint(p).encode())
     return h.hexdigest()
-def fetch(url):
-    print('Download:',url,flush=True)
-    for attempt in range(3):
-        try:
-            with urllib.request.urlopen(url,timeout=100) as f:return f.read()
-        except OSError:
-            if attempt==2:raise
+def dependency(url,limit,valid,target):
+    print('正在下載 '+target.name,flush=True)
+    part=target.with_name(target.name+'.part')
+    data=fetch(url,limit,part=part,valid=valid)
+    os.replace(part,target)
+    return data
 def node_path(explicit):
     candidates=[explicit] if explicit else [shutil.which('node')]
     for f in candidates:
@@ -43,43 +44,44 @@ def node_path(explicit):
     if explicit:raise ValueError('Use Node.js 22 or newer')
     exe=HERE/'deps/node/node.exe'
     if not exe.is_file():
-        raw=fetch('https://nodejs.org/dist/v22.22.0/node-v22.22.0-win-x64.zip')
-        if hashlib.sha256(raw).hexdigest()!='c97fa376d2becdc8863fcd3ca2dd9a83a9f3468ee7ccf7a6d076ec66a645c77a':raise ValueError('Node archive hash')
-        exe.parent.mkdir(exist_ok=True,parents=True)
+        archive=exe.with_name('node.zip')
+        raw=dependency('https://nodejs.org/dist/v22.22.0/node-v22.22.0-win-x64.zip',80<<20,
+            lambda b:hashlib.sha256(b).hexdigest()=='c97fa376d2becdc8863fcd3ca2dd9a83a9f3468ee7ccf7a6d076ec66a645c77a',archive)
         with zipfile.ZipFile(io.BytesIO(raw)) as z:
-            for name in ('node.exe','LICENSE'):
-                (exe.parent/name).write_bytes(z.read('node-v22.22.0-win-x64/'+name))
+            for name in ('LICENSE','node.exe'):
+                tmp=exe.parent/(name+'.tmp')
+                tmp.write_bytes(z.read('node-v22.22.0-win-x64/'+name))
+                os.replace(tmp,exe.parent/name)
+        archive.unlink()
     if fingerprint(exe)!='bae898add4643fcf890a83ad8ae56e20dce7e781cab161a53991ceba70c99ffb':raise ValueError('Node hash')
     return str(exe)
-def verify(name,content,expected):
-    if not name.endswith(('.dll','.otf')):content=content.replace(b'\r\n',b'\n')
-    if hashlib.sha256(content).hexdigest()!=expected:raise ValueError('Hash mismatch: '+name)
 def renderer(repo):
-    # Prefer a matching local checkout. Pin the renderer separately from PoB.
     dst=HERE/'deps'/'i18n'
-    for name,expected in LOCK['files'].items():
+    def ensure(item):
+        name,expected=item
         f=dst/name
-        if f.is_file():
-            verify(name,f.read_bytes(),expected);continue
-        data=None
+        def matches(data):
+            if not name.endswith(('.dll','.otf')):data=data.replace(b'\r\n',b'\n')
+            return hashlib.sha256(data).hexdigest()==expected
+        if f.is_file() and matches(f.read_bytes()):return
         if repo and (repo/name).is_file():
-            try:
-                raw=(repo/name).read_bytes()
-                verify(name,raw,expected)
-                data=raw
-            except ValueError:pass
-        if not data:
-            data=fetch('https://raw.githubusercontent.com/woolkingx/PathOfBuilding-PoE2-i18n/'+LOCK['commit']+'/'+name)
-            verify(name,data,expected)
-        f.parent.mkdir(exist_ok=True,parents=True);f.write_bytes(data)
+            raw=(repo/name).read_bytes()
+            if matches(raw):
+                f.parent.mkdir(exist_ok=True,parents=True)
+                f.write_bytes(raw)
+                return
+        url='https://raw.githubusercontent.com/woolkingx/PathOfBuilding-PoE2-i18n/'+LOCK['commit']+'/'+name
+        dependency(url,64<<20,matches,f)
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        list(pool.map(ensure,LOCK['files'].items()))
     return dst
 def modules():
     for full,expected in MODULES.items():
         name=full.rsplit('-',1)[0]
         pkg=HERE/(full+'.tgz')
-        data=pkg.read_bytes() if pkg.exists() else fetch('https://registry.npmjs.org/'+name+'/-/'+pkg.name)
-        if base64.b64encode(hashlib.sha512(data).digest()).decode()!=expected:raise ValueError('Hash mismatch: '+full)
-        if not pkg.exists():pkg.write_bytes(data)
+        def valid(data):return base64.b64encode(hashlib.sha512(data).digest()).decode()==expected
+        if not pkg.is_file() or not valid(pkg.read_bytes()):
+            dependency('https://registry.npmjs.org/'+name+'/-/'+pkg.name,32<<20,valid,pkg)
         dst=HERE/'node_modules'/name
         with tarfile.open(pkg,'r:gz') as tar:
             for member in tar:
@@ -237,6 +239,9 @@ def main():
     activate(home,tag,prev)
 if __name__=='__main__':
     try:main()
+    except DownloadPaused as err:
+        print(err,file=sys.stderr)
+        sys.exit(75)
     except Exception:
         print('Update stopped. Previous active build was not replaced.',file=sys.stderr)
         raise

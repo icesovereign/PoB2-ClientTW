@@ -118,26 +118,13 @@ internal static class PythonHost {
         if(offline)throw new IOException("找不到相容的 Python 或已驗證的快取。請連線安裝一次。");
         log("正在比較 Python 下載來源…");
         ServicePointManager.SecurityProtocol|=SecurityProtocolType.Tls12;
-        foreach(string url in Ranked()){
-            byte[] data=new byte[Length];
-            log("正在下載私有 Python "+Version+"  "+new Uri(url).Host);
-            try{
-                using(var response=(HttpWebResponse)Request(url,25000).GetResponse())
-                using(var input=response.GetResponseStream()){
-                    if(response.StatusCode!=HttpStatusCode.OK || (response.ContentLength>=0 && response.ContentLength!=Length))throw new InvalidDataException();
-                    var clock=Stopwatch.StartNew();
-                    for(int pos=0;pos<Length;){
-                        int n=input.Read(data,pos,Length-pos);
-                        if(n==0 || clock.Elapsed.TotalSeconds>150)throw new IOException();
-                        pos+=n;
-                    }
-                    if(input.ReadByte()!=-1 || !Valid(data))throw new InvalidDataException();
-                }
-            }catch(Exception){log("無法下載或校驗未通過，嘗試其他來源。");continue;}
-            File.WriteAllBytes(file,data);
-            return data;
-        }
-        throw new IOException("Python 下載失敗。請檢查網路，或將官方 "+Archive+" 存為 kit\\deps\\python.zip 後重試。");
+        string part=file+"."+Digest+".part";
+        log("準備私有 Python "+Version);
+        var data=Transfer.Get(Ranked().ToArray(),uri=>Sources.Contains(uri.AbsoluteUri),
+            Length,45000,12,part,Valid,log);
+        File.WriteAllBytes(file,data);
+        File.Delete(part);
+        return data;
     }
     static void Install(string folder,byte[] data){
         Directory.CreateDirectory(folder);
