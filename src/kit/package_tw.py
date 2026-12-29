@@ -125,6 +125,31 @@ end
         if n in ('PowerReportListControl','ComparePowerReportListControl'):
             # Points in these columns are passive points, not shop currency.
             s=s.replace('label = "Points", sortable', 'label = function() return ClientTW.enabled and "點數" or "Points" end, sortable')
+        if n=='CalcBreakdownControl':
+            # Measure and draw the same string, with grouping applied to the
+            # translated formula. Never mutate the actor's raw breakdown.
+            replace('formatNumSep(line)', '(formatNumSep(ClientTW.breakdown(line)))')
+            replace('DrawStringWidth(section.textSize, "VAR", line)',
+                    'DrawStringWidth(section.textSize, "VAR", (formatNumSep(ClientTW.breakdown(line))))')
+            for key in ('col.label','section.label','section.footer'):
+                s=s.replace('"VAR", '+key, '"VAR", ClientTW.breakdown('+key+')')
+                s=s.replace('"VAR", "^7"..'+key, '"VAR", "^7"..ClientTW.breakdown('+key+')')
+            replace('DrawStringWidth(12, "VAR", row[col.key])',
+                    'DrawStringWidth(12, "VAR", ClientTW.calcCell(col.key, row[col.key]))')
+            s=s.replace('tostring(row[col.key])','tostring(ClientTW.calcCell(col.key, row[col.key]))')
+            replace('tooltip:AddLine(16, "Total from "..sourceType..":")',
+                    'tooltip:AddLine(16, ClientTW.breakdown("Total from "..sourceType..":"))')
+            replace('tooltip:AddLine(14, line)', 'tooltip:AddLine(14, ClientTW.breakdown(line))')
+            replace('if displayData == self.sourceData then', '''if displayData == self.sourceData and self.twLanguage == ClientTW.enabled then''')
+            replace('self.sourceData = displayData','self.twLanguage = ClientTW.enabled\n\tself.sourceData = displayData')
+            replace('function CalcBreakdownClass:Draw(viewPort)', '''function CalcBreakdownClass:Draw(viewPort)
+    if self.sourceData and self.twLanguage ~= ClientTW.enabled then
+        self:SetBreakdownData(self.sourceData, self.pinned, self.forceActor)
+    end''')
+        if n=='BreakdownGraph':
+            for label in ('config.xLabel(x)','config.yLabel(y)'):
+                s=s.replace('tooltip:AddLine(ttTextSize, '+label+')',
+                            'tooltip:AddLine(ttTextSize, ClientTW.breakdown('+label+'))')
         if n=='Main':
             if 'TW_DIST' in os.environ:
                 replace('self.userPath = GetScriptPath().."/"', 'self.userPath = GetScriptPath().."/../../"')

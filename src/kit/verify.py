@@ -147,10 +147,62 @@ run('''do
     LaunchSubScript,io.open,OpenURL,Copy=sub,open,openURL,clipboard
 end''')
 summary['auth_helper']='localized HTML + socket + stubbed launch + missing-file handling OK'
-from audit_ui import scan
+from audit_ui import scan,scan_calculations
 summary['ui']=scan(SRC,REPORT,run)
 summary['node_stats']=dict(counts)
 run('savedOverrides=ClientTW.tables.override;ClientTW.tables.override={};ClientTW.clear()')
+summary['calculations']=scan_calculations(SRC,REPORT,run)
+run(r'''do
+ local tab=build.calcsTab
+ local actor=tab.calcsEnv.player
+ local panel=new("CalcBreakdownControl"):CalcBreakdownControl(tab)
+ local lines={"2017 ^8(used pool)","= 2017 ^8maximum survivable enemy damage",
+     "\t495 "..colorCodes.ES.."Energy Shield ^7(0 remaining)",
+     "\t1431 "..colorCodes.LIFE.."Life ^7(0 remaining)",
+     "\t91 "..colorCodes.WARD.."Runic Ward ^7(0 remaining)",
+     "563 ^8(base)","x 1.05 ^8(increased/reduced)","x 1.20 ^8(more/less)",
+     "= 2541 ^8maximum survivable enemy damage (approximate)",
+     "\t310 "..colorCodes.MANA.."Mana ^7(1234 remaining)"}
+ lines.colList={{key="value",label="Value"},{key="pool",label="Pool"}}
+ lines.rowList={{value="1431",pool="2017"}}
+ actor.breakdown.QAExample=lines
+ local oldDraw=ClientTW.rawDraw
+ local enabled,sep,dec=main.showThousandsSeparators,main.thousandsSeparator,main.decimalSeparator
+ main.showThousandsSeparators,main.thousandsSeparator,main.decimalSeparator=true,",","."
+ local view={x=0,y=0,width=1920,height=1080}
+ local source={{breakdown="QAExample"},x=40,y=5,width=80}
+ local function render()
+    local seen={}
+    ClientTW.rawDraw=function(x,y,align,size,font,s)
+        if type(s)=="string" then seen[#seen+1]=s end
+    end
+    panel:Draw(view)
+    return table.concat(seen,"\n")
+ end
+ panel:SetBreakdownData(source,true,"player")
+ local text=render()
+ for _,s in ipairs({"2,017 ^8（消耗的資源總量）","= 2,017 ^8可承受的敵人最大傷害",
+     "495 "..colorCodes.ES.."能量護盾 ^7（剩餘 0）","1,431 "..colorCodes.LIFE.."生命 ^7（剩餘 0）",
+     "91 "..colorCodes.WARD.."符文保護 ^7（剩餘 0）","x 1.05 ^8（增加／減少）","x 1.20 ^8（更多／更少）",
+     "2,541 ^8可承受的敵人最大傷害（估計值）","魔力 ^7（剩餘 1,234）","數值","資源總量"}) do
+    assert(text:find(s,1,true),s.."\n"..text)
+ end
+ runCallback("OnKeyDown","F9")
+ runCallback("OnKeyUp","F9")
+ local en=render()
+ assert(en:find("2,017 ^8(used pool)",1,true) and en:find("Value",1,true),en)
+ runCallback("OnKeyDown","F9")
+ runCallback("OnKeyUp","F9")
+ assert(render()==text and lines[1]=="2017 ^8(used pool)")
+ main.thousandsSeparator,main.decimalSeparator=".",","
+ local alt=render()
+ assert(alt:find("2.017 ^8（消耗的資源總量）",1,true) and alt:find("1,05 ^8（增加／減少）",1,true),alt)
+ main.showThousandsSeparators=false
+ assert(render():find("2017 ^8（消耗的資源總量）",1,true))
+ ClientTW.rawDraw=oldDraw
+ main.showThousandsSeparators,main.thousandsSeparator,main.decimalSeparator=enabled,sep,dec
+ actor.breakdown.QAExample=nil
+end''')
 run(r'''do
  local text=ClientTW.text
  local league="HC Conquerors of Wraeclast"

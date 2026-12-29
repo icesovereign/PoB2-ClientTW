@@ -26,6 +26,82 @@ def scan(src,report,run):
     with (report/'ui-review.csv').open('w',encoding='utf-8-sig',newline='') as f:
         csv.writer(f).writerows([['module','text','display'],*rows])
     return {'checked':len(data),'review':len(rows)}
+def scan_calculations(src,report,run):
+    # Include formulas that are absent on a new character.
+    samples={}
+    # A few concatenated labels use a resource, damage type or condition
+    # supplied by the active skill. Exercise both common and uncommon values.
+    for stat in ('Mana','Life','Energy Shield','Spirit','Rage','ES','Runic Ward','Soul','Mana/s','Life/s','ES/s','Runic Ward/s'):
+        for prefix in ('base','additional','increased/reduced','more/less','total'):
+            samples[f'1.05 ^8({prefix} {stat} cost)']='cost'
+        samples[f'2017 ^8({stat} cost efficiency)']='cost'
+        if stat in ('Mana','Life','Energy Shield','Runic Ward'):
+            samples[f'\t1431 ^xE05030{stat} ^7(1234 remaining)']='resource'
+    for effect in ('Poison','Bleed','Ignite','Shock'):
+        samples[f'Total base DPS per {effect}:']='ailment'
+        samples[f'Average DPS for all {effect}s:']='ailment'
+    for attribute in ('Strength','Dexterity','Intelligence'):
+        samples[f'1 ^xE05030{attribute} Support Gems']='requirements'
+    samples['^x5CF0BBIf hitting constantly, your average strongest ailment currently achieves ^750.00%^x5CF0BB of its max damage']='ailment'
+    for stat in ('Physical','Fire','Cold','Lightning','Chaos'):
+        samples[f"You can't deal {stat} damage"]='damage'
+        for suffix in ('Damage','damage taken','damage reduction','Guard charge','Aegis charge'):
+            samples[f'2017 ^8({stat} {suffix})']='damage'
+    for event in ('Critical Hit','Block','Elemental Ailment','melee Hit','Charm Charge','dodge roll metre'):
+        for label in ('base Energy per {}','{}s per second','Energy per {}, rounded down to 0.01'):
+            samples['1.05 ^8('+label.format(event)+')']='trigger'
+    for suffix in ('',' (approximate)'):
+        samples['= 2017 ^8maximum survivable enemy damage'+suffix]='maximum hit'
+    for file in sorted((src/'Modules').glob('Calc*.lua')):
+        for line in file.read_text('utf8').splitlines():
+            if line.lstrip().startswith('--'):continue
+            for s in re.findall(r'"([^"]*\^8[^"]*)"',line):
+                # Fragments concatenated with skill names need a live example.
+                if '%s' in s or s.rstrip().endswith(('^8','^7')) or s.count('(')>s.count(')')+1:continue
+                if s.endswith(' '):continue
+                def sample(m):
+                    token=m[0]
+                    if token=='%%':return '%'
+                    return '1.05' if token[-1]=='f' else '2017'
+                s=re.sub(r'%%|%[-+.0-9]*[dfg]',sample,s).replace(r'\n','\n').replace(r'\t','\t')
+                if english(plain(s)):samples.setdefault(s,file.stem)
+    run(r'''qaCalcOut=assert(io.open("report/calc-results.jsonl","w"))
+function qaCalc(key,s,source)
+ if type(s)~="string" then return end
+ local value=source=='table' and ClientTW.text(s) or ClientTW.text((formatNumSep(ClientTW.breakdown(s))))
+ qaCalcOut:write(uijson.encode({source,key,s,value}),"\n")
+end
+for k,t in pairs(build.calcsTab.calcsEnv.player.breakdown) do
+ if type(t)=="table" then
+    for _,s in ipairs(t) do qaCalc(k,s,"character") end
+    qaCalc(k,t.label,"character")
+    qaCalc(k,t.footer,"character")
+    for _,c in ipairs(t.colList or {}) do
+        qaCalc(k,c.label,"character")
+        for _,row in ipairs(t.rowList or {}) do
+            local v=row[c.key]
+            if type(v)=="string" and v:find("%a%a") then
+                qaCalc(k,ClientTW.calcCell(c.key,v),"table")
+            end
+        end
+    end
+ end
+end''')
+    items=list(samples.items())
+    for start in range(0,len(items),100):
+        run('\n'.join('qaCalc('+json.dumps(module)+','+json.dumps(s,ensure_ascii=False)+',"formula")'
+                      for s,module in items[start:start+100]))
+    run('qaCalcOut:close();qaCalcOut=nil;qaCalc=nil')
+    rows=[];observed=set()
+    for line in (report/'calc-results.jsonl').read_text('utf8').splitlines():
+        source,key,s,value=json.loads(line)
+        if (source,s) in observed:continue
+        observed.add((source,s))
+        if english(plain(value)) or re.search(r'@\d+@',value):
+            rows.append((source,key,s,value))
+    with (report/'calc-review.csv').open('w',encoding='utf-8-sig',newline='') as f:
+        csv.writer(f).writerows([['source','stat','text','display'],*rows])
+    return {'character':len(observed)-len(samples),'formulas':len(samples),'review':len(rows)}
 if __name__=='__main__':
     from tables import SRC
     from collections import Counter

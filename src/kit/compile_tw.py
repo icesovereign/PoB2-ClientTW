@@ -231,12 +231,14 @@ def compile_all():
             result=render(k,vals) or first.get(full) or domains['stat'].get(full)
             if result:
                 domains['joined']['\t'.join(vals)]=result
-    for table in ('review','variants','dynamic'):
+    for table in ('review','variants','dynamic','calc'):
         for line in (HERE/(table+'.tsv')).read_text('utf8').splitlines():
             if not line or line.startswith('//'):continue
             original,tw=line.split('\t')
             if original in domains[table]:raise ValueError('Duplicate '+table+' key: '+original)
-            if table=='dynamic':
+            if table=='calc' and original!=original.lower():
+                raise ValueError('Expected lowercase calculation label: '+original)
+            if table=='dynamic' or (table=='calc' and '#' in original):
                 if sorted(map(int,re.findall(r'@(\d+)@',tw)))!=list(range(1,original.count('#')+1)):
                     raise ValueError('Bad numeric template: '+original)
                 tw='~'+tw
@@ -334,7 +336,7 @@ def compile_all():
         writecsv(d+'.csv',[['id','English','繁體中文','source'],*entries])
         print(d,len(entries),totals[d])
     (REPORT/'coverage.json').write_text(json.dumps(totals,indent=2),'utf8')
-    for d in 'exact lower override custom ui legacy skill gemID base unique node nodeID tag keywords keywordID stat pattern oldpattern oldstat oldskill olditem oldnode monster affix rare1 rare2 joined derived lore origin itemtype league review variants dynamic story popup'.split():
+    for d in 'exact lower override custom ui legacy skill gemID base unique node nodeID tag keywords keywordID stat pattern oldpattern oldstat oldskill olditem oldnode monster affix rare1 rare2 joined derived lore origin itemtype league review variants dynamic calc story popup'.split():
         m=domains[d]
         emit(d,m)
     print({k:len(v) for k,v in domains.items()})

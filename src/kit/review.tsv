@@ -42,6 +42,9 @@ Importing to the current build will erase ALL existing data for this build.	匯�
 Imported comparison	已匯入的比較構築
 Imported build	已匯入的構築
 No characters found.	找不到角色。
+Strength Support Gems	力量輔助寶石
+Dexterity Support Gems	敏捷輔助寶石
+Intelligence Support Gems	智慧輔助寶石
 For Rare and Unique items, the first 2 lines must be the title and base name. E.g.:	稀有與傳奇物品的第一行是名稱，第二行是基底。請按 F9 查看英文輸入範例。
 For Normal and Magic items, the base name must be somewhere in the first line. E.g.:	普通與魔法物品的第一行必須包含基底名稱。請按 F9 查看英文輸入範例。
 their Maximum Life as Physical Damage	其最大生命的物理傷害

@@ -157,7 +157,9 @@
 - 個人修訂可寫入根目錄 overrides.tsv，每行為英文原文、Tab 鍵、繁體譯文。更新後生效。此檔不會隨補丁分發。
 - current.txt 指向 versions 下的啟用目錄。其 report/checks.json 記錄驗證結果。gems.csv、nodes.csv、bases.csv、uniques.csv、descriptions.csv 及 node_stats_result.csv 可逐項核對。source 欄的 id 或遊戲類別表示客戶端對應，oldskill、custom、derived 表示補譯或組合。分行重組後有些後續列為空白，請連同前列閱讀。format-review.csv 列出數值與佔位符差異，ambiguous.csv 列出有多種翻譯的英文。這些是配對結果，不代表每個畫面都經人工核對。
 
-### 介面及傳奇物品驗證
+### 介面、計算明細及傳奇物品驗證
+
+計算明細使用獨立詞表 `kit/calc.tsv`。程式先翻譯公式中的說明，再依顯示設定加入數字分隔符號。`report/calc-review.csv` 列出測試角色和公式樣本中待核對的英文。測試使用內建角色資料，未涵蓋所有技能、裝備和戰鬥條件的組合。
 
 每次重建均會檢查授權輔助腳本和相依模組，模擬啟動時不會開瀏覽器、不會登入。介面標籤核對見 report/ui-review.csv，技術識別碼、原版英文輸入範例、站點與協定名稱也可能出現在報告中。
 

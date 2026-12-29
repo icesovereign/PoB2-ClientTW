@@ -28,7 +28,7 @@ DATABASE = OUT / 'PoB2-ClientTW-Data.json.gz'
 # Do not archive the working directory: it can include local game data or settings.
 LAUNCHERS = ['Start.cmd', 'Update.cmd', 'Check.cmd', 'Rollback.cmd', 'README.md']
 FILES = LAUNCHERS + ['kit/' + name for name in """
-    ClientTW.lua Transparent.lua Atlas.cs PythonHost.cs Transfer.cs ui.tsv interface.tsv items.tsv screens.tsv review.tsv variants.tsv dynamic.tsv
+    ClientTW.lua Transparent.lua Atlas.cs PythonHost.cs Transfer.cs ui.tsv interface.tsv items.tsv screens.tsv review.tsv variants.tsv dynamic.tsv calc.tsv
     runtime-lock.json upstream-index.json
     update.py upstream.py transfer.py tables.py compile_tw.py package_tw.py collect.py extract.mjs database.py ggpk.py
     baseline.py verify.py audit.py audit.lua audit_ui.py
