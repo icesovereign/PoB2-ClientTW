@@ -92,9 +92,7 @@ internal sealed class SetupWindow : Form {
         Caption(fields,"建議 110%     ·     100% 為原大小",222,205,260,31,faint,9.5f);
         force=At(fields,new CheckBox{Text=Setup.Updating?"重裝／修復":"強制重建",AutoSize=false},554,205,116,31);
         install=Btn(this,Setup.Updating?"更新並啟動":"安裝並啟動",32,355,175,41,true);
-#if UPDATER
-        force.CheckedChanged+=(s,e)=>install.Text=force.Checked?"重裝並啟動":"更新並啟動";
-#endif
+        if(Setup.Updating)force.CheckedChanged+=(s,e)=>install.Text=force.Checked?"重裝並啟動":"更新並啟動";
         scan=Btn(this,"檢查變動",218,355,128,41);
         undo=Btn(this,"回復上一版",357,355,132,41);
         launch=Btn(this,"啟動繁中版",554,355,148,41);
@@ -151,11 +149,7 @@ internal sealed class SetupWindow : Form {
     async void StartJob(string action) {
         if(busy)return;
         busy=true;RefreshButtons();output.Clear();status.ForeColor=accent;
-#if UPDATER
-        install.Text=force.Checked?"重裝並啟動":"更新並啟動";
-#else
-        install.Text="安裝並啟動";
-#endif
+        install.Text=Setup.Updating?(force.Checked?"重裝並啟動":"更新並啟動"):"安裝並啟動";
         bar.Style=ProgressBarStyle.Marquee;
         status.Text=action=="--rollback"?"正在切換版本…":action=="--status"?"正在檢查本機變動…":"正在準備並驗證繁中版，首次安裝可能需要幾分鐘…";
         var b=new BuildOptions{Home=home.Text.Trim().Trim('"'),Source=source.Text.Trim().Trim('"'),Game=game.Text.Trim().Trim('"'),

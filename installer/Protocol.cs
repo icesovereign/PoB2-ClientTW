@@ -18,6 +18,7 @@ internal class ClientRelease {
     public string setup_sha256 {get;set;}
     public string database_sha256 {get;set;}
     public int protocol {get;set;}
+    public int updater_api {get;set;}
     public string boot_sha256 {get;set;}
     public string launcher_sha256 {get;set;}
     public string updater_sha256 {get;set;}
@@ -47,7 +48,7 @@ internal static partial class Feed {
         File.Delete(part);
         return bytes;
     }
-    public static ClientRelease Verify(byte[] json) {
+    public static ClientRelease VerifySeed(byte[] json) {
         var parser=new JavaScriptSerializer();
         var env=parser.Deserialize<Envelope>(Encoding.UTF8.GetString(json));
         using(var sr=new StreamReader(Assembly.GetExecutingAssembly().GetManifestResourceStream("Publisher")))
@@ -57,13 +58,16 @@ internal static partial class Feed {
                 throw new InvalidDataException("漢化包簽名不符，已停止更新。");
         }
         var meta=parser.Deserialize<ClientRelease>(env.payload);
-        if(meta.product!="PoB2-ClientTW" ||
-           !Regex.IsMatch(meta.kit_sha256,"^[0-9a-f]{64}$") || !Regex.IsMatch(meta.setup_sha256,"^[0-9a-f]{64}$"))throw new InvalidDataException("漢化清單格式錯誤。");
-        if(meta.database_sha256!=null && !Regex.IsMatch(meta.database_sha256,"^[0-9a-f]{64}$"))throw new InvalidDataException("資料庫清單格式錯誤。");
+        if(meta.product!="PoB2-ClientTW" || !Regex.IsMatch(meta.updater_sha256??"",@"^[0-9a-f]{64}\z"))
+            throw new InvalidDataException("更新器清單格式錯誤。");
         if(meta.protocol!=1 || !Regex.IsMatch(meta.version,@"^(0|[1-9][0-9]{0,3})(\.(0|[1-9][0-9]{0,3})){2}\z"))
             throw new InvalidDataException("請至專案的 Releases 下載最新版引導程式。");
-        foreach(string hash in new[]{meta.boot_sha256,meta.updater_sha256,meta.launcher_sha256,meta.database_sha256})
-            if(!Regex.IsMatch(hash??"","^[0-9a-f]{64}$"))throw new InvalidDataException("缺少元件校驗資訊。");
+        return meta;
+    }
+    public static ClientRelease Verify(byte[] json) {
+        var meta=VerifySeed(json);
+        foreach(string hash in new[]{meta.boot_sha256,meta.kit_sha256,meta.setup_sha256,meta.launcher_sha256,meta.database_sha256})
+            if(!Regex.IsMatch(hash??"",@"^[0-9a-f]{64}\z"))throw new InvalidDataException("缺少元件校驗資訊。");
         return meta;
     }
     public static string Hash(byte[] data) {
@@ -113,70 +117,6 @@ internal static partial class Feed {
         if(!Regex.IsMatch(name,@"^[0-9][a-zA-Z0-9.-]{4,99}$"))return null;
         var dir=Path.Combine(home,"versions",name);
         return File.Exists(Path.Combine(dir,"ready.json")) && File.Exists(Path.Combine(dir,BootName)) ? dir:null;
-    }
-    const double IntervalHours=24;
-    static string CheckPath(string home){return Path.Combine(home,"updates","last-check.json");}
-    static string Installed(string dir){
-        string path=Path.Combine(dir,"clienttw.version");
-        return File.Exists(path)?File.ReadAllText(path).Trim():"";
-    }
-    static string Revision(string home){
-        var map=new JavaScriptSerializer().Deserialize<System.Collections.Generic.Dictionary<string,object>>(File.ReadAllText(Path.Combine(home,"paths.json")));
-        return Convert.ToString(map["track"])+"/"+(map.ContainsKey("commit")?Convert.ToString(map["commit"]):"");
-    }
-    public static DateTime? LastCheck(string home){
-        try{
-            var dir=Current(home);
-            if(dir==null||!File.Exists(CheckPath(home)))return null;
-            var m=new JavaScriptSerializer().Deserialize<System.Collections.Generic.Dictionary<string,string>>(File.ReadAllText(CheckPath(home)));
-            if(m["build"]!=Path.GetFileName(dir)||m["version"]!=Installed(dir)||m["upstream"]!=Revision(home))return null;
-            var when=new DateTime(long.Parse(m["utcTicks"]),DateTimeKind.Utc);
-            return when<=DateTime.UtcNow?(DateTime?)when:null;
-        }catch{return null;}
-    }
-    public static bool Due(string home){
-        DateTime? last=LastCheck(home);
-        return !last.HasValue || (DateTime.UtcNow-last.Value).TotalHours>=IntervalHours;
-    }
-    public static void Remember(string home,string release){
-        try{
-            var dir=Current(home);
-            if(dir==null)return;
-            var now=DateTime.UtcNow;
-            var info=new {version=Installed(dir),build=Path.GetFileName(dir),upstream=Revision(home),
-                release=release,utcTicks=now.Ticks.ToString(),checkedUtc=now.ToString("o")};
-            Atomic(CheckPath(home),Encoding.UTF8.GetBytes(new JavaScriptSerializer().Serialize(info)));
-        }catch(IOException){}catch(UnauthorizedAccessException){}catch(ArgumentException){}
-    }
-    public static bool CheckOnStart(string home){
-        return !File.Exists(Path.Combine(home,"updates","manual-only"));
-    }
-    public static bool AutoApply(string home){
-        return CheckOnStart(home) && File.Exists(Path.Combine(home,"updates","auto-apply"));
-    }
-    public static string Policy(string home){
-        return !CheckOnStart(home)?"manual":AutoApply(home)?"auto":"ask";
-    }
-    public static void SetPolicy(string home,string value){
-        if(value!="auto" && value!="ask" && value!="manual")throw new ArgumentException("無效的更新方式。");
-        string auto=Path.Combine(home,"updates","auto-apply");
-        if(value=="auto")Atomic(auto,new byte[0]);
-        else if(File.Exists(auto))File.Delete(auto);
-        SetCheck(home,value!="manual");
-    }
-    public static string LocalStamp(string game){
-        if(!String.IsNullOrWhiteSpace(game)){
-            foreach(var rel in new[]{"Bundles2/_.index.bin","_.index.bin","Content.ggpk"}){
-                var file=new FileInfo(Path.Combine(game,rel));
-                if(file.Exists)return file.Length+"-"+file.LastWriteTimeUtc.Ticks;
-            }
-        }
-        return "";
-    }
-    public static void SetCheck(string home,bool check){
-        string path=Path.Combine(home,"updates","manual-only");
-        if(!check)Atomic(path,new byte[0]);
-        else if(File.Exists(path)) File.Delete(path);
     }
     public static System.Diagnostics.Process Open(string dir,string name,string args){
         return System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(Path.Combine(dir,name),args){

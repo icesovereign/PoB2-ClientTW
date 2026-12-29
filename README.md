@@ -25,6 +25,8 @@
 
 **從舊版升級**　關閉 PoB2，執行安裝目錄裡的 **PoB2 更新器.exe**，按「更新並啟動」。若舊版在下載更新元件時就中斷，可改用[最新版引導器](https://github.com/icesovereign/PoB2-ClientTW/releases/latest/download/PoB2-ClientTW.exe)，選回原安裝目錄。
 
+**更新器也會自動更新**　首次安裝時，引導程式只取得簽名清單和更新器。往後用安裝目錄的三個程式就能啟動、調整設定及更新，不必保留下載的 EXE。更新器會把新版放在獨立資料夾，確認新版更新器能執行、啟動器和安裝器通過校驗及啟動檢查後才切換。若下載中斷，保留原安裝目錄，等網路恢復後再開更新器即可。
+
 ### 資料來源與更新方式
 
 - **免客戶端**　自動取得並快取該次發行的繁中資料庫。沒有遊戲也可以使用。最新遊戲改動需等新版資料庫。
@@ -118,8 +120,9 @@
 
 ## 原始碼與發布
 
-- `installer/Bootstrap.cs` 處理安裝位置，`Entry.cs` 提供安裝目錄的三個入口，`Router.cs` 共用元件檢查，`Protocol.cs` 定義簽名、檔名及交接方式。引導程式與遊戲資料、漢化邏輯分離。
-- `installer/Launcher.cs` 決定首次安裝、日常啟動或更新。`Configurator.cs` 負責字級和啟動偏好，`Setup.cs` 與 `Window.cs` 共用安裝和更新流程。
+- `installer/Bootstrap.cs` 處理安裝位置，`Router.cs` 和 `Bridge.cs` 負責尋找或取得可信任的更新器。正式引導程式的版本與雜湊由 `installer/bootstrap.lock.json` 固定。
+- `installer/Manager.cs` 負責更新器自我更新、版本檢查與元件切換。`Feed.cs` 管理套件、資料庫和 Python 執行環境。
+- `installer/Entry.cs` 提供三個安裝目錄入口。`Launcher.cs` 負責啟動及更新提示，`Configurator.cs` 管理使用偏好。`Setup.cs` 和 `Window.cs` 處理安裝、重建與修復。
 - `src/kit/` 包含翻譯規則、詞庫編譯、PoB2 下載和驗證。詳見[使用與核對說明](src/README.md)。
 - `VERSION` 單獨維護專案版本。請參閱[版本發布與驗證](docs/RELEASING.md)。
 

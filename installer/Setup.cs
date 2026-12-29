@@ -12,11 +12,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Web.Script.Serialization;
 using System.Windows.Forms;
-#if UPDATER
-[assembly: AssemblyTitle("PoB2 繁體中文更新器")]
-#else
-[assembly: AssemblyTitle("PoB2 繁體中文安裝器")]
-#endif
+[assembly: AssemblyTitle("PoB2 繁體中文安裝與修復")]
 [assembly: AssemblyProduct("PoB2 Client TW")]
 [assembly: AssemblyVersion(BuildInfo.AssemblyVersion)]
 [assembly: AssemblyInformationalVersion(BuildInfo.Version)]
@@ -122,6 +118,34 @@ internal sealed class BuildOptions
         }
         return changed;
     }
+    void Service(string task,Action<string> log){
+        Feed.Tools(Base);
+        var info=new ProcessStartInfo(Path.Combine(Base,Feed.Updater),"--headless "+task+(Offline?" --offline":"")){
+            WorkingDirectory=Base,UseShellExecute=false,CreateNoWindow=true
+        };
+        info.RedirectStandardOutput=info.RedirectStandardError=info.RedirectStandardInput=true;
+        info.StandardOutputEncoding=info.StandardErrorEncoding=Encoding.UTF8;
+        info.EnvironmentVariables["TW_BATCH"]="1";
+        info.EnvironmentVariables["PYTHONIOENCODING"]="utf-8";
+        info.EnvironmentVariables["PYTHONUNBUFFERED"]="1";
+        info.EnvironmentVariables["TW_INSTALL_FONT"]=Font;
+        if(Action!="--rollback") {
+            info.EnvironmentVariables["TW_INSTALL_SOURCE"]=Source;
+            info.EnvironmentVariables["TW_INSTALL_GAME"]=Game;
+            info.EnvironmentVariables["TW_DATA_MODE"]=Database?"database":"local";
+            info.EnvironmentVariables["TW_DATA_SHA256"]=Database?DataHash:"";
+            info.EnvironmentVariables["TW_INSTALL_TRACK"]=Track;
+            info.EnvironmentVariables["TW_OFFLINE"]=Offline?"1":"0";
+        }
+        using(var p=new Process {StartInfo=info}) {
+            var sync=new object();
+            DataReceivedEventHandler pipe=(s,e)=>{if(!String.IsNullOrEmpty(e.Data)) lock(sync) log(e.Data);};
+            p.OutputDataReceived+=pipe; p.ErrorDataReceived+=pipe;
+            p.Start(); p.StandardInput.Close(); p.BeginOutputReadLine();p.BeginErrorReadLine();p.WaitForExit();
+            if(p.ExitCode==75) throw new DownloadPaused("網路恢復後可繼續，已安裝的版本不受影響。");
+            if(p.ExitCode!=0) throw new Exception("作業未完成。請檢查上方路徑、下載或相容性訊息。");
+        }
+    }
     public void Run(Action<string> log) {
         using (var gate=new Mutex(false,@"Local\PoB2.ClientTW.Setup")) {
             try { if(!gate.WaitOne(0)) throw new Exception("另一個安裝程序正在執行。"); } catch(AbandonedMutexException) {}
@@ -129,37 +153,20 @@ internal sealed class BuildOptions
                 Validate();
                 bool inspect=Action=="--status"||Action=="--rollback";
                 if (inspect&&!File.Exists(Path.Combine(Home,"kit","update.py"))) throw new Exception("請先安裝繁中版。");
-                var selected=Action=="--rollback"?null:Feed.Choose(this,inspect,log);
+                var meta=Feed.Tools(Base);
+                byte[] selected=null;
+                if(Action!="--rollback"){
+                    Service("--content"+(Database&&!inspect?" --database":""),log);
+                    selected=Feed.CheckedFile(Path.Combine(Home,"updates",meta.kit_sha256+".zip"),meta.kit_sha256,8<<20);
+                    if(Database&&!inspect)DataHash=meta.database_sha256;
+                }
                 if (Action=="--status" && Payload(false,selected)) log("此安裝器與本機套件有差異，按「安裝／更新」可套用。");
                 if(!inspect) {
                     log("正在準備繁中工具，保留設定與角色配置。");
                     Payload(true,selected);
                 }
                 log("安裝位置  "+Home);
-                var python=PythonHost.Resolve(Home,Offline,log);
-                var info=PythonHost.Start(Home,python,Action);
-                info.RedirectStandardOutput=info.RedirectStandardError=info.RedirectStandardInput=true;
-                info.StandardOutputEncoding=info.StandardErrorEncoding=Encoding.UTF8;
-                info.EnvironmentVariables["TW_BATCH"]="1";
-                info.EnvironmentVariables["PYTHONIOENCODING"]="utf-8";
-                info.EnvironmentVariables["PYTHONUNBUFFERED"]="1";
-                info.EnvironmentVariables["TW_INSTALL_FONT"]=Font;
-                if(Action!="--rollback") {
-                    info.EnvironmentVariables["TW_INSTALL_SOURCE"]=Source;
-                    info.EnvironmentVariables["TW_INSTALL_GAME"]=Game;
-                    info.EnvironmentVariables["TW_DATA_MODE"]=Database?"database":"local";
-                    info.EnvironmentVariables["TW_DATA_SHA256"]=Database?DataHash:"";
-                    info.EnvironmentVariables["TW_INSTALL_TRACK"]=Track;
-                    info.EnvironmentVariables["TW_OFFLINE"]=Offline?"1":"0";
-                }
-                using(var p=new Process {StartInfo=info}) {
-                    var sync=new object();
-                    DataReceivedEventHandler pipe=(s,e)=>{if(!String.IsNullOrEmpty(e.Data)) lock(sync) log(e.Data);};
-                    p.OutputDataReceived+=pipe; p.ErrorDataReceived+=pipe;
-                    p.Start(); p.StandardInput.Close(); p.BeginOutputReadLine();p.BeginErrorReadLine();p.WaitForExit();
-                    if(p.ExitCode==75) throw new DownloadPaused("網路恢復後可繼續，已安裝的版本不受影響。");
-                    if(p.ExitCode!=0) throw new Exception("作業未完成。請檢查上方路徑、下載或相容性訊息。");
-                }
+                Service("--engine "+Action,log);
                 if(!inspect&&Action!="--check-only") {
                     var ready=VersionDir(Home);
                     if(ready==null)throw new InvalidDataException("未能完成安裝。");
@@ -182,11 +189,7 @@ internal sealed class BuildOptions
 }
 
 internal static class Setup {
-#if UPDATER
-    public const bool Updating=true;
-#else
-    public const bool Updating=false;
-#endif
+    public static bool Updating;
     [STAThread]
     public static int Main(string[] args) {
         bool silent=args.Contains("--headless");
@@ -198,6 +201,9 @@ internal static class Setup {
                 output.AutoFlush=true;
             }
             var home=Feed.ToolHome();
+            if(Feed.Tools(BuildOptions.Base).version!=BuildInfo.Version)throw new InvalidDataException("元件版本不一致。");
+            if(silent && args.Contains("--health"))return 0;
+            Updating=Feed.Current(home)!=null;
             if(!silent){
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);

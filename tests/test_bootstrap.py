@@ -75,9 +75,10 @@ class BootstrapTests(unittest.TestCase):
 
     def test_default_and_launch(self):
         self.assertIn('Worker '+build.SETUP.name,self.boot('--bundle',build.OUT))
+        self.assertIn('Bootstrap staged updater only',(self.path/'boot.log').read_text('utf8'))
         self.assertFalse(self.link.exists())
         self.ready(self.home)
-        self.assertIn('Worker '+build.UPDATER.name,self.boot())
+        self.assertIn('Manager '+build.VERSION,self.boot())
         self.app.rename(self.path/'outside.exe')
         self.app=self.home/'PoB2 配置器.exe'
         for policy in ('auto','ask','manual'):
@@ -89,7 +90,7 @@ class BootstrapTests(unittest.TestCase):
         self.app=self.home/'PoB2 啟動器.exe'
         self.assertIn('Start 0.',self.boot())
         self.app=self.home/'PoB2 更新器.exe'
-        self.assertIn('Worker '+build.UPDATER.name,self.boot())
+        self.assertIn('Manager '+build.VERSION,self.boot())
         self.assertTrue((self.home/'updates/manual-only').exists())
 
     def test_custom_and_switch(self):
@@ -98,7 +99,7 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(self.link.read_text('utf8'),str(selected))
         self.assertFalse(self.home.exists())
         self.ready(selected)
-        self.assertIn('Worker '+build.UPDATER.name,self.boot())
+        self.assertIn('Manager '+build.VERSION,self.boot())
         self.assertTrue((selected/'PoB2 啟動器.exe').is_file())
         self.boot('--bundle',build.OUT,'--select-home',self.home)
         self.assertFalse(self.link.exists())

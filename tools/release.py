@@ -35,6 +35,9 @@ def verify(folder):
     subprocess.run([build.EXE,'--headless','--verify-release',folder],
                    check=True,creationflags=subprocess.CREATE_NO_WINDOW,cwd=ROOT)
     meta=json.loads(json.loads((folder/build.MANIFEST.name).read_text('utf8'))['payload'])
+    lock=json.loads((ROOT/'installer/bootstrap.lock.json').read_text('utf8'))
+    require(meta.get('updater_api')==1 and meta.get('boot_sha256')==lock['sha256'] and
+            hashlib.sha256(build.EXE.read_bytes()).hexdigest()==lock['sha256'],'Unexpected bootstrap or updater API')
     require(meta['version']==build.VERSION and meta.get('database_sha256')==hashlib.sha256(build.DATABASE.read_bytes()).hexdigest(),
             'Stale release metadata')
 

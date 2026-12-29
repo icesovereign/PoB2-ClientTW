@@ -19,7 +19,7 @@ internal static class Publisher {
             string pub=key.ToXmlString(false);
             if(File.ReadAllText(path).Trim()!=pub) throw new Exception("Unexpected publisher");
             var payload=new {
-                product="PoB2-ClientTW",version=args[0],protocol=1,database_sha256=Hash(args[4]),
+                product="PoB2-ClientTW",version=args[0],protocol=1,updater_api=1,database_sha256=Hash(args[4]),
                 boot_sha256=Hash(args[5]),launcher_sha256=Hash(args[6]),updater_sha256=Hash(args[7]),
                 kit_sha256=Hash(args[1]),setup_sha256=Hash(args[2])
             };

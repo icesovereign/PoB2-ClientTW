@@ -11,7 +11,7 @@ using System.Reflection;
 using System.Diagnostics;
 
 [assembly: AssemblyTitle("PoB2 繁體中文安裝與修復")]
-[assembly: AssemblyVersion("0.3.2.0")]
+[assembly: AssemblyVersion("0.4.0.0")]
 internal static partial class Program {
     static readonly string Root=AppDomain.CurrentDomain.BaseDirectory;
     static readonly string Default=Path.Combine(Root,"PoB2-ClientTW");
@@ -58,7 +58,9 @@ internal static partial class Program {
             string toggle=silent?Value(args,"--check"):null;
             if(toggle!=null){
                 if(toggle!="on" && toggle!="off")throw new ArgumentException("--check on|off");
-                Feed.SetCheck(home,toggle=="on");
+                string flag=Path.Combine(home,"updates","manual-only");
+                if(toggle=="off")Feed.Atomic(flag,new byte[0]);
+                else if(File.Exists(flag))File.Delete(flag);
             }
             return Route(args,home,Feed.Current(home)==null?"--install":"--settings");
     }

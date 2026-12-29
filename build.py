@@ -121,7 +121,34 @@ def database(home):
     return sha
 
 
-def installer():
+def bootstrap(common,src,signing):
+    # Only an explicit bootstrap revision changes the public executable. Keep
+    # testing local source builds independent of the production binary.
+    lock=src/'bootstrap.lock.json'
+    if not signing or not lock.exists():
+        csc('/out:'+str(EXE),*common,src/'Bridge.cs',src/'Bootstrap.cs',src/'Router.cs')
+        return
+    pin=json.loads(lock.read_text('utf8'))
+    digest=pin['sha256']
+    if not re.fullmatch('[0-9a-f]{64}',digest) or not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+',pin['version']):
+        raise ValueError('Invalid bootstrap lock')
+    cache=BUILD/('bootstrap-'+digest+'.exe')
+    for path in (cache,EXE):
+        if path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest()==digest:
+            data=path.read_bytes()
+            break
+    else:
+        import urllib.request
+        url='https://github.com/icesovereign/PoB2-ClientTW/releases/download/v'+pin['version']+'/'+EXE.name
+        with urllib.request.urlopen(url,timeout=60) as r:
+            if not r.url.startswith('https://'):raise ValueError('Expected HTTPS')
+            data=r.read(8<<20)
+    if hashlib.sha256(data).hexdigest()!=digest:raise ValueError('Bootstrap hash mismatch')
+    cache.write_bytes(data)
+    EXE.write_bytes(data)
+
+
+def installer(signing=False):
     BUILD.mkdir(exist_ok=True)
     (BUILD / 'setup.ico').write_bytes(icon())
     runtime=json.loads((SOURCE/'kit/runtime-lock.json').read_text('utf8'))
@@ -139,7 +166,8 @@ def installer():
             '/win32icon:'+str(BUILD/'setup.ico'),'/resource:'+str(src/'publisher.xml')+',Publisher',
             src/'Protocol.cs',SOURCE/'kit/Transfer.cs']
     # The entry point does not reference BuildInfo or any game-specific code.
-    csc('/out:'+str(EXE),*common,src/'Bootstrap.cs',src/'Router.cs')
+    bootstrap(common,src,signing)
+    common.append(src/'Policy.cs')
     resources=[]
     for role in ('Play','Config','Update'):
         stub=BUILD/(role+'.exe')
@@ -147,14 +175,14 @@ def installer():
         ico.write_bytes(icon(role))
         options=[arg for arg in common if not str(arg).startswith('/win32icon:')]
         csc('/out:'+str(stub),'/define:'+role.upper(),'/win32icon:'+str(ico),*options,
-            src/'Router.cs',src/'Entry.cs')
+            src/'Bridge.cs',src/'Router.cs',src/'Entry.cs')
         resources.append('/resource:'+str(stub)+','+role)
     common.append(BUILD/'BuildInfo.cs')
-    csc('/out:'+str(LAUNCHER),*common,*resources,src/'Launcher.cs',src/'Branch.cs',
-        src/'Configurator.cs',src/'Entries.cs')
-    for component,role in [(SETUP,'INSTALLER'),(UPDATER,'UPDATER')]:
-        csc('/out:'+str(component),'/define:'+role,'/r:System.IO.Compression.dll',*common,
-            src/'Setup.cs',src/'Window.cs',src/'Feed.cs',src/'GameFinder.cs',SOURCE/'kit/PythonHost.cs')
+    csc('/out:'+str(LAUNCHER),*common,*resources,src/'Launcher.cs',src/'Configurator.cs',src/'Entries.cs')
+    csc('/out:'+str(SETUP),'/r:System.IO.Compression.dll',*common,
+        src/'Setup.cs',src/'Window.cs',src/'GameFinder.cs')
+    csc('/out:'+str(UPDATER),'/r:System.IO.Compression.dll',*common,src/'Bridge.cs',
+        src/'Manager.cs',src/'Branch.cs',src/'Feed.cs',SOURCE/'kit/PythonHost.cs')
 
 
 def sign():
@@ -184,7 +212,7 @@ def main():
         database(args.data_home.resolve())
         outputs.append(DATABASE)
     if not args.zip_only:
-        installer()
+        installer(args.sign)
         outputs.extend([EXE,LAUNCHER,SETUP,UPDATER])
     if args.sign:
         sign()
