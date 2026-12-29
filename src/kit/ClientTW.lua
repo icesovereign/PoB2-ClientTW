@@ -198,6 +198,28 @@ local function randomName(s)
     if suffix and D.base[stem] then return tail..D.base[stem] end
     if pre and D.affix[pre] and D.base[base] then return D.affix[pre]..tail..D.base[base] end
 end
+-- ImportTab stores the API league ID. Resolve aliases only for display, and
+-- only when the client recognises the league (private names are user data).
+local function leagueName(s)
+    local key=s:lower()
+    local result=D.override[s] or D.custom[s] or D.league[key] or D.lower[key]
+    if result then return result end
+    if key=="hc ssf" or key=="ssf hc" or key=="hardcore ssf" then return D.lower["ssf hardcore"] end
+    local hc,ssf=false,false
+    for i=1,2 do
+        local mode,base=key:match("^(%a+) (.+)$")
+        if mode=="hc" or mode=="hardcore" then hc=true
+        elseif mode=="ssf" then ssf=true
+        else break end
+        key=base
+    end
+    if not hc and not ssf then return end
+    local solo=D.lower[(hc and "ssf hc " or "ssf ")..key]
+    if solo and ssf then return solo end
+    if solo and solo:find("「自力」$") then return (solo:gsub("「自力」$","")) end
+    local name=D.league[key] or (key=="early access" and D.lower[key])
+    if name then return name..(hc and "（專家）" or "")..(ssf and "「自力」" or "") end
+end
 local prefixes={ ["Spectre"]="幽魂", ["Command"]="號令", ["Companion"]="盟友", ["Soul Crystal"]="靈魂水晶" }
 local function phrase(s,depth)
     if #s<2 or not s:find("%a") or depth>5 then return s end
@@ -214,6 +236,17 @@ local function phrase(s,depth)
     if D.override[s] or D.custom[s] then return D.override[s] or D.custom[s] end
     local manual=reviewed(s)
     if manual then return manual end
+    if s:match("^HC ") or s:match("^Hardcore ") or s:match("^SSF ") then
+        return leagueName(s) or s
+    end
+    local level,realm=s:match("^lvl (%d+) in (.+)$")
+    if level then return "等級 "..level.." · "..(leagueName(realm) or realm) end
+    local stat=s:match('^"(.-)" not supported%.%s+Select a specific stat from the dropdown%.$')
+    if stat then
+        return (stat~="" and "不支援「"..phrase(stat,depth+1).."」。" or "").."請從下拉選單選擇單一屬性。"
+    end
+    local class=s:match("^The file has no ascendancy, so the class was guessed from the tree as (.+)%.$")
+    if class then return "檔案未指定昇華職業，依天賦樹推測職業為"..phrase(class,depth+1).."。" end
     local needed=s:match("^Requires allocation of node: (.+)$")
     if needed then return "需要先配置天賦："..(D.node[needed] or TW.text(needed)) end
     local version=s:match("^Pre ([%d%.]+%a?)%s*$")
@@ -333,6 +366,16 @@ local function convert(s)
     if unsupported then return s:sub(1,first-1)..TW.text(unsupported).." ^8（PoB 尚未支援）"..s:sub(last+1) end
     local plain=core:gsub("%^x%x%x%x%x%x%x",""):gsub("%^%d","")
     local k=normalize(trim(plain))
+    -- formatNumSep uses the player's separator. Keep the original digits and
+    -- move the gold colour with the price when changing the word order.
+    if not D.override[k] and not D.custom[k] and k:find(" Gold required to unallocate ",1,true) then
+        local amount,target=plain:match("^(%d[^%a]-) Gold required to unallocate (.+)$")
+        if target=="this node" or target=="these nodes" then
+            local normal=core:match("Gold%s+(%^%d)") or core:match("Gold%s+(%^x%x%x%x%x%x%x)") or ""
+            local action=target=="this node" and "取消配置此天賦需要 " or "取消配置這些天賦需要 "
+            return normal..action..s:sub(1,first-1)..amount.." "..(D.exact.Gold or "金幣")..normal..s:sub(last+1)
+        end
+    end
     local manual=reviewed(k)
     if plain~=core and (D.override[k] or D.custom[k] or manual) then
         local z=D.override[k] or D.custom[k] or manual

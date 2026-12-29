@@ -1,6 +1,14 @@
 # points to node	到達此天賦需要 @1@ 點
 # point to node	到達此天賦需要 @1@ 點
-# Gold required to unallocate this node	取消配置此天賦需要 @1@ 金幣
+# points gained from unallocating these nodes	取消配置這些天賦可取回 @1@ 點
+# point gained from unallocating these nodes	取消配置這些天賦可取回 @1@ 點
+# nodes in trace path	追蹤路徑上有 @1@ 個天賦
+# node in trace path	追蹤路徑上有 @1@ 個天賦
+Cannot allocate keystones while weapon set # is selected	選取武器組 @1@ 時無法配置關鍵天賦
+Cannot allocate jewel sockets while weapon set # is selected	選取武器組 @1@ 時無法配置珠寶插槽
+Cannot deallocate global keystones from weapon set #	無法從武器組 @1@ 取消配置共用的關鍵天賦
+Cannot deallocate global jewel sockets from weapon set #	無法從武器組 @1@ 取消配置共用的珠寶插槽
+Response code: #	回應代碼：@1@
 #% reduced Slowing Potency of Debuffs on You while you have a Totem	當你有圖騰時，減少 @1@% 作用於你的減益緩速強度
 #% increased Mana Cost Efficiency of Attacks if you've	攻擊的魔力消耗效率增加 @1@%，條件為
 used a Mana Flask in the past # seconds	在過去 @1@ 秒內使用過魔力藥劑

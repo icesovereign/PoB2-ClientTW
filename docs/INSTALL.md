@@ -1,5 +1,7 @@
 # PoB2 繁中版从零安装
 
+[简体中文完整说明](../README.zh-CN.md)　·　[账号导入和新手教程](../README.zh-CN.md#quick-start)
+
 ### 1. 只下载一个 EXE
 
 [下载最新版 PoB2-ClientTW.exe](https://github.com/icesovereign/PoB2-ClientTW/releases/latest/download/PoB2-ClientTW.exe)。这个文件用于安装、更新或重装。安装成功后，日常操作都可以在安装目录完成。

@@ -151,6 +151,49 @@ from audit_ui import scan
 summary['ui']=scan(SRC,REPORT,run)
 summary['node_stats']=dict(counts)
 run('savedOverrides=ClientTW.tables.override;ClientTW.tables.override={};ClientTW.clear()')
+run(r'''do
+ local text=ClientTW.text
+ local league="HC Conquerors of Wraeclast"
+ local chars={lastCharList={{name="A",class="Witch",league=league,level=53},
+     {name="B",class="Witch",league="Standard",level=10}},controls={charSelect={list={}}}}
+ build.importTab.BuildCharacterList(chars,nil)
+ local detail=text(chars.controls.charSelect.list[1].detail)
+ assert(detail:find("等級 53",1,true),detail)
+ if ClientTW.tables.league["conquerors of wraeclast"] then
+    assert(text(league):find("專家",1,true) and not text(league):find("自力",1,true),text(league))
+    assert(detail:find(text(league),1,true),detail)
+    assert(text("HC SSF Conquerors of Wraeclast")==text("SSF "..league))
+ end
+ assert(text("HC Private League")=="HC Private League")
+ assert(text("HC SSF")==text("SSF Hardcore"))
+ build.importTab.BuildCharacterList(chars,league)
+ assert(#chars.controls.charSelect.list==1 and chars.controls.charSelect.list[1].char.league==league)
+ local tip=new("Tooltip"):Tooltip()
+ tip:AddLine(14,"^762 points gained from unallocating these nodes")
+ assert(tip.lines[1].text=="^7取消配置這些天賦可取回 62 點",tip.lines[1].text)
+ for _,amount in ipairs({"75,330","1.250.000","75 330","500"}) do
+    for _,target in ipairs({"this node","these nodes"}) do
+        local raw="^xFFD700"..amount.." Gold ^7required to unallocate "..target
+        tip:AddLine(14,raw)
+        local line=tip.lines[#tip.lines].text
+        local expected=target=="this node" and "此天賦" or "這些天賦"
+        assert(line=="^7取消配置"..expected.."需要 ^xFFD700"..amount.." 金幣^7",line)
+        assert(text(line)==line,line)
+    end
+ end
+ local report=build.treeTab.controls.powerReportList
+ report:SetReport({label="Offence/Defence"},nil)
+ local label=text(report.label)
+ assert(label:find("不支援「攻擊／防禦」",1,true) and label:find("下拉選單",1,true),label)
+ assert(report:GetColumnProperty(report.colList[4],"label")=="點數")
+ runCallback("OnKeyDown","F9")
+ runCallback("OnKeyUp","F9")
+ assert(text(league)==league and text(report.label)==report.label)
+ assert(report:GetColumnProperty(report.colList[4],"label")=="Points")
+ runCallback("OnKeyDown","F9")
+ runCallback("OnKeyUp","F9")
+ assert(text(report.label)==label)
+end''')
 for d,minimum in [('nodes',2000),('classes',20),('gems',500),('bases',700),('uniques',200),('descriptions',500)]:
     data=rows(d)
     actual=sum(r[3] in ('id','class','node','skill','base','unique','desc') for r in data)

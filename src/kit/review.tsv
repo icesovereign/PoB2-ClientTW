@@ -19,6 +19,31 @@ Elemental 2H Mace	元素雙手錘
 Elemental Wand	元素法杖
 Elemental Staff	元素長杖
 No changes from allocating this node.	配置此天賦後數值沒有變化。
+No changes from unallocating this node.	取消配置此天賦後數值沒有變化。
+No changes from allocating this node or the nodes leading to it.	配置此天賦和沿途天賦後數值沒有變化。
+No changes from unallocating this node or the nodes leading to it.	取消配置此天賦和沿途天賦後數值沒有變化。
+(Can be allocated without pathing to it)	（無須連接天賦路徑即可配置）
+Can support Strength threshold jewels	可滿足力量門檻珠寶的需求
+Can support Dexterity threshold jewels	可滿足敏捷門檻珠寶的需求
+Can support Intelligence threshold jewels	可滿足智慧門檻珠寶的需求
+Cannot allocate keystones - connected to weapon set nodes	無法配置關鍵天賦，因為已連接武器組天賦
+Cannot allocate jewel sockets - connected to weapon set nodes	無法配置珠寶插槽，因為已連接武器組天賦
+Tip: Switch to main tree (Alt+scroll) to allocate keystones	提示：按住 Alt 並滾動滑鼠滾輪，切換至主天賦樹以配置關鍵天賦。
+Tip: Switch to main tree (Alt+scroll) to allocate jewel sockets	提示：按住 Alt 並滾動滑鼠滾輪，切換至主天賦樹以配置珠寶插槽。
+Tip: Switch to main tree (Alt+scroll) to deallocate keystones	提示：按住 Alt 並滾動滑鼠滾輪，切換至主天賦樹以取消配置關鍵天賦。
+Tip: Switch to main tree (Alt+scroll) to deallocate jewel sockets	提示：按住 Alt 並滾動滑鼠滾輪，切換至主天賦樹以取消配置珠寶插槽。
+Tip: Deallocate weapon set nodes in the connection path to allow allocation	提示：先取消配置連接路徑上的武器組天賦，才能配置此天賦。
+Power Report	強度報告
+Building Report Paths...	正在建立強度報告路徑...
+Anoint	滴注
+Cluster	星團
+URL is valid	網址有效
+Importing to the current build will erase ALL existing data for this build.	匯入至目前構築會清除這個構築的所有現有資料。
+Imported comparison	已匯入的比較構築
+Imported build	已匯入的構築
+No characters found.	找不到角色。
+For Rare and Unique items, the first 2 lines must be the title and base name. E.g.:	稀有與傳奇物品的第一行是名稱，第二行是基底。請按 F9 查看英文輸入範例。
+For Normal and Magic items, the base name must be somewhere in the first line. E.g.:	普通與魔法物品的第一行必須包含基底名稱。請按 F9 查看英文輸入範例。
 their Maximum Life as Physical Damage	其最大生命的物理傷害
 Poison you inflict with Travel Skills is Reflected to you if you	若自身的中毒層數少於指定數量，位移技能造成的中毒會反射給你
 have fewer than 5 Poisons on you	條件為身上的中毒少於 5 層

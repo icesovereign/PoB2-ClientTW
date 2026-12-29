@@ -117,8 +117,14 @@ end
         return false
     end''')
         if n=='ImportTab':
+            # The full client league label can include both Hardcore and SSF.
+            s=s.replace('self.controls.charSelectLeagueLabel, "RIGHT" }, { 4, 0, 150, 18 }',
+                        'self.controls.charSelectLeagueLabel, "RIGHT" }, { 4, 0, 270, 18 }')
             replace('main.api:FetchAuthToken(function(_, errCode)','local started = main.api:FetchAuthToken(function(_, errCode)')
             replace('local clickTime = os.time()', 'if started == false then return end\n\t\tlocal clickTime = os.time()')
+        if n in ('PowerReportListControl','ComparePowerReportListControl'):
+            # Points in these columns are passive points, not shop currency.
+            s=s.replace('label = "Points", sortable', 'label = function() return ClientTW.enabled and "點數" or "Points" end, sortable')
         if n=='Main':
             if 'TW_DIST' in os.environ:
                 replace('self.userPath = GetScriptPath().."/"', 'self.userPath = GetScriptPath().."/../../"')
@@ -165,6 +171,11 @@ end
             replace('ipairs(grantedEffect.flavourText)','ipairs(ClientTW.story(grantedEffect.flavourText))')
             replace('.. gemInstance.gemData.name, "FONTIN SC"', '.. ClientTW.gem(gemInstance.gemData), "FONTIN SC"')
         if n=='ItemsTab':
+            # The upstream input hint uses legacy PoE1 bases. Show real PoE2
+            # examples so F9 also gives players names the item editor accepts.
+            for old,example in [("Abberath's Horn","Goldrim"),("Goat's Horn","Felt Cap"),
+                                ("Scholar's Platinum Kris of Joy","Iron Ring")]:
+                s=s.replace(f'tooltip:AddLine(14, "{old}")',f'tooltip:AddLine(14, "{example}")')
             replace('control.newVariantVisible = false','control.clientVariant = true; control.newVariantVisible = false')
             replace('self.controls.displayItemBaseVariant.list = item.baseList','self.controls.displayItemBaseVariant.clientVariant = true; self.controls.displayItemBaseVariant.list = item.baseList')
             replace('text = entry.text,','text = entry.text, clientID = entry.id,')
