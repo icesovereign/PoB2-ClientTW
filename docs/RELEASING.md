@@ -14,7 +14,7 @@
 
 若確實要更換引導器，先在隔離環境用新原始碼建置和測試，再把新檔放入 dist 並明確更新鎖定版本和雜湊。一般發行不需執行這一步。發布私鑰只留在發布者 Windows 使用者金鑰容器。
 
-啟動器元件內含 Play、Config、Update 三個程式資源，分別安裝為 PoB2 啟動器.exe、PoB2 配置器.exe、PoB2 更新器.exe。它們從自身目錄讀取元件清單，無需引導程式或 .path。配置器離線運作，在安裝快取中驗證原始字型。更新字體或基線邏輯時，請以 TW_QA_FONT 指向已驗證的原始 NotoSansCJKtc-Regular.otf，執行測試比對五檔輸出。
+啟動器元件內含 Play、Config、Update 和 Gear 四個程式資源，分別安裝為 PoB2 啟動器.exe、PoB2 配置器.exe、PoB2 更新器.exe、PoB2 裝備助手.exe。裝備助手隨啟動器發行，無需額外上傳附件。配置器離線運作，在安裝快取中驗證原始字型。更新字體或基線邏輯時，請以 TW_QA_FONT 指向已驗證的原始 NotoSansCJKtc-Regular.otf，執行測試比對五檔輸出。
 
 ## 準備
 
@@ -57,7 +57,7 @@ py -3 tools/release.py --publish
 
 在測試副本的啟用版本下檢查 `report/checks.json`。除了 `ui-review.csv`、`calc-review.csv` 和 `unique-review.csv`，也要查看 `generated-review.csv`。這份報告會列出計算頁動態產生的屬性名稱、技能類型、物品詞綴、標籤與排序選單中的疑似英文。請對照原始欄位逐項判斷，保留品牌、檔名、快捷鍵及使用者自訂文字。`verify.py` 另會以測試戒指檢查抗性表格和 F9 切換，並開啟再關閉共用物品刪除提示，不執行刪除。
 
-第一行使用引導程式，其他指令從安裝目錄的三個入口驗證。--headless 不顯示視窗也不啟動 PoB2。未加 --apply 時只驗證路由及必要元件。--offline 可供已有快取的安裝使用。執行 --select-home 會變更此引導程式記住的目錄，請使用獨立測試副本。
+第一行使用引導程式，其他指令從安裝目錄驗證。--headless 不顯示視窗也不啟動 PoB2。未加 --apply 時只驗證路由及必要元件。--offline 可供已有快取的安裝使用。執行 --select-home 會變更此引導程式記住的目錄，請使用獨立測試副本。
 
 ```powershell
 .\PoB2-ClientTW.exe --headless --select-home "D:\Tools\PoB2-ClientTW" --apply --database --track master --log "D:\Tools\install.log"

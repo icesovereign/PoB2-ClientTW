@@ -22,13 +22,14 @@ EXE = OUT / 'PoB2-ClientTW.exe'
 SETUP = OUT / 'PoB2-ClientTW-Setup.exe'
 UPDATER = OUT / 'PoB2-ClientTW-Updater.exe'
 LAUNCHER = OUT / 'PoB2-ClientTW-Launcher.exe'
+GEAR = OUT / 'PoB2 裝備助手.exe'
 MANIFEST = OUT / 'update.json'
 DATABASE = OUT / 'PoB2-ClientTW-Data.json.gz'
 
 # Do not archive the working directory: it can include local game data or settings.
 LAUNCHERS = ['Start.cmd', 'Update.cmd', 'Check.cmd', 'Rollback.cmd', 'README.md']
 FILES = LAUNCHERS + ['kit/' + name for name in """
-    ClientTW.lua Transparent.lua Atlas.cs PythonHost.cs Transfer.cs ui.tsv interface.tsv items.tsv screens.tsv review.tsv variants.tsv dynamic.tsv calc.tsv
+    ClientTW.lua Transparent.lua GearItems.lua GearImport.lua GearPicker.lua Atlas.cs PythonHost.cs Transfer.cs ui.tsv interface.tsv items.tsv screens.tsv review.tsv variants.tsv dynamic.tsv calc.tsv
     runtime-lock.json upstream-index.json
     update.py upstream.py transfer.py tables.py compile_tw.py package_tw.py collect.py extract.mjs database.py ggpk.py
     baseline.py verify.py audit.py audit.lua audit_ui.py
@@ -148,6 +149,25 @@ def bootstrap(common,src,signing):
     EXE.write_bytes(data)
 
 
+def gear_tool(output=GEAR, test=False):
+    """Self-contained Windows companion, also embedded as a managed local entry."""
+    BUILD.mkdir(exist_ok=True)
+    output.parent.mkdir(exist_ok=True, parents=True)
+    (BUILD/'gear.ico').write_bytes(icon())
+    support=SOURCE/'kit/support'
+    gear=SOURCE.parent/'gear'
+    options=['/target:exe','/main:GearChecks'] if test else ['/target:winexe']
+    sources=sorted(gear.glob('*.cs'))
+    if test:
+        sources.append(ROOT/'tests/GearChecks.cs')
+    csc(*options,'/r:System.Drawing.dll','/r:System.Windows.Forms.dll',
+        '/win32icon:'+str(BUILD/'gear.ico'),'/out:'+str(output),
+        '/resource:'+str(support/'_SimpleGraphic.def.lua')+',stubs',
+        '/resource:'+str(support/'HeadlessWrapper.lua')+',wrapper',
+        '/resource:'+str(SOURCE/'kit/GearItems.lua')+',items',
+        '/resource:'+str(gear/'Compare.lua')+',compare',*sources)
+
+
 def installer(signing=False):
     BUILD.mkdir(exist_ok=True)
     (BUILD / 'setup.ico').write_bytes(icon())
@@ -177,6 +197,9 @@ def installer(signing=False):
         csc('/out:'+str(stub),'/define:'+role.upper(),'/win32icon:'+str(ico),*options,
             src/'Bridge.cs',src/'Router.cs',src/'Entry.cs')
         resources.append('/resource:'+str(stub)+','+role)
+    companion=LAUNCHER.parent/GEAR.name
+    gear_tool(companion)
+    resources.append('/resource:'+str(companion)+',Gear')
     common.append(BUILD/'BuildInfo.cs')
     csc('/out:'+str(LAUNCHER),*common,*resources,src/'Launcher.cs',src/'Configurator.cs',src/'Entries.cs')
     csc('/out:'+str(SETUP),'/r:System.IO.Compression.dll',*common,
@@ -197,9 +220,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
     group.add_argument('--zip-only', action='store_true', help='Create only the cross-platform ZIP payload')
+    group.add_argument('--gear-only', action='store_true', help='Build just the standalone equipment helper')
     group.add_argument('--sign', action='store_true', help='Sign and verify release assets on the publishing machine')
     parser.add_argument('--data-home', type=Path, help='Rebuild the optional database from a checked local game installation')
     args = parser.parse_args()
+    if args.gear_only:
+        gear_tool()
+        print(GEAR)
+        return
     if args.sign and not args.data_home:parser.error('--sign requires --data-home')
     if not re.fullmatch(r'(?:0|[1-9][0-9]{0,3})(?:\.(?:0|[1-9][0-9]{0,3})){2}', VERSION):
         raise ValueError('VERSION must be major.minor.patch')

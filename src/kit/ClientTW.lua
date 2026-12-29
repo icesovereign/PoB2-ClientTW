@@ -7,6 +7,16 @@ for name in ("exact lower custom ui legacy skill gemID base unique node nodeID t
     D[name] = LoadModule("ClientTW/"..name)
 end
 TW.tables = D
+local gearImport
+function TW.openGear(tab)
+    local ok,err=pcall(function()
+        gearImport=gearImport or LoadModule("Modules/GearImport")
+        gearImport.open(tab)
+    end)
+    if not ok then
+        main:OpenMessagePopup(TW.enabled and "裝備匯入失敗" or "Import failed",tostring(err))
+    end
+end
 D.override=LoadModule("ClientTW/override")
 local function trim(s)
     return s:match("^%s*(.-)%s*$")
@@ -597,6 +607,10 @@ end
 -- Confirmation labels are constructed at run time. Translate the frame,
 -- leaving user-defined set names (including apostrophes) and paths intact.
 local function prompt(s)
+    if s=="This build has unsaved changes." then return "此配置有尚未儲存的變更。" end
+    if s=="Do you want to save them before exiting?" then return "要在離開前儲存變更嗎？" end
+    if s=="Do you want to save them before updating?" then return "要在更新前儲存變更嗎？" end
+    if s=="Do you want to save them now?" then return "要現在儲存變更嗎？" end
     local function title(name) return name=="Default" and "預設" or name end
     local item=s:match("^Are you sure you want to remove '(.*)' from the shared item list%?$")
     if item then return "確定要從共用物品清單移除「"..TW.text(item).."」嗎？" end

@@ -38,6 +38,11 @@ for _,v in ipairs({"TREE","SKILLS","ITEMS","CALCS","CONFIG","IMPORT","NOTES","CO
  runCallback("OnFrame");assert(not launch.promptMsg,launch.promptMsg)
 end
 assert(ClientTW.tags("Spell, Strike")=="法術，打擊")
+assert(build.itemsTab.controls.sharedItemList.controls.gearBatch)
+for ending,expected in pairs({["before exiting?"]="離開前",["before updating?"]="更新前",["now?"]="現在"}) do
+ local text=ClientTW.text("^7This build has unsaved changes.\\nDo you want to save them "..ending)
+ assert(text:find("尚未儲存") and text:find(expected) and not text:find("%a"),text)
+end
 for _,gem in pairs(data.gems) do
  if gem.name=="Soul Crystal: {0}" then assert(not ClientTW.gem(gem):find("{0}")) end
 end

@@ -19,6 +19,15 @@ def localize_auth(source):
         ('Authentication failed. Please try again.','授權失敗，請再試一次。')]:
         source=source.replace(a,b)
     return source
+def gear_button(source):
+    # Add a sibling to the existing delete control without changing list behaviour.
+    anchor='self.controls.delete.enabled = function()'
+    if source.count(anchor)!=1 or 'self.controls.gearBatch' in source:
+        raise RuntimeError('SharedItemListControl: check batch import placement')
+    return source.replace(anchor,'''self.controls.gearBatch = new("ButtonControl"):ButtonControl({ "RIGHT", self.controls.delete, "LEFT" }, { -6, 0, 100, 18 },
+        function() return ClientTW.enabled and "批量匯入" or "Batch import" end,
+        function() ClientTW.openGear(self.itemsTab) end)
+    '''+anchor)
 def atlas(face,folder):
     # Atlas.cs is part of the signed kit. Compile with the desktop .NET runtime.
     # Keep both the transient program and generated textures inside the new version.
@@ -65,6 +74,8 @@ def build():
     sync(Path(os.environ.get('TW_DICT',HERE/'compiled')),DIST/'ClientTW')
     copy(HERE/'Transparent.lua',DIST/'Modules/Transparent.lua')
     copy(HERE/'ClientTW.lua',DIST/'Modules/ClientTW.lua')
+    for name in ('GearItems.lua','GearPicker.lua','GearImport.lua'):
+        copy(HERE/name,DIST/'Modules'/name)
     # PoEAPI opens this file relative to the application directory on sign-in.
     (DIST/'LaunchServer.lua').write_text(localize_auth((SRC/'LaunchServer.lua').read_text('utf8')),'utf8',newline='\n')
     if 'TW_DIST' not in os.environ:(DIST/'Builds').mkdir(exist_ok=True)
@@ -76,6 +87,8 @@ def build():
             if old not in s:raise RuntimeError(f'{path.name}: anchor changed: {old}')
             s=s.replace(old,new)
         n=path.stem
+        if n=='SharedItemListControl':
+            s=gear_button(s)
         if n=='Launch':
             replace('APP_NAME = "Path of Building (PoE2)"','APP_NAME = "PoB2 Client TW"')
             replace('errMsg, self.main = PLoadModule("Modules/Main")','ClientTW = LoadModule("Modules/ClientTW")\n\terrMsg, self.main = PLoadModule("Modules/Main")')

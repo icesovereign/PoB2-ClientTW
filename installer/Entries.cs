@@ -12,6 +12,11 @@ internal static class Entries {
         Deploy(home,Player,"Play");
         Deploy(home,Settings,"Config");
         Deploy(home,Maintenance,"Update");
+        // A manually installed preview without a management record belongs to the user.
+        // Never block PoB startup over a conflict with the optional companion.
+        try { Deploy(home,"PoB2 裝備助手.exe","Gear"); }
+        catch(IOException) { }
+        catch(UnauthorizedAccessException) { }
     }
     static void Deploy(string home,string name,string resource){
         string path=Path.Combine(home,name);

@@ -107,6 +107,10 @@ class ManagerTests(unittest.TestCase):
         (v/'ready.json').write_text('{}','ascii')
         (v/build.EXE.name).write_bytes(b'test only')
         run(boot)
+        helper=home/build.GEAR.name
+        self.assertEqual(helper.read_bytes(),(first/build.GEAR.name).read_bytes())
+        (home/'Gear').mkdir()
+        (home/'Gear'/'sample.txt').write_text('preserve','ascii')
         boot.unlink()
         update=home/'PoB2 更新器.exe'
         play=home/'PoB2 啟動器.exe'
@@ -131,6 +135,8 @@ class ManagerTests(unittest.TestCase):
         self.assertIn('Launcher 0.4.1',run(update,'--bundle',first))
         self.assertEqual(ptr.read_text('ascii'),active)
         self.assertIn('Start '+tag,run(play))
+        self.assertEqual(helper.read_bytes(),(second/build.GEAR.name).read_bytes())
+        self.assertEqual((home/'Gear'/'sample.txt').read_text('ascii'),'preserve')
         self.assertEqual((home/'current.txt').read_text('ascii'),tag)
         self.assertIn('Policy manual',run(home/'PoB2 配置器.exe','--policy','manual'))
         # A second player can still start from the original binary and install the new release.
