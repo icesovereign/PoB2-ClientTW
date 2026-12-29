@@ -26,6 +26,78 @@ def scan(src,report,run):
     with (report/'ui-review.csv').open('w',encoding='utf-8-sig',newline='') as f:
         csv.writer(f).writerows([['module','text','display'],*rows])
     return {'checked':len(data),'review':len(rows)}
+def scan_generated(report,run):
+    # Inspect generated names independently of the selected character.
+    run(r'''do
+ local out=assert(io.open("report/generated-results.jsonl","w"))
+ local seen={}
+ local function emit(area,s,z)
+    local id=area.."\t"..s
+    if seen[id] then return end
+    seen[id]=true
+    out:write(uijson.encode({area,s,ClientTW.text(z or s)}),"\n")
+ end
+ local panel=new("CalcBreakdownControl"):CalcBreakdownControl(build.calcsTab)
+ local function cell(key,s) emit(key,s,ClientTW.calcCell(key,s)) end
+ local function modName(name) cell("name",panel:FormatModName(name)) end
+ local walked={}
+ local function visit(t)
+    if type(t)~="table" or walked[t] then return end
+    walked[t]=true
+    if type(t.modName)=="string" then modName(t.modName)
+    elseif type(t.modName)=="table" then
+        for _,name in ipairs(t.modName) do modName(name) end
+    end
+    for _,entry in pairs(t) do visit(entry) end
+ end
+ visit(LoadModule("Modules/CalcSections"))
+ for k in pairs(SkillType or {}) do
+    if type(k)=="string" then cell("tags","Skill type: "..panel:FormatModName(k)) end
+ end
+ for _,flags in ipairs({ModFlag,KeywordFlag}) do
+    for k in pairs(flags) do if type(k)=="string" then cell("flags",k) end end
+ end
+ local function inspect(list)
+    for _,m in ipairs(list or {}) do
+        if m.name and type(m.value)=="number" then modName(m.name) end
+    end
+ end
+ for _,node in pairs(build.spec.nodes) do inspect(node.modList) end
+ local affixes={}
+ for _,db in ipairs({main.rareDB,main.uniqueDB}) do
+    for _,item in pairs(db.list) do
+        inspect(item.baseModList)
+        for id,m in pairs(item.affixes or {}) do
+            if not affixes[id] and type(m)=="table" and m.affix and m[1] then
+                affixes[id]=true
+                if m.affix~="" then emit("affix","Affix: "..m.affix) end
+                local label=table.concat(m,"/"):gsub("%(%-?[%d%.]+%-%-?[%d%.]+%)","#"):gsub("%-?%d+%.?%d*","#")
+                if label:find("#",1,true) then ClientTW.registerTier(label,m);emit("tier",label) end
+                if m.modTags and #m.modTags>0 then emit("modTags","Tags: "..table.concat(m.modTags,", ")) end
+            end
+        end
+    end
+ end
+ for _,db in ipairs({build.itemsTab.controls.uniqueDB,build.itemsTab.controls.rareDB}) do
+    for _,key in ipairs({"type","sort"}) do
+        for _,v in ipairs(db.controls[key] and db.controls[key].list or {}) do
+            local s=type(v)=="table" and v.label or v
+            if type(s)=="string" then emit("itemDB",s) end
+        end
+    end
+ end
+ out:close()
+end''')
+    totals,rows={},[]
+    for line in (report/'generated-results.jsonl').read_text('utf8').splitlines():
+        area,s,z=json.loads(line)
+        totals[area]=totals.get(area,0)+1
+        if not plain(z) or english(plain(z)) or re.search(r'@\d+@',z) or (area=='tier' and s.count('#')!=z.count('#')):
+            rows.append([area,s,z])
+    with (report/'generated-review.csv').open('w',encoding='utf-8-sig',newline='') as f:
+        csv.writer(f).writerows([['source','text','display'],*rows])
+    return {'checked':sum(totals.values()),'by_area':totals,'review':len(rows)}
+
 def scan_calculations(src,report,run):
     # Include formulas that are absent on a new character.
     samples={}

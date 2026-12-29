@@ -633,3 +633,198 @@ Alt + MWheel	Alt + 滑鼠滾輪
 PgUp/PgDn/MWheel	上一頁／下一頁／滾輪
 GitHub page: https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2	GitHub 專案：https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2
 You take {0:+%}% of damage from Blocked Hits while Blocking	格擋時仍承受部分被格擋擊中的傷害（百分比未指定）
+// Dialogs, tooltips and item database controls
+A file already exists at:	下列位置已有檔案：
+Add a note for this item slot	為此裝備欄位新增筆記
+All gems default to their highest valid non-corrupted gem level that your character meets the level requirement for.	所有寶石預設為角色等級允許的最高未汙染等級。
+Are you sure you want to delete build:	確定要刪除下列構築嗎？
+Are you sure you want to delete folder:	確定要刪除下列資料夾嗎？
+Are you sure you want to delete it?	確定要刪除這件物品嗎？
+Atziri Flameblast: The Uber variant has 10 Fire penetration (Applied on Pinnacle And Uber)	阿茲里的烈焰爆破：終極版本有 10 點火焰穿透（巔峰與終極首領皆套用）。
+Awakened gems default to their highest valid non-corrupted gem level.	覺醒寶石預設為可達到的最高未汙染等級。
+Based on Openarl's Path of Building	以 Openarl 的 Path of Building 為基礎
+Bosses' damage is modified by roll range configuration, defaulted at a 70% roll, at the normal monster level for your character level (capped at 85)	首領傷害依角色等級對應的一般怪物等級計算（最高 85 級），預設取傷害範圍的 70%，可調整取值。
+Buckler	小圓盾
+Buffed: Aura and buff skills apply. This is equivalent to standing in your hideout with auras and buffs turned on.	有增益：套用光環和增益技能，相當於在藏身處開啟這些效果。
+Buttons below wrap the selected text in BuildPlanner markup.	使用下方按鈕為選取的文字加入規劃器格式標籤。
+Class Change	變更職業
+Click to insert tag, then type inside the curly braces.	點擊插入標籤，再於大括號內輸入文字。
+Default scroll direction is:	預設滾動方向如下
+Delete Config Set	刪除配置設定組
+Delete Item	刪除物品
+Delete Item Set	刪除物品套裝
+Delete Loadout	刪除配置
+Delete Skill Set	刪除技能組
+Delete Socket Group	刪除插槽群組
+Delete Tree	刪除天賦樹
+Effective DPS: Curses and enemy properties (such as resistances and status conditions) will also apply. This estimates your true DPS.	有效每秒傷害：另計詛咒和敵人的抗性、異常狀態等屬性，估算實際每秒傷害。
+Expected format is 0x000000. The default value is 0x33FF77.	格式為 0x000000，預設值為 0x33FF77。
+Expected format is 0x000000. The default value is 0xDD0022.	格式為 0x000000，預設值為 0xDD0022。
+Expected format is 0x000000. The default value is 0xFF0000	格式為 0x000000，預設值為 0xFF0000。
+Fill in the exact damage numbers if more precision is needed	若需更精確的結果，請填入實際傷害數值。
+If updating while inside a build, please re-load the build after saving.	若正在編輯構築，請儲存後重新載入構築。
+Importing the passive tree will overwrite your current tree.	匯入天賦樹將覆寫目前的天賦樹。
+In Combat: Charges and combat buffs such as Onslaught will also apply. This will show your character sheet stats in combat.	戰鬥中：另計充能球與猛攻等戰鬥增益，顯示戰鬥時的角色面板數值。
+It is three separate hits, and has a large DoT effect. Neither is taken into account here.	此技能會分別擊中三次，並造成大量持續傷害。此處未計入這兩項效果。
+Leave blank to remove.	留空即可移除筆記。
+Maven Fireball: Allocating Throw the Gauntlet increases Damage by a further 100% (Applied on Uber) and causes the fireball to have 30 Fire penetration (Applied on Uber)	釋界的火球：配置「投下戰帖」會再增加 100% 傷害，並使火球具有 30 點火焰穿透（僅套用於終極首領）。
+Maven Memory Game: Cannot be Blocked, Dodged, or Suppressed.	釋界的記憶遊戲：無法格擋、躲避或壓抑。
+NEGATIVE	負值
+Normal gems default to their highest valid corrupted gem level.	一般寶石預設為可達到的最高汙染等級。
+Note shown on this entry in the exported .build (BuildPlanner) file.	匯出的 .build 檔案會在遊戲內規劃器的此項目顯示這則筆記。
+One Hand Mace	單手錘
+Overrides the default hex colour for highlighting nodes in passive tree search.	自訂天賦樹搜尋結果的醒目提示色碼。
+Overrides the default hex colour for negative values in breakdowns.	自訂計算明細中負值的十六進位色碼。
+Overrides the default hex colour for positive values in breakdowns.	自訂計算明細中正值的十六進位色碼。
+Overrides the default save location for builds.	變更構築的預設儲存位置。
+Overwrite it?	要覆寫嗎？
+Overwrite them?	要全部覆寫嗎？
+Overwrite?	要覆寫嗎？
+POSITIVE	正值
+Requires PoB to restart for it to take effect	重新啟動 PoB 後生效
+Scroll Down = Move left	向下滾動 = 向左移動
+Scroll Up = Move right	向上滾動 = 向右移動
+Show (Not supported in PoB yet) next to unsupported mods	在尚未支援的詞綴旁顯示「PoB 尚未支援」
+Shrink with PoEURL	使用 PoEURL 縮短網址
+Sort by Armour	依護甲排序
+Sort by Attack/Cast Speed	依攻擊／施放速度排序
+Sort by Average Hit	依平均擊中傷害排序
+Sort by Bleed Chance	依流血機率排序
+Sort by Bleed DPS	依流血每秒傷害排序
+Sort by Block Chance	依格擋機率排序
+Sort by Chaos Max Hit	依最大混沌擊中排序
+Sort by Cold Max Hit	依最大冰冷擊中排序
+Sort by Combined DPS	依綜合每秒傷害排序
+Sort by Crit Chance	依暴擊機率排序
+Sort by Crit Multiplier	依暴擊傷害加成排序
+Sort by Dexterity	依敏捷排序
+Sort by DoT DPS	依每秒持續傷害排序
+Sort by Eff. Maximum Hit Taken	依有效最大承受擊中排序
+Sort by Effective Hit Pool	依有效生命池排序
+Sort by Energy Shield	依能量護盾排序
+Sort by Energy Shield leech	依能量護盾偷取排序
+Sort by Energy Shield regen	依能量護盾再生排序
+Sort by Evasion	依閃避值排序
+Sort by Fire Max Hit	依最大火焰擊中排序
+Sort by Freeze Chance	依冰凍機率排序
+Sort by Full DPS	依完整每秒傷害排序
+Sort by Hit DPS	依擊中每秒傷害排序
+Sort by Ignite Chance	依點燃機率排序
+Sort by Ignite DPS	依點燃每秒傷害排序
+Sort by Impale + Hit DPS	依穿刺與擊中每秒傷害排序
+Sort by Intelligence	依智慧排序
+Sort by Life	依生命排序
+Sort by Life leech	依生命偷取排序
+Sort by Life regen	依生命再生排序
+Sort by Light Radius	依照亮範圍排序
+Sort by Lightning Max Hit	依最大閃電擊中排序
+Sort by Mana	依魔力排序
+Sort by Mana leech	依魔力偷取排序
+Sort by Mana regen	依魔力再生排序
+Sort by Melee avoid chance	依近戰避免機率排序
+Sort by Minion Armour	依召喚物護甲排序
+Sort by Minion Attack/Cast Speed	依召喚物攻擊／施放速度排序
+Sort by Minion Bleed Chance	依召喚物流血機率排序
+Sort by Minion Block Chance	依召喚物格擋機率排序
+Sort by Minion Chaos Max Hit	依召喚物最大混沌擊中排序
+Sort by Minion Cold Max Hit	依召喚物最大冰冷擊中排序
+Sort by Minion Crit Chance	依召喚物暴擊機率排序
+Sort by Minion Crit Multiplier	依召喚物暴擊傷害加成排序
+Sort by Minion Eff. Maximum Hit Taken	依召喚物有效最大承受擊中排序
+Sort by Minion Effective Hit Pool	依召喚物有效生命池排序
+Sort by Minion Energy Shield	依召喚物能量護盾排序
+Sort by Minion Energy Shield leech	依召喚物能量護盾偷取排序
+Sort by Minion Energy Shield regen	依召喚物能量護盾再生排序
+Sort by Minion Evasion	依召喚物閃避值排序
+Sort by Minion Fire Max Hit	依召喚物最大火焰擊中排序
+Sort by Minion Freeze Chance	依召喚物冰凍機率排序
+Sort by Minion Ignite Chance	依召喚物點燃機率排序
+Sort by Minion Life	依召喚物生命排序
+Sort by Minion Life leech	依召喚物生命偷取排序
+Sort by Minion Life regen	依召喚物生命再生排序
+Sort by Minion Lightning Max Hit	依召喚物最大閃電擊中排序
+Sort by Minion Mana	依召喚物魔力排序
+Sort by Minion Mana leech	依召喚物魔力偷取排序
+Sort by Minion Mana regen	依召喚物魔力再生排序
+Sort by Minion Melee avoid chance	依召喚物近戰避免機率排序
+Sort by Minion Move speed	依召喚物移動速度排序
+Sort by Minion Physical Max Hit	依召喚物最大物理擊中排序
+Sort by Minion Projectile avoid chance	依召喚物投射物避免機率排序
+Sort by Minion Recoverable ES	依召喚物可恢復能量護盾排序
+Sort by Minion Runic Ward	依召喚物符文保護排序
+Sort by Minion Shock Chance	依召喚物感電機率排序
+Sort by Minion Spell Block Chance	依召喚物法術格擋機率排序
+Sort by Minion Spell Suppression Chance	依召喚物法術壓抑機率排序
+Sort by Minion Spell avoid chance	依召喚物法術避免機率排序
+Sort by Minion Taken Chaos dmg	依召喚物承受混沌傷害排序
+Sort by Minion Taken Cold dmg	依召喚物承受冰冷傷害排序
+Sort by Minion Taken Fire dmg	依召喚物承受火焰傷害排序
+Sort by Minion Taken Lightning dmg	依召喚物承受閃電傷害排序
+Sort by Minion Taken Phys dmg	依召喚物承受物理傷害排序
+Sort by Minion Total Attributes	依召喚物總能力值排序
+Sort by Move speed	依移動速度排序
+Sort by Physical Max Hit	依最大物理擊中排序
+Sort by Poison DPS	依中毒每秒傷害排序
+Sort by Projectile avoid chance	依投射物避免機率排序
+Sort by Rarity of Items found	依物品稀有度排序
+Sort by Recoverable ES	依可恢復能量護盾排序
+Sort by Runic Ward	依符文保護排序
+Sort by Shock Chance	依感電機率排序
+Sort by Spell Block Chance	依法術格擋機率排序
+Sort by Spell Suppression Chance	依法術壓抑機率排序
+Sort by Spell avoid chance	依法術避免機率排序
+Sort by Spirit	依精魂排序
+Sort by Strength	依力量排序
+Sort by Taken Chaos dmg	依承受混沌傷害排序
+Sort by Taken Cold dmg	依承受冰冷傷害排序
+Sort by Taken Fire dmg	依承受火焰傷害排序
+Sort by Taken Lightning dmg	依承受閃電傷害排序
+Sort by Taken Phys dmg	依承受物理傷害排序
+Sort by Total Attributes	依總能力值排序
+TIP	提示
+Targe	圓盾
+The folder is not empty.	此資料夾不是空的。
+The stats in the sidebar are always shown in Effective DPS mode, regardless of this setting.	側欄一律顯示有效每秒傷害模式的數值，不受此設定影響。
+This cannot be undone.	此操作無法復原。
+This controls the calculation of the stats shown in this tab.	此設定控制本頁的數值計算方式。
+This hides gems with a minimum level requirement above your character level, preventing them from showing up in the dropdown list.	最低等級需求高於角色等級的寶石會從下拉選單中隱藏。
+Tower Shield	塔盾
+Two Hand Mace	雙手錘
+Two Hand Sword	雙手劍
+Unbuffed: No auras, buffs, or other support skills or effects will apply. This is equivalent to standing in town.	無增益：不套用光環、增益或其他輔助技能與效果，相當於身處城鎮。
+Used to fill in defaults for specific boss skills if the boss config is not set	未設定首領時，會用這裡的預設值計算指定首領技能。
+Warning: Importing to the current build will erase ALL existing data for this build.	警告：匯入至目前構築會清除此構築的所有既有資料。
+i.e. Hits before death should be more than 3 to survive	因此，死亡前可承受的擊中次數必須大於 3 才能存活。
+// Import, export and file operations
+ (Prefix) (Desecrated)	（前綴）（褻瀆）
+ (Suffix) (Desecrated)	（後綴）（褻瀆）
+Build file exported successfully to:	構築檔案已匯出至：
+Build file is empty or unreadable.	構築檔案是空的或無法讀取。
+Couldn't open the folder:	無法開啟資料夾：
+Couldn't save the build file to:	無法將構築檔案儲存至：
+Failed to get PoEURL link. Try again later.	無法取得 PoEURL 連結，請稍後再試。
+Note that some or all of the passives may have been de-allocated due to changes in the tree.	由於天賦樹有所變動，部分或全部天賦可能已取消配置。
+PoEURL Shortener	PoEURL 縮網址
+The build you are trying to load uses an unrecognised version of the passive skill tree.	此構築使用無法辨識的天賦樹版本。
+These gems are not recognised by this version of Path of Building and were not imported:	此版本的 Path of Building 無法辨識以下寶石，匯入時已略過：
+This socket group cannot be deleted as it is created by an equipped item.	這個插槽群組由已裝備的物品提供，無法刪除。
+Tree Converted	天賦樹已轉換
+Unknown Passive Tree Version	未知的天賦樹版本
+Unrecognised Gems	無法辨識的寶石
+You can switch back to the old tree using the tree selector at the bottom left.	你可使用左下角的天賦樹選單切換回舊版。
+You may need to update the program before loading this build.	你可能需要先更新程式才能載入此構築。
+// Tier labels whose fixed numbers use words in one language
+#% chance to gain a Power, Frenzy, or Endurance Charge on kill	擊殺時有 #% 機率獲得一顆暴擊球、狂怒球或耐力球
+#% increased Damage for each Poison on you up to a maximum of #%/Poison you inflict is Reflected to you	你身上的每層中毒增加 #% 傷害，最多 #%／你造成的中毒會反射至你
+#% increased Melee Damage if you've dealt a Projectile Attack Hit in the past eight seconds	若過去八秒內曾以投射物攻擊擊中，增加 #% 近戰傷害
+#% increased Movement Speed for each Poison on you up to a maximum of #%/Poison you inflict is Reflected to you	你身上的每層中毒增加 #% 移動速度，最多 #%／你造成的中毒會反射至你
+#% increased Projectile Damage if you've dealt a Melee Hit in the past eight seconds	若過去八秒內曾以近戰擊中，增加 #% 投射物傷害
++#% to Chaos Resistance per Poison on you/Poison you inflict is Reflected to you	你身上的每層中毒 +#% 混沌抗性／你造成的中毒會反射至你
+Gain #% of Physical Damage as Extra Fire Damage per Rage	每層盛怒獲得等同於 #% 物理傷害的額外火焰傷害
+Notable Passive Skills in Radius also grant Projectiles have #% chance for an additional Projectile when Forking	範圍內核心天賦也賦予投射物分裂時有 #% 機率發射一個額外投射物
+Projectiles Pierce # additional Targets	投射物穿透 # 個額外目標
+Projectiles have #% chance for an additional Projectile when Forking	投射物分裂時有 #% 機率發射一個額外投射物
+Projectiles have #% chance to Fork if you've dealt a Melee Hit in the past eight seconds	若過去八秒內曾以近戰擊中，投射物有 #% 機率分裂
+Small Passive Skills in Radius also grant #% increased Melee Damage if you've dealt a Projectile Attack Hit in the past eight seconds	範圍內小型天賦也賦予若過去八秒內曾以投射物攻擊擊中，增加 #% 近戰傷害
+Small Passive Skills in Radius also grant #% increased Projectile Damage if you've dealt a Melee Hit in the past eight seconds	範圍內小型天賦也賦予若過去八秒內曾以近戰擊中，增加 #% 投射物傷害
+You can apply an additional Curse/#% increased Curse Magnitudes	可額外施加一個詛咒／增加 #% 詛咒幅度

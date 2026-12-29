@@ -138,3 +138,11 @@ x # (resistance)	× @1@（抗性）
 Non-bypassed Energy Shield: #	未被繞過的能量護盾：@1@
 Dot Damage Taken modifier: #	承受持續傷害倍率：@1@
 Total Effective Dot Pool: #	可承受的持續傷害總量：@1@
+// Export confirmations
+# file(s) already exist:	以下 @1@ 個檔案已存在：
+// Crafting and file counts
+# Tiers	共 @1@ 個階級
+# failed:	@1@ 個檔案寫入失敗：
+# unknown gem(s) were skipped:	已略過 @1@ 顆無法辨識的寶石：
+Level: # to #	等級：@1@ 至 @2@
+Wrote # file(s):	已寫入 @1@ 個檔案：

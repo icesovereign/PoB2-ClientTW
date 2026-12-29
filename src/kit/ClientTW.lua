@@ -162,6 +162,29 @@ function TW.itemType(origin,kind)
     end
     return label
 end
+-- Rune dropdowns send fragments separately. Only combine neighbours when
+-- the whole stat exists in the client, never assign a number to a suffix.
+function TW.runeLines(lines)
+    if not TW.enabled or #lines<2 then return lines end
+    local out,i={},1
+    while i<=#lines do
+        local left,right=lines[i],lines[i+1]
+        local z
+        if right and not D.override[left] and not D.override[right]
+            and not left:match("^Bonded:") and not right:match("^Bonded:") then
+            local full=left.." "..right
+            z=D.override[full] or TW.stat(full)
+        end
+        if z then
+            for part in z:gmatch("[^\n]+") do out[#out+1]=part end
+            i=i+2
+        else
+            out[#out+1]=left
+            i=i+1
+        end
+    end
+    return out
+end
 -- PoB sorts some split stats out of order. Match whole client sentences only.
 function TW.joinMods(item,list,dbMode,scale)
     if not TW.enabled or scale~=1 or #list<2 then return end
@@ -388,13 +411,34 @@ local function calcPhrase(s,depth)
     local k=s:lower()
     local z=D.override[s] or calcLookup(k)
     if z then return z end
-    if depth>=3 then return end
+    if depth>=4 then return end
     if k:sub(-1)==":" then
         local label=calcPhrase(s:sub(1,-2),depth+1)
         if label then return label.."：" end
     end
     local amount=k:match("^(%d[^%a]-) remaining$")
     if amount then return "剩餘 "..amount end
+    -- Source totals combine a formatted value and a PascalCase stat. Reuse
+    -- the same localized stat as the cell, keeping the sign and precision.
+    local num,op,stat=s:match("^([+%-]?[%d.,]+%%?) (%a+) (.+)$")
+    if num then
+        local verb=({base="基礎",increased="增加",reduced="減少",more="更多",less="更少"})[op]
+        if verb then
+            local noun=calcPhrase(stat,depth+1)
+            if noun then return num.." "..verb..noun end
+        end
+    end
+    local cooldown=s:match("^(.+) has no base cooldown or cooldown override$")
+    if cooldown then return (D.skill[cooldown] or phrase(cooldown,0)).."沒有基礎冷卻時間，也未覆寫冷卻時間" end
+    local lhs,cmp,rhs=s:match("^If (.+) ([<>]=) (.+)$")
+    if lhs then
+        return "若"..(calcPhrase(lhs,depth+1) or lhs).." "..cmp.." "..(calcPhrase(rhs,depth+1) or rhs)
+    end
+    local share,pool=s:match("^([+%-]?[%d.,]+%%+) of (.+)$")
+    if share then
+        local name=calcPhrase(pool,depth+1)
+        if name then return name.."的 "..share:gsub("%%%%","%%") end
+    end
     local attack,ailment=k:match("^(.-) (%a+) buildup$")
     if attack and D.calc[ailment] then
         local prefix=({["regular hit"]="一般擊中",crit="暴擊",average="平均"})[attack]
@@ -434,7 +478,7 @@ local function calcPhrase(s,depth)
         return D.calc[tag:lower()].."："..(neg and "非" or "")..(calcPhrase(neg or value,depth+1) or phrase(neg or value,0))
     end
     local n,source=s:match("^([%+%-=x*/ %d.,%%]+) (.+)$")
-    if n then
+    if n and not source:match("^per ") then
         local label=calcPhrase(source,depth+1)
         if label then return n.." "..label end
     end
@@ -444,6 +488,14 @@ local function calcPhrase(s,depth)
     if a then
         local rate=calcPhrase(b,depth+1)
         if rate then return "每 "..rate.." "..(calcPhrase(a,depth+1) or a) end
+    end
+    if s:find(" / ",1,true) and s:match("^[%a][%a%d /]+$") then
+        local names={}
+        for word in s:gmatch("[^/]+") do
+            word=trim(word)
+            names[#names+1]=calcLookup(word:lower()) or flat(word) or word
+        end
+        return table.concat(names,"／")
     end
     for prefix,word in pairs(calcPrefixes) do
         if k:sub(1,#prefix)==prefix then
@@ -492,6 +544,101 @@ function TW.calcCell(key,s)
     if key=="name" or key=="displayValue" then return TW.breakdown(s) end
     return s
 end
+-- These are internal crafting tags. Only translate inside the affix tooltip.
+local modTags={
+    ailment="異常狀態",armour="護甲",attack="攻擊",attribute="能力值",aura="光環",
+    bleed="流血",block="格擋",blue_herring="藍鯡魚",caster="法術",caster_critical="法術暴擊",
+    caster_damage="法術傷害",caster_speed="施放速度",chaos="混沌",chaos_damage="混沌傷害",
+    chaos_resistance="混沌抗性",chaos_warband="混沌戰亂",charm="禮器",cold="冰冷",
+    cold_resistance="冰冷抗性",critical="暴擊",curse="詛咒",damage="傷害",defences="防禦",
+    dexterity="敏捷",dot_multi="持續傷害加成",drop="掉落",elemental="元素",
+    elemental_damage="元素傷害",elemental_resistance="元素抗性",endurance_charge="耐力球",
+    energy_shield="能量護盾",evasion="閃避值",fire="火焰",fire_resistance="火焰抗性",
+    flask="藥劑",flat_life_regen="固定生命再生",frenzy_charge="狂怒球",gem="寶石",
+    has_attack_mod="具有攻擊詞綴",intelligence="智慧",life="生命",lightning="閃電",
+    lightning_resistance="閃電抗性",mana="魔力",melee="近戰",minion="召喚物",
+    minion_damage="召喚物傷害",minion_resistance="召喚物抗性",minion_speed="召喚物速度",
+    mutatedunique_vaal="瓦爾變異傳奇",physical="物理",physical_damage="物理傷害",
+    poison="中毒",power_charge="暴擊球",resistance="抗性",resource="資源",
+    runic_ward="符文保護",skill="技能",speed="速度",strength="力量",
+}
+-- Crafting groups replace even fixed numbers with #. Use a concrete mod
+-- to look up the correct client sentence before masking its numeric rolls.
+local tiers={}
+local function crafting(s)
+    local mod=tiers[s]
+    if mod then
+        local result={}
+        for _,line in ipairs(TW.runeLines(mod)) do
+            if not line:find("#",1,true) then
+                local z=TW.text(line):gsub("%(%-?[%d%.]+%-%-?[%d%.]+%)","#"):gsub("%-?%d+%.?%d*","#")
+                result[#result+1]=z
+            end
+        end
+        local label=table.concat(result,"/")
+        if #result>0 and select(2,label:gsub("#",""))==select(2,s:gsub("#","")) then return label end
+    end
+    if not s:find("Tags: ",1,true) and not s:find("Affix: ",1,true) and not s:find("^8[",1,true) then return end
+    local tags=s:match("^Tags: (.+)$")
+    if tags then return "標籤："..listLabels(tags,modTags) end
+    local label=s:match("^Affix: (.+)$")
+    if label then
+        local tier,affix=label:match("^Tier (%d+) %((.*)%)$")
+        local key=affix or label
+        local word=D.override[key] or D.affix[key] or TW.text(key)
+        return "詞綴："..(tier and ("階級 "..tier.."（"..word.."）") or word)
+    end
+    local name,stats,tail=s:match("^(.-)%s+%^8%[(.-)%](.*)$")
+    if name and (name=="" or D.affix[name]) then
+        local z=TW.stat(stats) or stats:gsub("[^/]+",TW.text)
+        return (D.override[name] or D.affix[name] or "").."   ^8["..z.."]"..TW.text(tail)
+    end
+end
+-- Confirmation labels are constructed at run time. Translate the frame,
+-- leaving user-defined set names (including apostrophes) and paths intact.
+local function prompt(s)
+    local function title(name) return name=="Default" and "預設" or name end
+    local item=s:match("^Are you sure you want to remove '(.*)' from the shared item list%?$")
+    if item then return "確定要從共用物品清單移除「"..TW.text(item).."」嗎？" end
+    local name=s:match("^Are you sure you want to delete '(.*)' from the shared item set list%?$")
+    if name then return "確定要從共用物品套裝清單刪除「"..title(name).."」嗎？" end
+    name=s:match("^Are you sure you want to delete '(.*)'%?$")
+    if name then return "確定要刪除「"..title(name).."」嗎？" end
+    local gear,slot=s:match("^(.-) is currently equipped in (.+)%.$")
+    if gear then
+        local loc,set=slot:match("^(.-) in set '(.*)'$")
+        loc=loc or slot
+        local tree=loc:match("^passive tree '(.*)'$")
+        local where=tree and ("天賦樹「"..title(tree).."」") or (loc=="a Socket" and "插槽" or TW.text(loc))
+        return "「"..TW.text(gear).."」目前裝備於"..(set and ("套裝「"..title(set).."」的") or "")..where.."。"
+    end
+    local class=s:match("^Changing class to (.+) will reset your passive tree%.$")
+    if class then return "變更職業為"..TW.text(class).."會重置你的天賦樹。" end
+    class=s:match("^This can be avoided by connecting one of the (.+) starting nodes to your tree%.$")
+    if class then return "先將天賦樹連接到任一"..TW.text(class).."起始天賦，即可保留原有配置。" end
+    local path=s:match("^The default location is: '(.*)'$")
+    if path then return "預設位置為「"..path.."」" end
+    local index=s:match("^Active Skill #(%d+)'s Main Minion Skill:$")
+    if index then return "主動技能 #"..index.." 的主要召喚物技能：" end
+    local effect=s:match("^Enable (.+):$")
+    if effect then return "啟用"..(D.skill[effect] or TW.text(effect)).."：" end
+    local version=s:match("^The tree has been converted to (.+)%.$")
+    if version then return "天賦樹已轉換為 "..version.."。" end
+    if s:sub(1,9)=="Couldn't " then
+        local action,from,to,err=s:match("^Couldn't (%a+) '(.-)' to '(.*)': (.*)$")
+        if action=="move" or action=="rename" then
+            return "無法將「"..from.."」"..(action=="move" and "移至" or "重新命名為").."「"..to.."」："..err
+        end
+        action,from,err=s:match("^Couldn't (%a+) '(.*)': (.*)$")
+        if action=="create" or action=="delete" then
+            return (action=="create" and "無法建立" or "無法刪除").."「"..from.."」："..err
+        end
+        from=s:match("^Couldn't open '(.*)'%.$")
+        if from then return "無法開啟「"..from.."」。" end
+        err=s:match("^Couldn't copy build: (.*)$")
+        if err then return "無法複製構築："..err end
+    end
+end
 local function convert(s)
     if not s:find("%a") or #s>12000 then return s end
     local direct=D.override[s] or D.custom[s] or D.review[s] or D.exact[s]
@@ -510,6 +657,10 @@ local function convert(s)
     while last>=first+1 and s:sub(last-1,last):match("^%^%d$") do last=last-2 end
     local core=s:sub(first,last)
     if not core:find("%a") then return s end
+    if not core:find("\n",1,true) then
+        local dialog=crafting(core) or prompt(core)
+        if dialog then return s:sub(1,first-1)..dialog..s:sub(last+1) end
+    end
     local unsupported=core:match("^(.-) %^8%(Not supported in PoB yet%)$")
     if unsupported then return s:sub(1,first-1)..TW.text(unsupported).." ^8（PoB 尚未支援）"..s:sub(last+1) end
     local plain=core:gsub("%^x%x%x%x%x%x%x",""):gsub("%^%d","")
@@ -554,6 +705,12 @@ local function convert(s)
     return s:sub(1,first-1)..part(core)..s:sub(last+1)
 end
 local memo,count={},0
+function TW.registerTier(label,mod)
+    if label:find("#",1,true) and not tiers[label] then
+        tiers[label]=mod
+        memo[label]=nil
+    end
+end
 function TW.clear() memo,count={},0;detailMemo,detailCount={},0 end
 function TW.text(s)
     if not TW.enabled or type(s)~="string" or #s<2 then return s end

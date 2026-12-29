@@ -854,3 +854,1371 @@ you can't deal elemental damage	你無法造成元素傷害
 you can't deal fire damage	你無法造成火焰傷害
 you can't deal lightning damage	你無法造成閃電傷害
 you can't deal physical damage	你無法造成物理傷害
+// Modifier columns, source totals, conditions and skill tags
++inf base	+∞ 基礎值
+3 second energy shield recoup	3 秒內補償能量護盾
+3 second life recoup	3 秒內補償生命
+3 second recoup	3 秒內補償
+accuracy doubled	命中值加倍
+accuracy on all armour items	所有防具上的命中值
+accuracy on body armour	胸甲上的命中值
+accuracy on boots	鞋子上的命中值
+accuracy on gloves	手套上的命中值
+accuracy on helmet	頭盔上的命中值
+accuracy on weapon #	武器 @1@上的命中值
+accuracy penalty	命中值懲罰
+action speed	行動速度
+active ballista limit	砲塔數量上限
+active block	主動格擋
+active earthquake limit	震地數量上限
+active totem limit doubled	圖騰上限加倍
+additional chains add splits instead	額外連鎖改為分裂
+additional cooldown uses	額外冷卻使用次數
+additional projectiles add splits instead	額外投射物改為分裂
+additional strike target	額外打擊目標
+affected by arcane surge	受到秘能波動影響
+affected by herald	受到捷光環影響
+affected by heraldof ash	受到灰燼之捷影響
+affected by heraldof blood	受到鮮血之捷影響
+affected by heraldof ice	受到冰冷之捷影響
+affected by heraldof plague	受到瘟疫之捷影響
+affected by heraldof thunder	受到閃電之捷影響
+affinity itemcritical	暴擊相關物品數
+affinity itemspeed	速度相關物品數
+allied energy shield	友方的能量護盾
+allocated connected notable	已配置相連的核心天賦
+always heavy stunning	必定造成沉重暈眩
+ancestral boost area of effect	先祖強化範圍效果
+ancestral boost more damage	先祖強化更多傷害
+applies curse	施加詛咒
+area	範圍
+area of effect secondary	次要範圍效果
+area of effect tertiary	第三範圍效果
+armour applies to chaos damage taken	護甲套用至承受的混沌傷害
+armour applies to cold damage taken	護甲套用至承受的冰冷傷害
+armour applies to elemental damage taken	護甲套用至承受的元素傷害
+armour applies to fire damage taken	護甲套用至承受的火焰傷害
+armour applies to lightning damage taken	護甲套用至承受的閃電傷害
+armour avg	平均護甲
+armour break per hit	每次擊中破壞的護甲
+armour convert to evasion	護甲轉換為閃避值
+armour does not apply to physical damage taken	護甲不套用至承受的物理傷害
+armour fully broken	護甲完全破壞
+armour gain as deflection	獲得等同護甲的額外偏斜值
+armour max	最大護甲
+armour on all armour items	所有防具上的護甲
+armour on body armour	胸甲上的護甲
+armour on boots	鞋子上的護甲
+armour on gloves	手套上的護甲
+armour on helmet	頭盔上的護甲
+armour on weapon #	武器 @1@上的護甲
+armour total	護甲總值
+attack crit is equal to parent main hand	攻擊暴擊率等同來源的主手暴擊率
+attacked recently	近期內攻擊過
+average resource gain	平均資源獲取量
+avoid ailments	避免異常狀態
+avoid all damage from hits chance	避免所有擊中傷害機率
+avoid bleed	避免流血
+avoid blind	避免致盲
+avoid brittle	避免易碎
+avoid chaos damage chance	避免混沌傷害機率
+avoid chill	避免冰緩
+avoid cold damage chance	避免冰冷傷害機率
+avoid curse	避免詛咒
+avoid fire damage chance	避免火焰傷害機率
+avoid freeze	避免冰凍
+avoid ignite	避免點燃
+avoid impale	避免穿刺
+avoid interrupt stun	避免暈眩中斷
+avoid lightning damage chance	避免閃電傷害機率
+avoid physical damage chance	避免物理傷害機率
+avoid poison	避免中毒
+avoid projectiles chance	避免投射物機率
+avoid sap	避免殘喘
+avoid scorch	避免焦灼
+avoid shock	避免感電
+avoid shock applies to elemental ailments	避免感電套用至元素異常狀態
+avoid stun	避免暈眩
+ballista skill	砲塔技能
+banner	旗幟
+base mana cost as life cost	基礎魔力消耗轉為生命消耗
+been hit recently	近期內被擊中
+bifurcate crit	暴擊分岔
+bleed expire rate	流血消退速度
+bleed faster	流血加速
+bleed immune	免疫流血
+bleed stacks max	流血層數上限
+blind immune	免疫致盲
+blinded	致盲
+block chance	格擋機率
+block chance max	格擋機率上限
+blocked damage doesnt bypass es	格擋的傷害不會繞過能量護盾
+blocked past # sec	過去 @1@ 秒內格擋次數
+blocked recently	近期內格擋過
+blue support gems	藍色輔助寶石
+boss face broken	首領面部已破壞
+bounce count	彈跳次數
+brand attachment range	烙印附著範圍
+brittle	易碎
+brittle as though dealing	計算易碎時視為造成的傷害
+brittle immune	免疫易碎
+brittle max	易碎上限
+brittle override	覆寫易碎
+brittle val	易碎數值
+buff	增益
+buff effect on self	自身增益效果
+buff expire faster	增益加速消退
+buried blades in presence	附近的埋藏刀刃
+burning	燃燒
+can cull	可撲殺
+can not use body	無法使用胸甲
+can not use left ring	無法使用左戒指
+can not use right ring	無法使用右戒指
+cannot be blocked	無法被格擋
+cannot be dodged	無法被躲避
+cannot be evaded	無法被閃避
+cannot be suppressed	無法被壓抑
+cannot evade	無法閃避
+cannot fork	無法分岔
+cannot split	無法分裂
+cast mark recently	近期內施放過印記
+cast spell recently	近期內施放過法術
+chain chance	連鎖機率
+chance to ignore enemy armour	無視敵人護甲機率
+chance to not consume ammo	不消耗彈藥機率
+channel	引導
+channelling	引導中
+chaos aegis value	混沌神盾數值
+chaos damage convert to chaos	混沌傷害轉換為混沌傷害
+chaos damage convert to cold	混沌傷害轉換為冰冷傷害
+chaos damage convert to fire	混沌傷害轉換為火焰傷害
+chaos damage convert to lightning	混沌傷害轉換為閃電傷害
+chaos damage convert to physical	混沌傷害轉換為物理傷害
+chaos damage energy shield leech	混沌傷害偷取能量護盾
+chaos damage from hits taken as cold	承受的混沌擊中傷害轉為冰冷傷害
+chaos damage from hits taken as fire	承受的混沌擊中傷害轉為火焰傷害
+chaos damage from hits taken as lightning	承受的混沌擊中傷害轉為閃電傷害
+chaos damage from hits taken as physical	承受的混沌擊中傷害轉為物理傷害
+chaos damage gain as chaos	獲得等同混沌傷害的額外混沌傷害
+chaos damage gain as cold	獲得等同混沌傷害的額外冰冷傷害
+chaos damage gain as fire	獲得等同混沌傷害的額外火焰傷害
+chaos damage gain as lightning	獲得等同混沌傷害的額外閃電傷害
+chaos damage gain as physical	獲得等同混沌傷害的額外物理傷害
+chaos damage life leech	混沌傷害偷取生命
+chaos damage mana leech	混沌傷害偷取魔力
+chaos damage taken as cold	承受的混沌傷害轉為冰冷傷害
+chaos damage taken as fire	承受的混沌傷害轉為火焰傷害
+chaos damage taken as lightning	承受的混沌傷害轉為閃電傷害
+chaos damage taken as physical	承受的混沌傷害轉為物理傷害
+chaos damage taken over time	承受的混沌持續傷害
+chaos damage taken when hit	被擊中時承受的混沌傷害
+chaos degen	每秒承受的混沌傷害
+chaos dot multiplier	混沌持續傷害加成
+chaos energy shield bypass	混沌傷害繞過能量護盾
+chaos energy shield recoup	混沌傷害補償能量護盾
+chaos guard absorb limit	混沌守護吸收上限
+chaos guard absorb rate	混沌守護吸收比例
+chaos life recoup	混沌傷害補償生命
+chaos max	最大混沌傷害
+chaos min	最小混沌傷害
+chaos not bypass energy shield	混沌傷害不會繞過能量護盾
+chaos penetration	混沌穿透
+chaos resist doubled	混沌抗性加倍
+charge duration	充能球持續時間
+charm charges gained	獲得的禮器充能
+charm charges generated	產生的禮器充能
+charm charges used	禮器充能消耗
+charm effect	禮器效果
+charm limit	禮器上限
+chill as though dealing	計算冰緩時視為造成的傷害
+chill base	基礎冰緩
+chill effect	冰緩效果
+chill immune	免疫冰緩
+chill max	冰緩上限
+chill override	覆寫冰緩
+chill stacks max	冰緩層數上限
+chill val	冰緩數值
+chilled	冰緩
+chilled enemy recently	近期內使敵人冰緩
+cold aegis value	冰冷神盾數值
+cold damage convert to chaos	冰冷傷害轉換為混沌傷害
+cold damage convert to cold	冰冷傷害轉換為冰冷傷害
+cold damage convert to fire	冰冷傷害轉換為火焰傷害
+cold damage convert to lightning	冰冷傷害轉換為閃電傷害
+cold damage convert to physical	冰冷傷害轉換為物理傷害
+cold damage energy shield leech	冰冷傷害偷取能量護盾
+cold damage from hits taken as physical	承受的冰冷擊中傷害轉為物理傷害
+cold damage gain as chaos	獲得等同冰冷傷害的額外混沌傷害
+cold damage gain as cold	獲得等同冰冷傷害的額外冰冷傷害
+cold damage gain as fire	獲得等同冰冷傷害的額外火焰傷害
+cold damage gain as lightning	獲得等同冰冷傷害的額外閃電傷害
+cold damage gain as physical	獲得等同冰冷傷害的額外物理傷害
+cold damage life leech	冰冷傷害偷取生命
+cold damage mana leech	冰冷傷害偷取魔力
+cold damage taken as chaos	承受的冰冷傷害轉為混沌傷害
+cold damage taken as fire	承受的冰冷傷害轉為火焰傷害
+cold damage taken as lightning	承受的冰冷傷害轉為閃電傷害
+cold damage taken as physical	承受的冰冷傷害轉為物理傷害
+cold damage taken over time	承受的冰冷持續傷害
+cold damage taken when hit	被擊中時承受的冰冷傷害
+cold degen	每秒承受的冰冷傷害
+cold dot multiplier	冰冷持續傷害加成
+cold energy shield bypass	冰冷傷害繞過能量護盾
+cold energy shield recoup	冰冷傷害補償能量護盾
+cold exposure effect	冰冷曝曬效果
+cold guard absorb limit	冰冷守護吸收上限
+cold guard absorb rate	冰冷守護吸收比例
+cold life recoup	冰冷傷害補償生命
+cold max	最大冰冷傷害
+cold min	最小冰冷傷害
+cold reflected damage taken	承受的反射冰冷傷害
+cold resist mod item	具有冰冷抗性詞綴的物品
+combo stacking	累積連擊
+combo stacks	連擊層數
+commandable skill	可下達指令的技能
+companion in presence	附近有夥伴
+condition: no energy shield leech from chaos damage	條件：混沌傷害無法偷取能量護盾
+condition: no energy shield leech from cold damage	條件：冰冷傷害無法偷取能量護盾
+condition: no energy shield leech from elemental damage	條件：元素傷害無法偷取能量護盾
+condition: no energy shield leech from fire damage	條件：火焰傷害無法偷取能量護盾
+condition: no energy shield leech from lightning damage	條件：閃電傷害無法偷取能量護盾
+condition: no energy shield leech from physical damage	條件：物理傷害無法偷取能量護盾
+condition: no life leech from chaos damage	條件：混沌傷害無法偷取生命
+condition: no life leech from cold damage	條件：冰冷傷害無法偷取生命
+condition: no life leech from elemental damage	條件：元素傷害無法偷取生命
+condition: no life leech from fire damage	條件：火焰傷害無法偷取生命
+condition: no life leech from lightning damage	條件：閃電傷害無法偷取生命
+condition: no life leech from physical damage	條件：物理傷害無法偷取生命
+condition: no mana leech from chaos damage	條件：混沌傷害無法偷取魔力
+condition: no mana leech from cold damage	條件：冰冷傷害無法偷取魔力
+condition: no mana leech from elemental damage	條件：元素傷害無法偷取魔力
+condition: no mana leech from fire damage	條件：火焰傷害無法偷取魔力
+condition: no mana leech from lightning damage	條件：閃電傷害無法偷取魔力
+condition: no mana leech from physical damage	條件：物理傷害無法偷取魔力
+consumed corpse recently	近期內消耗過屍體
+cooldown chance not consume	不消耗冷卻次數的機率
+cooldown recovery from temporalis	時空之物的冷卻恢復
+corrupted blood immune	免疫腐化之血
+corrupted blood multiply by monster power	腐化之血乘以怪物威能
+creates companion	產生夥伴
+creates minion	產生召喚物
+creates undead minion	產生不死召喚物
+crit chance base	基礎暴擊機率
+crit in past # sec	過去 @1@ 秒內暴擊次數
+crit multiplier	暴擊傷害加成
+crit recently	近期內造成暴擊
+critical cull percent	暴擊撲殺門檻
+critical strike	暴擊
+crossbow bolt count	十字弓弩箭數量
+crossbow skill	十字弓技能
+cull percent	撲殺門檻
+current energy shield	目前能量護盾
+curse activation	詛咒啟動
+curse expired	已結束的詛咒
+curse limit is maximum power charges	詛咒上限等同暴擊球上限
+curse on enemy	敵人身上的詛咒
+curse on self	自身的詛咒
+cursed	被詛咒
+damage as fire	傷害視為火焰傷害
+damage convert to fire	傷害轉換為火焰傷害
+damage energy shield leech	傷害偷取能量護盾
+damage energy shield leech to player	傷害為玩家偷取能量護盾
+damage gain as chaos	獲得額外混沌傷害
+damage gain as cold	獲得額外冰冷傷害
+damage gain as fire	獲得額外火焰傷害
+damage gain as lightning	獲得額外閃電傷害
+damage gain as physical	獲得額外物理傷害
+damage gain as random	獲得隨機類型的額外傷害
+damage gain is only chaos	僅獲得額外混沌傷害
+damage gain is only cold	僅獲得額外冰冷傷害
+damage gain is only fire	僅獲得額外火焰傷害
+damage gain is only lightning	僅獲得額外閃電傷害
+damage gain is only physical	僅獲得額外物理傷害
+damage leech	傷害偷取
+damage life leech	傷害偷取生命
+damage life leech to player	傷害為玩家偷取生命
+damage mana leech	傷害偷取魔力
+damage reduction max	傷害減免上限
+damage taken by shock	因感電承受的傷害
+damage taken over time	承受的持續傷害
+damage taken when hit	被擊中時承受的傷害
+damaging ailment duration	傷害型異常狀態持續時間
+dazed	目眩
+debilitate chance	造成虛弱的機率
+deflect chance	偏斜機率
+detonator	引爆技能
+dex int	敏捷與智慧
+different ammo fired	已發射的不同彈藥
+different grenade fired	已投擲的不同手榴彈
+disables item	停用物品
+distance ramp	隨距離增幅
+dodge rolled recently	近期內使用過翻滾閃避
+dot multiplier	持續傷害加成
+double enemy stun duration chance	敵人暈眩持續時間加倍機率
+dual wielding	雙持
+effect of bonuses from amulet	項鍊加成效果
+effect of bonuses from focus	法器加成效果
+effect of bonuses from quiver	箭袋加成效果
+effect of bonuses from ring 1	戒指 1 加成效果
+effect of bonuses from ring 2	戒指 2 加成效果
+effect of bonuses from ring 3	戒指 3 加成效果
+effect of bonuses from wand	法杖加成效果
+effective	有效傷害模式
+eldritch empowerment sacrifice	異能強化的獻祭
+electrocute buildup	電刑累積
+electrocuted	電刑
+elemental aegis value	元素神盾數值
+elemental ailment immune	免疫元素異常狀態
+elemental damage convert to chaos	元素傷害轉換為混沌傷害
+elemental damage convert to cold	元素傷害轉換為冰冷傷害
+elemental damage convert to fire	元素傷害轉換為火焰傷害
+elemental damage convert to lightning	元素傷害轉換為閃電傷害
+elemental damage energy shield leech	元素傷害偷取能量護盾
+elemental damage from hits taken as chaos	承受的元素擊中傷害轉為混沌傷害
+elemental damage from hits taken as physical	承受的元素擊中傷害轉為物理傷害
+elemental damage gain as cold	獲得等同元素傷害的額外冰冷傷害
+elemental damage gain as fire	獲得等同元素傷害的額外火焰傷害
+elemental damage gain as lightning	獲得等同元素傷害的額外閃電傷害
+elemental damage life leech	元素傷害偷取生命
+elemental damage mana leech	元素傷害偷取魔力
+elemental damage taken as chaos	承受的元素傷害轉為混沌傷害
+elemental damage taken as physical	承受的元素傷害轉為物理傷害
+elemental damage taken over time	承受的元素持續傷害
+elemental damage taken when hit	被擊中時承受的元素傷害
+elemental energy shield recoup	元素傷害補償能量護盾
+elemental penetration minimum	最低元素穿透
+elemental reflected damage taken	承受的反射元素傷害
+elemental resist	元素抗性
+elemental resist by scorch	焦灼造成的元素抗性變化
+elemental resist max	元素抗性上限
+elusive effect	靈巧效果
+empowered	已強化
+empowered increase	強化增幅
+empty charms	空的禮器插槽
+endurance charge	耐力球
+endurance charges max	耐力球上限
+endurance charges min	耐力球下限
+enemy ailment duration	敵人異常狀態持續時間
+enemy ailment threshold	敵人異常狀態門檻
+enemy bleed duration	敵人流血持續時間
+enemy brittle chance	敵人易碎機率
+enemy brittle duration	敵人易碎持續時間
+enemy brittle effect	敵人易碎效果
+enemy chill duration	敵人冰緩持續時間
+enemy chill magnitude	敵人冰緩幅度
+enemy distance	敵人距離
+enemy electrocute buildup	敵人電刑累積
+enemy electrocute threshold	敵人電刑門檻
+enemy elemental ailment duration	敵人元素異常狀態持續時間
+enemy freeze buildup	敵人冰凍累積
+enemy freeze chance	敵人冰凍機率
+enemy freeze duration	敵人冰凍持續時間
+enemy freeze threshold	敵人冰凍門檻
+enemy has open weakness	敵人有暴露的弱點
+enemy heavy stun buildup doubled	敵人沉重暈眩累積加倍
+enemy heavy stun threshold	敵人沉重暈眩門檻
+enemy ignite chance	敵人點燃機率
+enemy ignite chance doubled	敵人點燃機率加倍
+enemy ignite duration	敵人點燃持續時間
+enemy immobilisation buildup	敵人禁錮累積
+enemy in presence	附近有敵人
+enemy jagged ground magnitude	敵人碎裂地面幅度
+enemy killed recently	近期內擊殺的敵人
+enemy knockback chance	擊退敵人機率
+enemy knockback distance	擊退敵人距離
+enemy mark limit	敵人印記上限
+enemy pin buildup	敵人釘身累積
+enemy pin threshold	敵人釘身門檻
+enemy poison duration	敵人中毒持續時間
+enemy presence seconds	敵人在附近的秒數
+enemy sap chance	敵人殘喘機率
+enemy sap duration	敵人殘喘持續時間
+enemy sap effect	敵人殘喘效果
+enemy scorch chance	敵人焦灼機率
+enemy scorch duration	敵人焦灼持續時間
+enemy scorch effect	敵人焦灼效果
+enemy shock chance	敵人感電機率
+enemy shock duration	敵人感電持續時間
+enemy stun duration	敵人暈眩持續時間
+enemy stun duration on crit	暴擊對敵人造成的暈眩持續時間
+energy consume half chance	能量消耗減半機率
+energy generated	產生的能量
+energy refund chance	返還能量機率
+energy shield applies to cold damage taken	能量護盾套用至承受的冰冷傷害
+energy shield applies to fire damage taken	能量護盾套用至承受的火焰傷害
+energy shield applies to lightning damage taken	能量護盾套用至承受的閃電傷害
+energy shield applies to physical damage taken	能量護盾套用至承受的物理傷害
+energy shield convert to mana	能量護盾轉換為魔力
+energy shield degen	每秒流失能量護盾
+energy shield degen percent	每秒流失能量護盾百分比
+energy shield leech amount	能量護盾偷取量
+energy shield leech based on chaos damage	依混沌傷害偷取能量護盾
+energy shield leech based on cold damage	依冰冷傷害偷取能量護盾
+energy shield leech based on elemental damage	依元素傷害偷取能量護盾
+energy shield leech based on fire damage	依火焰傷害偷取能量護盾
+energy shield leech based on lightning damage	依閃電傷害偷取能量護盾
+energy shield leech based on physical damage	依物理傷害偷取能量護盾
+energy shield on all armour items	所有防具上的能量護盾
+energy shield on block	格擋時獲得能量護盾
+energy shield on body armour	胸甲上的能量護盾
+energy shield on boots	鞋子上的能量護盾
+energy shield on gloves	手套上的能量護盾
+energy shield on helmet	頭盔上的能量護盾
+energy shield on hit	擊中時獲得能量護盾
+energy shield on kill	擊殺時獲得能量護盾
+energy shield on spell block	格擋法術時獲得能量護盾
+energy shield on weapon #	武器 @1@上的能量護盾
+energy shield recharge applies to life	能量護盾充能套用至生命
+energy shield recharge base	基礎能量護盾充能
+energy shield recharge faster	能量護盾充能加速
+energy shield recharge past two sec	過去 2 秒內能量護盾曾充能
+energy shield recovery	能量護盾恢復
+energy shield recovery rate	能量護盾恢復率
+energy shield regen	能量護盾再生
+energy shield regen percent	能量護盾再生百分比
+energy shield total	能量護盾總量
+energy shieldtrue	能量護盾（混沌傷害對能量護盾造成雙倍傷害）
+escost	能量護盾消耗
+escost no mult	不受倍率影響的能量護盾消耗
+evade chance max	閃避機率上限
+evasion applies to chaos damage taken	閃避值套用至承受的混沌傷害
+evasion applies to cold damage taken	閃避值套用至承受的冰冷傷害
+evasion applies to fire damage taken	閃避值套用至承受的火焰傷害
+evasion applies to lightning damage taken	閃避值套用至承受的閃電傷害
+evasion applies to physical damage taken	閃避值套用至承受的物理傷害
+evasion convert to armour	閃避值轉換為護甲
+evasion doubled	閃避值加倍
+evasion gain as armour	獲得等同閃避值的額外護甲
+evasion gain as deflection	獲得等同閃避值的額外偏斜值
+evasion on all armour items	所有防具上的閃避值
+evasion on body armour	胸甲上的閃避值
+evasion on boots	鞋子上的閃避值
+evasion on gloves	手套上的閃避值
+evasion on helmet	頭盔上的閃避值
+evasion on weapon #	武器 @1@上的閃避值
+evasion total	閃避總值
+excess hit chance	超出上限的擊中機率
+exert attack increase	竭盡攻擊增幅
+exert increase	竭盡增幅
+exited presence recently	近期內離開附近範圍
+exposure effect on self	自身曝曬效果
+extra empowered attacks	額外強化攻擊次數
+extra exposure	額外曝曬
+extra life reserved	額外保留的生命
+extra points	額外點數
+extra spirit	額外精魂
+extra trauma	額外創傷
+facebreaker physical max	毀面者最大物理傷害
+facebreaker physical min	毀面者最小物理傷害
+fire aegis value	火焰神盾數值
+fire damage convert to chaos	火焰傷害轉換為混沌傷害
+fire damage convert to cold	火焰傷害轉換為冰冷傷害
+fire damage convert to fire	火焰傷害轉換為火焰傷害
+fire damage convert to lightning	火焰傷害轉換為閃電傷害
+fire damage convert to physical	火焰傷害轉換為物理傷害
+fire damage energy shield leech	火焰傷害偷取能量護盾
+fire damage gain as chaos	獲得等同火焰傷害的額外混沌傷害
+fire damage gain as cold	獲得等同火焰傷害的額外冰冷傷害
+fire damage gain as fire	獲得等同火焰傷害的額外火焰傷害
+fire damage gain as lightning	獲得等同火焰傷害的額外閃電傷害
+fire damage gain as physical	獲得等同火焰傷害的額外物理傷害
+fire damage life leech	火焰傷害偷取生命
+fire damage mana leech	火焰傷害偷取魔力
+fire damage taken as chaos	承受的火焰傷害轉為混沌傷害
+fire damage taken as cold	承受的火焰傷害轉為冰冷傷害
+fire damage taken as lightning	承受的火焰傷害轉為閃電傷害
+fire damage taken as physical	承受的火焰傷害轉為物理傷害
+fire damage taken over time	承受的火焰持續傷害
+fire damage taken when hit	被擊中時承受的火焰傷害
+fire degen	每秒承受的火焰傷害
+fire dot multiplier	火焰持續傷害加成
+fire energy shield bypass	火焰傷害繞過能量護盾
+fire energy shield recoup	火焰傷害補償能量護盾
+fire exposure effect	火焰曝曬效果
+fire guard absorb limit	火焰守護吸收上限
+fire guard absorb rate	火焰守護吸收比例
+fire life recoup	火焰傷害補償生命
+fire max	最大火焰傷害
+fire max res convert to cold	火焰抗性上限轉換為冰冷抗性上限
+fire max res convert to lightning	火焰抗性上限轉換為閃電抗性上限
+fire min	最小火焰傷害
+fire reflected damage taken	承受的反射火焰傷害
+fire res convert to cold	火焰抗性轉換為冰冷抗性
+fire res convert to lightning	火焰抗性轉換為閃電抗性
+fire resist mod item	具有火焰抗性詞綴的物品
+flask chance not consume charges	藥劑不消耗充能機率
+flask charge on crit chance	暴擊時獲得藥劑充能機率
+flask charges generated	產生的藥劑充能
+flask effect	藥劑效果
+flask instant recovery	藥劑立即恢復
+flask life recovery	藥劑生命恢復
+flask life recovery rate	藥劑生命恢復率
+flask mana recovery	藥劑魔力恢復
+flask mana recovery rate	藥劑魔力恢復率
+fork count max	分岔次數上限
+freeze as though dealing	計算冰凍時視為造成的傷害
+freeze immune	免疫冰凍
+frenzy charge	狂怒球
+frenzy charges max	狂怒球上限
+frenzy charges min	狂怒球下限
+frost globe damage mitigation	冰冷之球傷害減免
+frost globe health	冰冷之球生命
+frozen	冰凍
+full energy shield	能量護盾全滿
+full life	滿血
+full mana	魔力全滿
+full mana percentage	滿魔力百分比
+fully broken armour effect	完全破甲效果
+gained power charge recently	近期內獲得過暴擊球
+gem corrupted	寶石已汙染
+gem corruption level	寶石腐化等級
+gem global level	全域寶石等級
+gem global quality	全域寶石品質
+gem support level	輔助寶石等級
+gem support quality	輔助寶石品質
+global	全域
+global attribute requirements	全域能力值需求
+global gem attribute requirements	全域寶石能力值需求
+global item attribute requirements	全域物品能力值需求
+global weapon attribute requirements	全域武器能力值需求
+grand spectrum	巨光譜
+green support gems	綠色輔助寶石
+grenade	手榴彈
+grenade activate twice	手榴彈啟動兩次
+guard absorb limit	守護吸收上限
+guard absorb rate	守護吸收比例
+guard from life flask recovery	生命藥劑恢復提供的守護
+guard from mana flask recovery	魔力藥劑恢復提供的守護
+has exposure	受到曝曬
+have energy shield	擁有能量護盾
+have maximum endurance charges	擁有最大耐力球
+have maximum frenzy charges	擁有最大狂怒球
+have maximum power charges	擁有最大暴擊球
+have totem	擁有圖騰
+hazard	危害
+hazards triggered past #s	過去 @1@ 秒內觸發的危害
+heavy stun buildup	沉重暈眩累積
+heavy stunned	沉重暈眩
+herald	捷
+hindered	遲滯
+hit melee recently	近期內近戰擊中
+hit projectile recently	近期內投射物擊中
+hit recently	近期內擊中
+hits invert ele res chance	擊中時反轉元素抗性的機率
+hoarfrost freeze duration	白霜冰凍持續時間
+hollow palm	空明之掌
+hybrid mana and life cost_life	混合魔力與生命消耗中的生命消耗
+idols in equipment	裝備中的神像
+ignite applied recently	近期內造成點燃
+ignite faster	點燃加速
+ignite immune	免疫點燃
+ignite slower	點燃減速
+ignite stacks	點燃層數
+ignited	點燃
+ignited enemy recently	近期內點燃敵人
+ignore armour	無視護甲
+ignore blind hit chance	擊中時無視致盲機率
+ignore chaos resistance	無視混沌抗性
+ignore cold resistance	無視冰冷抗性
+ignore elemental resistances	無視元素抗性
+ignore fire resistance	無視火焰抗性
+ignore lightning resistance	無視閃電抗性
+ignore non negative ele res	無視非負元素抗性
+immobilised	禁錮
+impale additional duration chance	穿刺延長持續時間機率
+impale chance on crit	暴擊時穿刺機率
+impale immune	免疫穿刺
+impale stacks max	穿刺層數上限
+improved minion attack speed applies to player	召喚物攻擊速度增減套用至玩家
+improved minion damage applies to player	召喚物傷害增減套用至玩家
+improved spell damage applies to attacks	法術傷害增減套用至攻擊
+in dodge roll	翻滾閃避中
+in stealth	潛行中
+inf% increased	∞% 增加
+inf% of maximum ailment dps	異常狀態最大每秒傷害的 ∞%
+infusion consumed recently	近期內消耗的灌注
+inherent rage loss is prevented	避免固有盛怒流失
+instant energy shield leech	立即偷取能量護盾
+instant life leech	立即偷取生命
+instant mana leech	立即偷取魔力
+instant reload chance	立即裝填機率
+invocation	祈求
+invocation skill	祈求技能
+item condition	物品條件
+killed recently	近期內擊殺
+leeching	偷取中
+leeching life	正在偷取生命
+leviathan scale	利維坦之鱗
+life convert to armour	生命轉換為護甲
+life convert to energy shield	生命轉換為能量護盾
+life cost base	基礎生命消耗
+life cost no mult	不受倍率影響的生命消耗
+life degen	每秒流失生命
+life degen percent	每秒流失生命百分比
+life flask charges gained	獲得的生命藥劑充能
+life flask charges generated	產生的生命藥劑充能
+life flask charges used	消耗的生命藥劑充能
+life flask instant recovery	生命藥劑立即恢復
+life flask recovery	生命藥劑恢復
+life gain as armour	獲得等同生命的額外護甲
+life gain as energy shield	獲得等同生命的額外能量護盾
+life leech based on chaos damage	依混沌傷害偷取生命
+life leech based on cold damage	依冰冷傷害偷取生命
+life leech based on elemental damage	依元素傷害偷取生命
+life leech based on fire damage	依火焰傷害偷取生命
+life leech based on lightning damage	依閃電傷害偷取生命
+life leech based on physical damage	依物理傷害偷取生命
+life loss below half lost	低於一半時延後流失的生命
+life loss below half prevented	低於一半時避免流失的生命
+life loss lost	延後流失的生命
+life loss prevented	避免流失的生命
+life on block	格擋時獲得生命
+life on hit	擊中時獲得生命
+life per second cost	每秒生命消耗
+life regen percent	生命再生百分比
+life reservation efficiency	生命保留效用
+life reserved	已保留的生命
+lightning aegis value	閃電神盾數值
+lightning damage convert to chaos	閃電傷害轉換為混沌傷害
+lightning damage convert to cold	閃電傷害轉換為冰冷傷害
+lightning damage convert to fire	閃電傷害轉換為火焰傷害
+lightning damage convert to lightning	閃電傷害轉換為閃電傷害
+lightning damage convert to physical	閃電傷害轉換為物理傷害
+lightning damage energy shield leech	閃電傷害偷取能量護盾
+lightning damage from hits taken as physical	承受的閃電擊中傷害轉為物理傷害
+lightning damage gain as chaos	獲得等同閃電傷害的額外混沌傷害
+lightning damage gain as cold	獲得等同閃電傷害的額外冰冷傷害
+lightning damage gain as fire	獲得等同閃電傷害的額外火焰傷害
+lightning damage gain as lightning	獲得等同閃電傷害的額外閃電傷害
+lightning damage gain as physical	獲得等同閃電傷害的額外物理傷害
+lightning damage life leech	閃電傷害偷取生命
+lightning damage mana leech	閃電傷害偷取魔力
+lightning damage taken as chaos	承受的閃電傷害轉為混沌傷害
+lightning damage taken as cold	承受的閃電傷害轉為冰冷傷害
+lightning damage taken as fire	承受的閃電傷害轉為火焰傷害
+lightning damage taken as physical	承受的閃電傷害轉為物理傷害
+lightning damage taken over time	承受的閃電持續傷害
+lightning damage taken when hit	被擊中時承受的閃電傷害
+lightning degen	每秒承受的閃電傷害
+lightning dot multiplier	閃電持續傷害加成
+lightning energy shield bypass	閃電傷害繞過能量護盾
+lightning energy shield recoup	閃電傷害補償能量護盾
+lightning exposure effect	閃電曝曬效果
+lightning guard absorb limit	閃電守護吸收上限
+lightning guard absorb rate	閃電守護吸收比例
+lightning life recoup	閃電傷害補償生命
+lightning lucky hits chance	閃電擊中幸運機率
+lightning max	最大閃電傷害
+lightning min	最小閃電傷害
+lightning reflected damage taken	承受的反射閃電傷害
+lightning resist mod item	具有閃電抗性詞綴的物品
+local effect	區域效果
+loot quantity	物品掉落數量
+loot quantity normal enemies	普通敵人物品掉落數量
+loot rarity	物品稀有度
+loot rarity magic enemies	魔法敵人物品稀有度
+low energy shield	低能量護盾
+low life	貧血
+low life percentage	低生命百分比
+low mana	低魔力
+low mana percentage	低魔力百分比
+lowest attribute	最低能力值
+lowest of armour and evasion on boots	鞋子上護甲與閃避值的較低值
+lowest of armour and evasion on helmet	頭盔上護甲與閃避值的較低值
+lucky hits chance	擊中幸運機率
+mages legacy effect	法師遺產效果
+magnitude	幅度
+maimed	殘廢
+main hand attack	主手攻擊
+main hand crit is equal to parent	主手暴擊率等同來源暴擊率
+main hand crit is equal to party member	主手暴擊率等同隊員暴擊率
+mana cost base	基礎魔力消耗
+mana cost no mult	不受倍率影響的魔力消耗
+mana degen	每秒流失魔力
+mana degen percent	每秒流失魔力百分比
+mana flask charges gained	獲得的魔力藥劑充能
+mana flask charges generated	產生的魔力藥劑充能
+mana flask instant recovery	魔力藥劑立即恢復
+mana gain as armour	獲得等同魔力的額外護甲
+mana gain as energy shield	獲得等同魔力的額外能量護盾
+mana leech based on chaos damage	依混沌傷害偷取魔力
+mana leech based on cold damage	依冰冷傷害偷取魔力
+mana leech based on elemental damage	依元素傷害偷取魔力
+mana leech based on fire damage	依火焰傷害偷取魔力
+mana leech based on lightning damage	依閃電傷害偷取魔力
+mana leech based on physical damage	依物理傷害偷取魔力
+mana on block	格擋時獲得魔力
+mana on hit	擊中時獲得魔力
+mana regen percent	魔力再生百分比
+mana reservation efficiency	魔力保留效用
+mana reserved	已保留的魔力
+mana spent recently	近期內消耗的魔力
+mark	印記
+marked	被標記
+max lightning damage	最大閃電傷害
+max lineage count	血脈數量上限
+max physical damage	最大物理傷害
+max resource gain	最大資源獲取量
+melee weapon range	近戰武器範圍
+melee weapon range metre	近戰武器範圍（公尺）
+meta	後設
+min physical damage	最小物理傷害
+mine detonation area of effect	地雷引爆範圍效果
+mine laying speed	地雷放置速度
+mine throw count	地雷投擲數量
+minimum action speed	最低行動速度
+minimum warcry power	最低戰吼威能
+minion presence count	附近的召喚物數量
+minion revival speed	召喚物復甦速度
+minions died recently	近期內死亡的召喚物
+most numerous blue socketed supports	插入的藍色輔助寶石最多
+most numerous green socketed supports	插入的綠色輔助寶石最多
+most numerous red socketed supports	插入的紅色輔助寶石最多
+movement speed equal highest linked players	移動速度等同連結玩家中的最高值
+moving	移動中
+multiplier pvp damage	玩家對戰傷害倍率
+multiplier pvp tvalue override	覆寫玩家對戰時間參數
+multiplier: accuracy doubled	命中值加倍
+multiplier: active totem limit doubled	圖騰上限加倍
+multiplier: chaos resist doubled	混沌抗性加倍
+multiplier: demon flame maximum	惡魔之焰上限
+multiplier: enemy heavy stun buildup doubled	敵人沉重暈眩累積加倍
+multiplier: enemy ignite chance doubled	敵人點燃機率加倍
+multiplier: evasion doubled	閃避值加倍
+multiplier: extra consumable power charges	額外可消耗的暴擊球
+multiplier: main hand damage to allies	主手傷害套用至友方
+multiplier: presence radius doubled	附近範圍半徑加倍
+nearby ally	附近友方
+nearby enemies	附近敵人
+nearby rare or unique enemy	附近有稀有或傳奇敵人
+nightblade supported elusive effect	夜刃輔助的靈巧效果
+no additional chains	無額外連鎖
+no additional projectiles	無額外投射物
+no energy shield recharge	無法充能能量護盾
+no inherent mana regen	沒有固有魔力再生
+no life flask uses left	生命藥劑使用次數耗盡
+no runic ward	沒有符文保護
+non chaos damage convert to chaos	非混沌傷害轉換為混沌傷害
+non idol augments in equipment	裝備中的非神像增幅物
+non instant spell cast recently	近期內施放過非立即法術
+non unique time lost jewel radius	非傳奇時迭珠寶半徑
+non weapon attack	非武器攻擊
+off hand attack	副手攻擊
+offering	奉獻
+on chilled ground	位於冰緩地面
+on ignited ground	位於點燃地面
+on shocked ground	位於感電地面
+open weakness enemy presence	附近有暴露弱點的敵人
+opening blow	先手攻擊
+parried recently	近期內招架過
+parry	招架
+parry range non proj	非投射物招架範圍
+party member maximum endurance charges equal to yours	隊員耐力球上限等同你的上限
+passive points to weapon set points	天賦點數轉為武器套裝點數
+persistent	持續
+physical aegis value	物理神盾數值
+physical damage convert to chaos	物理傷害轉換為混沌傷害
+physical damage convert to cold	物理傷害轉換為冰冷傷害
+physical damage convert to fire	物理傷害轉換為火焰傷害
+physical damage convert to lightning	物理傷害轉換為閃電傷害
+physical damage convert to physical	物理傷害轉換為物理傷害
+physical damage energy shield leech	物理傷害偷取能量護盾
+physical damage gain as chaos	獲得等同物理傷害的額外混沌傷害
+physical damage gain as cold	獲得等同物理傷害的額外冰冷傷害
+physical damage gain as fire	獲得等同物理傷害的額外火焰傷害
+physical damage gain as lightning	獲得等同物理傷害的額外閃電傷害
+physical damage gain as physical	獲得等同物理傷害的額外物理傷害
+physical damage life leech	物理傷害偷取生命
+physical damage mana leech	物理傷害偷取魔力
+physical damage mitigated energy shield pseudo recoup	減免物理傷害折算的能量護盾補償
+physical damage mitigated life pseudo recoup	減免物理傷害折算的生命補償
+physical damage reduction max	物理傷害減免上限
+physical damage reduction when hit	被擊中時物理傷害減免
+physical damage skill convert to chaos	技能將物理傷害轉換為混沌傷害
+physical damage skill convert to cold	技能將物理傷害轉換為冰冷傷害
+physical damage skill convert to fire	技能將物理傷害轉換為火焰傷害
+physical damage skill convert to lightning	技能將物理傷害轉換為閃電傷害
+physical damage taken as chaos	承受的物理傷害轉為混沌傷害
+physical damage taken as cold	承受的物理傷害轉為冰冷傷害
+physical damage taken as fire	承受的物理傷害轉為火焰傷害
+physical damage taken as lightning	承受的物理傷害轉為閃電傷害
+physical damage taken from attacks	承受的攻擊物理傷害
+physical damage taken from projectile attacks	承受的投射物攻擊物理傷害
+physical damage taken over time	承受的物理持續傷害
+physical damage taken when hit	被擊中時承受的物理傷害
+physical degen	每秒承受的物理傷害
+physical dot multiplier	物理持續傷害加成
+physical energy shield bypass	物理傷害繞過能量護盾
+physical energy shield recoup	物理傷害補償能量護盾
+physical guard absorb limit	物理守護吸收上限
+physical guard absorb rate	物理守護吸收比例
+physical lucky hits chance	物理擊中幸運機率
+physical max	最大物理傷害
+physical min	最小物理傷害
+physical reflected damage taken	承受的反射物理傷害
+pierce all targets	穿透所有目標
+pierced count	穿透次數
+pinned	釘身
+pinned enemy recently	近期內釘身敵人
+plant	植物
+player condition	玩家條件
+poison applied recently	近期內造成中毒
+poison faster	中毒加速
+poison immune	免疫中毒
+poison stacks	中毒層數
+poisoned	中毒
+power charge	暴擊球
+power charges max	暴擊球上限
+power charges min	暴擊球下限
+presence radius doubled	附近範圍半徑加倍
+projectile block chance	投射物格擋機率
+pvp damage multiplier	玩家對戰傷害倍率
+rage cost base	基礎盛怒消耗
+rage degen	每秒流失盛怒
+rage degen percent	每秒流失盛怒百分比
+rage effect	盛怒效果
+rage no mult	不受倍率影響的盛怒
+rage recovery	盛怒恢復
+rage recovery rate	盛怒恢復率
+rage regen percent	盛怒再生百分比
+rare or unique	稀有或傳奇
+readied	已就緒
+red support gems	紅色輔助寶石
+reduce crit extra damage	減少承受的額外暴擊傷害
+reduce enemy block	降低敵人格擋機率
+reduce enemy dodge	降低敵人躲避機率
+reloaded recently	近期內裝填過
+remnants affect allies	殘留物影響友方
+removable endurance charge	可移除的耐力球
+removable frenzy charge	可移除的狂怒球
+removable power charge	可移除的暴擊球
+replace shield block	取代盾牌格擋
+runes socketed in{slot name}	插槽中的符文
+sacrificial flame	獻祭之焰
+sap as though dealing	計算殘喘時視為造成的傷害
+sap immune	免疫殘喘
+sap max	殘喘上限
+sap override	覆寫殘喘
+sap val	殘喘數值
+sapped	殘喘
+scorch as though dealing	計算焦灼時視為造成的傷害
+scorch immune	免疫焦灼
+scorch max	焦灼上限
+scorch override	覆寫焦灼
+scorch val	焦灼數值
+scorched	焦灼
+seismic pulse frequency	地震波頻率
+self ailment duration	自身異常狀態持續時間
+self bleed chance	自身流血機率
+self bleed debuff expiration rate	自身流血減益消退速度
+self bleed duration	自身流血持續時間
+self bleed effect	自身流血效果
+self bleed faster	自身流血加速
+self blind duration	自身致盲持續時間
+self brittle chance	自身易碎機率
+self brittle debuff expiration rate	自身易碎減益消退速度
+self brittle duration	自身易碎持續時間
+self brittle effect	自身易碎效果
+self chaos max	自身最大混沌傷害
+self chaos min	自身最小混沌傷害
+self chill debuff expiration rate	自身冰緩減益消退速度
+self chill duration	自身冰緩持續時間
+self chill effect	自身冰緩效果
+self cold max	自身最大冰冷傷害
+self cold min	自身最小冰冷傷害
+self crit chance	自身暴擊機率
+self crit multiplier	自身暴擊傷害加成
+self damage energy shield leech	自身傷害偷取能量護盾
+self damage life leech	自身傷害偷取生命
+self damage mana leech	自身傷害偷取魔力
+self debuff expiration rate	自身減益消退速度
+self double stun duration chance	自身暈眩持續時間加倍機率
+self elemental ailment duration	自身元素異常狀態持續時間
+self energy shield on hit	自身擊中時獲得能量護盾
+self fire max	自身最大火焰傷害
+self fire min	自身最小火焰傷害
+self freeze chance	自身冰凍機率
+self freeze debuff expiration rate	自身冰凍減益消退速度
+self freeze duration	自身冰凍持續時間
+self freeze effect	自身冰凍效果
+self ignite chance	自身點燃機率
+self ignite debuff expiration rate	自身點燃減益消退速度
+self ignite duration	自身點燃持續時間
+self ignite duration to elemental ailments	自身點燃持續時間套用至元素異常狀態
+self ignite effect	自身點燃效果
+self ignite faster	自身點燃加速
+self ignore chaos resistance	自身無視混沌抗性
+self ignore cold resistance	自身無視冰冷抗性
+self ignore fire resistance	自身無視火焰抗性
+self ignore lightning resistance	自身無視閃電抗性
+self knockback chance	自身擊退機率
+self life on hit	自身擊中時獲得生命
+self lightning max	自身最大閃電傷害
+self lightning min	自身最小閃電傷害
+self mana on hit	自身擊中時獲得魔力
+self physical max	自身最大物理傷害
+self physical min	自身最小物理傷害
+self poison debuff expiration rate	自身中毒減益消退速度
+self poison duration	自身中毒持續時間
+self poison effect	自身中毒效果
+self poison faster	自身中毒加速
+self sap chance	自身殘喘機率
+self sap debuff expiration rate	自身殘喘減益消退速度
+self sap duration	自身殘喘持續時間
+self sap effect	自身殘喘效果
+self scorch chance	自身焦灼機率
+self scorch debuff expiration rate	自身焦灼減益消退速度
+self scorch duration	自身焦灼持續時間
+self scorch effect	自身焦灼效果
+self shock chance	自身感電機率
+self shock debuff expiration rate	自身感電減益消退速度
+self shock duration	自身感電持續時間
+self shock effect	自身感電效果
+self shock magnitude	自身感電幅度
+self split count	自身分裂次數
+shapeshift	變形
+shapeshift to animal	變為野獸
+shapeshift to human	變為人類
+shapeshifted	已變形
+shared aegis value	共用神盾數值
+shield skill	盾牌技能
+shock as though dealing	計算感電時視為造成的傷害
+shock base	基礎感電
+shock immune	免疫感電
+shock max	感電上限
+shock override	覆寫感電
+shock stacks max	感電層數上限
+shock val	感電數值
+shocked	感電
+shocked enemy recently	近期內使敵人感電
+silence immune	免疫沉默
+skill aura effect on self	自身技能光環效果
+skill chaos damage convert to chaos	技能將混沌傷害轉換為混沌傷害
+skill chaos damage convert to cold	技能將混沌傷害轉換為冰冷傷害
+skill chaos damage convert to fire	技能將混沌傷害轉換為火焰傷害
+skill chaos damage convert to lightning	技能將混沌傷害轉換為閃電傷害
+skill chaos damage convert to physical	技能將混沌傷害轉換為物理傷害
+skill chaos damage gain as chaos	技能獲得等同混沌傷害的額外混沌傷害
+skill chaos damage gain as cold	技能獲得等同混沌傷害的額外冰冷傷害
+skill chaos damage gain as fire	技能獲得等同混沌傷害的額外火焰傷害
+skill chaos damage gain as lightning	技能獲得等同混沌傷害的額外閃電傷害
+skill chaos damage gain as physical	技能獲得等同混沌傷害的額外物理傷害
+skill cold damage convert to chaos	技能將冰冷傷害轉換為混沌傷害
+skill cold damage convert to cold	技能將冰冷傷害轉換為冰冷傷害
+skill cold damage convert to fire	技能將冰冷傷害轉換為火焰傷害
+skill cold damage convert to lightning	技能將冰冷傷害轉換為閃電傷害
+skill cold damage convert to physical	技能將冰冷傷害轉換為物理傷害
+skill cold damage gain as chaos	技能獲得等同冰冷傷害的額外混沌傷害
+skill cold damage gain as cold	技能獲得等同冰冷傷害的額外冰冷傷害
+skill cold damage gain as fire	技能獲得等同冰冷傷害的額外火焰傷害
+skill cold damage gain as lightning	技能獲得等同冰冷傷害的額外閃電傷害
+skill cold damage gain as physical	技能獲得等同冰冷傷害的額外物理傷害
+skill crit chance increased per blue support	每顆藍色輔助寶石增加的技能暴擊機率
+skill damage gain as chaos	技能獲得額外混沌傷害
+skill damage gain as cold	技能獲得額外冰冷傷害
+skill damage gain as fire	技能獲得額外火焰傷害
+skill damage gain as lightning	技能獲得額外閃電傷害
+skill damage gain as physical	技能獲得額外物理傷害
+skill damage increased per red support	每顆紅色輔助寶石增加的技能傷害
+skill fire damage convert to chaos	技能將火焰傷害轉換為混沌傷害
+skill fire damage convert to cold	技能將火焰傷害轉換為冰冷傷害
+skill fire damage convert to fire	技能將火焰傷害轉換為火焰傷害
+skill fire damage convert to lightning	技能將火焰傷害轉換為閃電傷害
+skill fire damage convert to physical	技能將火焰傷害轉換為物理傷害
+skill fire damage gain as chaos	技能獲得等同火焰傷害的額外混沌傷害
+skill fire damage gain as cold	技能獲得等同火焰傷害的額外冰冷傷害
+skill fire damage gain as fire	技能獲得等同火焰傷害的額外火焰傷害
+skill fire damage gain as lightning	技能獲得等同火焰傷害的額外閃電傷害
+skill fire damage gain as physical	技能獲得等同火焰傷害的額外物理傷害
+skill lightning damage convert to chaos	技能將閃電傷害轉換為混沌傷害
+skill lightning damage convert to cold	技能將閃電傷害轉換為冰冷傷害
+skill lightning damage convert to fire	技能將閃電傷害轉換為火焰傷害
+skill lightning damage convert to lightning	技能將閃電傷害轉換為閃電傷害
+skill lightning damage convert to physical	技能將閃電傷害轉換為物理傷害
+skill lightning damage gain as chaos	技能獲得等同閃電傷害的額外混沌傷害
+skill lightning damage gain as cold	技能獲得等同閃電傷害的額外冰冷傷害
+skill lightning damage gain as fire	技能獲得等同閃電傷害的額外火焰傷害
+skill lightning damage gain as lightning	技能獲得等同閃電傷害的額外閃電傷害
+skill lightning damage gain as physical	技能獲得等同閃電傷害的額外物理傷害
+skill limit	技能上限
+skill physical damage convert to chaos	技能將物理傷害轉換為混沌傷害
+skill physical damage convert to cold	技能將物理傷害轉換為冰冷傷害
+skill physical damage convert to fire	技能將物理傷害轉換為火焰傷害
+skill physical damage convert to lightning	技能將物理傷害轉換為閃電傷害
+skill physical damage convert to physical	技能將物理傷害轉換為物理傷害
+skill physical damage gain as chaos	技能獲得等同物理傷害的額外混沌傷害
+skill physical damage gain as cold	技能獲得等同物理傷害的額外冰冷傷害
+skill physical damage gain as fire	技能獲得等同物理傷害的額外火焰傷害
+skill physical damage gain as lightning	技能獲得等同物理傷害的額外閃電傷害
+skill physical damage gain as physical	技能獲得等同物理傷害的額外物理傷害
+skill slots	技能插槽
+skill speed increased per green support	每顆綠色輔助寶石增加的技能速度
+slam	重擊
+slot name	插槽名稱
+slow effect on self	自身緩速效果
+slowed	緩速
+small passive skill effect	小型天賦效果
+soul eater	噬魂者
+speed	速度
+spell projectile evade chance	法術投射物閃避機率
+spell skills always deal critical strikes on final repeat	法術技能最後一次重複必定暴擊
+spell skills cannot deal critical strikes except on final repeat	法術技能僅可在最後一次重複暴擊
+spirit cost no mult	不受倍率影響的精魂消耗
+spirit reserved	已保留的精魂
+sprinting	衝刺中
+stationary	靜止
+storm	風暴
+str dex	力量與敏捷
+str int	力量與智慧
+str requirements on boots	鞋子力量需求
+str requirements on gloves	手套力量需求
+str requirements on helmet	頭盔力量需求
+stun threshold energy shield percent	暈眩門檻佔能量護盾百分比
+stun threshold mana percent	暈眩門檻佔魔力百分比
+stunned	暈眩
+stunned enemy recently	近期內使敵人暈眩
+stunned recently	近期內受到暈眩
+summoned minion	已召喚的召喚物
+summoned totem recently	近期內召喚過圖騰
+summons totem	召喚圖騰
+surrounded	被包圍
+surrounded area	被包圍的判定範圍
+surrounded minimum	被包圍的最少敵人數
+taken from companion before you	夥伴優先承受的傷害
+taken from companion before you from deflected	偏斜時夥伴優先承受的傷害
+taken from parent esbefore you	來源能量護盾優先承受的傷害
+taken from spectres before you	幽魂優先承受的傷害
+taken from totems before you	圖騰優先承受的傷害
+taken from vaal rejuvenation totems before you	瓦爾回春圖騰優先承受的傷害
+temporal chains action speed	時空鎖鏈行動速度
+terrain chain chance	與地形連鎖機率
+totem chaos resist	圖騰混沌抗性
+totem chaos resist max	圖騰混沌抗性上限
+totem cold resist	圖騰冰冷抗性
+totem cold resist max	圖騰冰冷抗性上限
+totem elemental resist	圖騰元素抗性
+totem elemental resist max	圖騰元素抗性上限
+totem energy shield	圖騰能量護盾
+totem fire resist	圖騰火焰抗性
+totem fire resist max	圖騰火焰抗性上限
+totem level: #	圖騰等級：@1@
+totem lightning resist	圖騰閃電抗性
+totem lightning resist max	圖騰閃電抗性上限
+totems are ballistae	圖騰為砲塔
+totems summoned	召喚的圖騰數量
+trap throw count	陷阱投擲數量
+trap throwing speed	陷阱投擲速度
+trap trigger area of effect	陷阱觸發範圍效果
+triggered	觸發
+triggered skill recently	近期內觸發過技能
+triggers other skill	觸發其他技能
+two additional projectiles chance	額外兩個投射物機率
+unarmed	空手
+unarmed range	空手範圍
+unarmed range metre	空手範圍（公尺）
+unblocked damage does bypass es	未格擋傷害會繞過能量護盾
+use current energy shield	使用目前能量護盾
+used glory skill in past # sec	過去 @1@ 秒內使用過榮耀技能
+used mana flask in past # sec	過去 @1@ 秒內使用過魔力藥劑
+used skill from ready stance recently	近期內從準備姿態使用過技能
+using axe	使用斧
+using charm	使用禮器
+using dagger	使用匕首
+using flask	使用藥劑
+using focus	使用法器
+using life flask	使用生命藥劑
+using mana flask	使用魔力藥劑
+using martial weapon	使用武術武器
+using melee weapon	使用近戰武器
+using quarterstaff	使用細杖
+using shield	使用盾牌
+using two handed weapon	使用雙手武器
+utility flask charges generated	功能藥劑產生的充能
+warcry	戰吼
+warcry effect	戰吼效果
+warcry power	戰吼威能
+warcry used recently	近期內使用過戰吼
+ward cost no mult	不受倍率影響的符文保護消耗
+ward degen	每秒流失符文保護
+ward degen percent	每秒流失符文保護百分比
+ward on block	格擋時獲得符文保護
+ward recovery	符文保護恢復
+ward recovery rate	符文保護恢復率
+ward regen	符文保護再生
+weapon base crit chance	武器基礎暴擊機率
+weapon#h	@1@ 手武器
+weaponmelee	近戰武器
+wither effect on self	自身死亡凋零效果
+{hand}attack	指定手部攻擊
+// Match the client resistance labels for abbreviated column names
+chaos resist	混沌抗性
+chaos resist max	混沌抗性上限
+cold resist	冰冷抗性
+cold resist max	冰冷抗性上限
+fire resist	火焰抗性
+fire resist max	火焰抗性上限
+lightning resist	閃電抗性
+lightning resist max	閃電抗性上限
+// Skill types and modifier flags (including aliases)
+affected by cooldown rate	受冷卻恢復率影響
+affected by minion duration	受召喚物持續時間影響
+affects presence	影響附近範圍
+ailment	異常狀態
+applies coating	施加塗層
+applies decay	施加腐化
+applies maim	造成殘廢
+applies parried	造成被招架狀態
+applies wind blades	施加風刃
+area spell	範圍法術
+attack in place is default	預設原地攻擊
+aura affects enemies	光環影響敵人
+aura not on caster	光環不影響施放者
+barrageable	可使用彈幕
+blessing	祝福
+can become arrow rain	可變為箭雨
+can cancel actions	可取消動作
+can create stone elementals	可創造石元素
+can gain glory	可獲得榮耀
+can have blessing	可獲得祝福
+can have multiple ongoing skill instances	可同時維持多個技能實例
+can target unusable corpse	可指定無法使用的屍體
+cannot create jagged ground	無法產生碎裂地面
+cannot have cooldown	無法具有冷卻時間
+cannot have usage condition	無法具有使用條件
+cannot spirit strike	無法使用靈體打擊
+cannot terrain chain	無法與地形連鎖
+cascadable	可連續施放
+causes burning	造成燃燒
+chains	連鎖
+channel skill can requeue	引導技能可重新排入佇列
+chaosdot	混沌持續傷害
+chilling area	冰緩區域
+colddot	冰冷持續傷害
+commandable minion	可指揮的召喚物
+commands minions	指揮召喚物
+consumes charges	消耗充能球
+consumes coating	消耗塗層
+consumes fully broken armour	消耗完全破甲
+consumes infusion	消耗灌注
+consumes instillment	消耗灌注效果
+consumes rage	消耗盛怒
+creates buried blades	產生埋藏刀刃
+creates demon minion	產生惡魔召喚物
+creates fissure	產生裂隙
+creates gas cloud	產生氣體雲霧
+creates ground effect	產生地面效果
+creates ground rune	產生地面符文
+creates pack companion	產生獸群夥伴
+creates sand disk	產生沙盤
+creates shades	產生暗影
+creates skeleton minion	產生骷髏召喚物
+crossbow ammo skill	十字弓彈藥技能
+degen only spell damage	僅造成持續傷害的法術
+detonates after time	延遲引爆
+disable update action location after release	釋放後不更新動作位置
+dodge replacement	取代翻滾閃避
+does not break stealth	不會解除潛行
+dot	持續傷害
+dual wield only	僅限雙持
+dynamic cooldown	動態冷卻時間
+elemental status	元素異常狀態
+empowers other skill	強化其他技能
+enters readied stance	進入準備姿態
+firedot	火焰持續傷害
+fixed cast time	固定施放時間
+fixed speed projectile	固定速度的投射物
+gains stages	獲得階段
+gamepad deflectable	控制器可偏轉方向
+gamepad do not channel skill at location	控制器不在指定地點引導
+gamepad do not force skill at location	控制器不強制指定技能地點
+gamepad force allow interaction	控制器強制允許互動
+generates charges	產生充能球
+generates energy	產生能量
+generates infusion	產生灌注
+generates remnants	產生痕跡
+grants stealth	賦予潛行
+ground targeted projectile	指定地面的投射物
+has no cost	無消耗
+has reservation	具有保留
+has seals	具有封印
+has usage condition	具有使用條件
+hex	咒術
+ice crystal	冰晶
+inbuilt trigger	內建觸發
+indeterminate empowerment amount	不固定的強化量
+instant no repeat when held	按住時不重複立即技能
+instant shift attack for left mouse	滑鼠左鍵立即原地攻擊
+interacts with elemental ground	與元素地面互動
+invokable	可祈求
+is blasphemy	詛咒光環
+is tempest bell	風暴之鐘
+jumping	跳躍
+kill no damage modifiers	擊殺不套用傷害詞綴
+killing blows slice enemies	擊殺時切開敵人
+late consume cooldown	延後消耗冷卻次數
+lightningdot	閃電持續傷害
+manual cooldown consumption	手動消耗冷卻次數
+matchall	全部符合
+melee single target	近戰單一目標
+meleehit	近戰擊中
+microtransaction	商城物品
+mine	地雷
+mineable	可轉為地雷
+minions are undamagable	召喚物不會受到傷害
+minions can explode	召喚物可爆炸
+minions persist when skill removed	移除技能後保留召喚物
+mirage archer can use	幻影射手可使用
+modifies next skill	修改下一個技能
+multicastable	可多重施放
+multiple reservation	多重保留
+nature	自然
+necrotic	死靈
+no attack in place	無法原地攻擊
+no attack or cast time	無攻擊或施放時間
+no dual wield	無法雙持
+no ruthless	無法使用殘暴
+non damage armour break	非傷害破甲
+non hit chill	非擊中冰緩
+non repeatable	無法重複
+object durability	物件耐久度
+ongoing skill	持續生效的技能
+only granted from offhand	僅由副手賦予
+overchannel skill	過度引導技能
+owner cannot use	擁有者無法使用
+performs final strike	施展最後一擊
+persistent shows cast time	持續技能顯示施放時間
+physicaldot	物理持續傷害
+projectile no collision	投射物無碰撞
+projectile number	投射物數量
+projectile spiral	螺旋投射物
+projectiles from user	由使用者發射的投射物
+projectiles not from user	非由使用者發射的投射物
+projectiles number modifiers not applied	投射物數量詞綴不適用
+random element	隨機元素
+ranged attack	遠程攻擊
+readied skill	已準備技能
+readied stance	準備姿態
+remnant cannot be shared	痕跡無法共享
+remote mined	遙控地雷
+requires both hands	需要雙手
+requires buckler	需要小圓盾
+requires charges	需要充能球
+requires off hand not weapon	副手不可為武器
+requires readied stance	需要準備姿態
+requires shield	需要盾牌
+reservation becomes cost	保留轉為消耗
+reserve in all sets	所有套裝皆保留
+reserves manually	手動保留
+runic	符文
+single level skill	單一等級技能
+single main projectile	單一主要投射物
+singlular	僅限一個
+skill consumes bleeding	技能消耗流血
+skill consumes dazed	技能消耗目眩
+skill consumes endurance charges on use	使用時消耗耐力球
+skill consumes freeze	技能消耗冰凍
+skill consumes frenzy charges on use	使用時消耗狂怒球
+skill consumes ignite	技能消耗點燃
+skill consumes parried	技能消耗被招架狀態
+skill consumes poison	技能消耗中毒
+skill consumes power charges on use	使用時消耗暴擊球
+skill consumes shock	技能消耗感電
+skill granted by support	輔助賦予的技能
+sourcemask	來源篩選
+special ancestral boost	特殊先祖強化
+stance	姿態
+summons attack totem	召喚攻擊圖騰
+supported by abiding hex	由「永久咒術」輔助
+supported by ancestral aid	由「先祖援助」輔助
+supported by ancestral warrior totem	由「先祖戰士圖騰」輔助
+supported by animus splinters	由「意志斷片」輔助
+supported by armour implosion	由「護甲內爆」輔助
+supported by ballista totem	由「砲塔圖騰」輔助
+supported by battershout	由「猛擊吶喊」輔助
+supported by biting frost	由「刺骨冰霜」輔助
+supported by breachlords amalgam	由「裂痕領主的融合」輔助
+supported by brutus brain	由「布魯特斯的腦」輔助
+supported by cleanse	由「淨化」輔助
+supported by combo finisher	由「連擊終結」輔助
+supported by combo mastery	由「連擊專精」輔助
+supported by creeping chill	由「寒冰蔓延」輔助
+supported by dark invocation	由「黑暗祈求」輔助
+supported by dazzle	由「目眩」輔助
+supported by dead ringer	由「亡者替身」輔助
+supported by demon magus	由「惡魔瑪格思」輔助
+supported by drained ailment	由「異常狀態汲取」輔助
+supported by duration three	由「持續時間 III」輔助
+supported by echoing cry	由「迴響戰吼」輔助
+supported by elemental discharge	由「元素解放」輔助
+supported by excise	由「切除」輔助
+supported by execrate	由「咒怨」輔助
+supported by expand	由「擴展」輔助
+supported by expanse	由「廣闊區域」輔助
+supported by exploit weakness	由「攻其之弱」輔助
+supported by feral invocation	由「野性祈求」輔助
+supported by ferocity	由「狂暴」輔助
+supported by flame pillar	由「火炎之柱」輔助
+supported by flamepierce	由「火焰穿透」輔助
+supported by freezefork	由「冰凍分岔」輔助
+supported by frenzied riposte	由「狂亂反擊」輔助
+supported by frostfire	由「霜火」輔助
+supported by fusillade	由「連射」輔助
+supported by garukhan	由「卡洛翰」輔助
+supported by haemo crystals	由「血晶」輔助
+supported by hayoxi	由「荷霖蔡」輔助
+supported by hollow form	由「空無型態」輔助
+supported by hourglass	由「沙漏」輔助
+supported by jagged ground	由「碎裂地面」輔助
+supported by meginord lineage	由「梅吉諾德的血脈」輔助
+supported by mirage archer	由「幻影射手」輔助
+supported by mirage deadeye	由「幻影銳眼」輔助
+supported by mobile assault	由「移動突襲」輔助
+supported by mortar totem	由「迫擊砲圖騰」輔助
+supported by nova projectiles	由「新星投射物」輔助
+supported by potential	由「潛力」輔助
+supported by rally	由「集結」輔助
+supported by runeforged blades	由「符煉刀刃」輔助
+supported by salvo	由「齊射」輔助
+supported by solerais spite	由「索拉萊的憎恨」輔助
+supported by spell totem	由「法術圖騰」輔助
+supported by stormchain	由「風暴之鏈」輔助
+supported by tuls avalanche	由「托沃的雪崩」輔助
+supported by tumult	由「紛亂」輔助
+supported by unleash	由「釋放」輔助
+supported by unmoving	由「不動」輔助
+supported by vruuns inevitablity	由「弗倫的必然」輔助
+supported by zarokh	由「澤洛克」輔助
+targets destructible corpses	指定可摧毀的屍體
+targets destructible rare corpses	指定可摧毀的稀有屍體
+threshold jewel area	門檻珠寶範圍
+threshold jewel chaining	門檻珠寶連鎖
+threshold jewel duration	門檻珠寶持續時間
+threshold jewel projectile	門檻珠寶投射物
+threshold jewel ranged attack	門檻珠寶遠程攻擊
+threshold jewel spell damage	門檻珠寶法術傷害
+throws trap	投擲陷阱
+ticks cooldown in stealth	潛行時冷卻繼續計時
+toggle spawned object targetable_default off	生成物可指定（預設關閉）
+toggle spawned object targetable_default on	生成物可指定（預設開啟）
+totem casts alone	圖騰獨自施放
+totem casts when not detached	圖騰未分離時施放
+totemable	可轉為圖騰
+trappable	可轉為陷阱
+trapped	已轉為陷阱
+triggerable	可被觸發
+triggered by trap	由陷阱觸發
+triggers	觸發其他技能
+unleashable	可釋放
+unlimited totems	圖騰數量無上限
+usable while mounted	騎乘時可使用
+usable while moving	移動時可使用
+usable while shapeshifted	變形時可使用
+use global stats	使用全域屬性
+used by clone	分身使用
+used by demon shade	惡魔暗影使用
+used by duplicants	複製體使用
+used by proxy	代理物使用
+used by totem	圖騰使用
+weaponmask	武器篩選
+weaponranged	遠程武器
+wolf	狼

@@ -196,6 +196,8 @@ end
             replace('ipairs(grantedEffect.flavourText)','ipairs(ClientTW.story(grantedEffect.flavourText))')
             replace('.. gemInstance.gemData.name, "FONTIN SC"', '.. ClientTW.gem(gemInstance.gemData), "FONTIN SC"')
         if n=='ItemsTab':
+            s=s.replace('lastSeries.haveRange = true','ClientTW.registerTier(lastSeries.label,mod)\n                lastSeries.haveRange = true')
+            s=s.replace('for _, line in ipairs(rune.lines) do','for _, line in ipairs(ClientTW.runeLines(rune.lines)) do')
             # The upstream input hint uses legacy PoE1 bases. Show real PoE2
             # examples so F9 also gives players names the item editor accepts.
             for old,example in [("Abberath's Horn","Goldrim"),("Goat's Horn","Felt Cap"),

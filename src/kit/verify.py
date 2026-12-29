@@ -147,11 +147,12 @@ run('''do
     LaunchSubScript,io.open,OpenURL,Copy=sub,open,openURL,clipboard
 end''')
 summary['auth_helper']='localized HTML + socket + stubbed launch + missing-file handling OK'
-from audit_ui import scan,scan_calculations
+from audit_ui import scan,scan_calculations,scan_generated
 summary['ui']=scan(SRC,REPORT,run)
 summary['node_stats']=dict(counts)
 run('savedOverrides=ClientTW.tables.override;ClientTW.tables.override={};ClientTW.clear()')
 summary['calculations']=scan_calculations(SRC,REPORT,run)
+summary['generated']=scan_generated(REPORT,run)
 run(r'''do
  local tab=build.calcsTab
  local actor=tab.calcsEnv.player
@@ -263,6 +264,56 @@ summary['unique_tips']=tips=audit(REPORT)
 must(tips['items']>=len(rows('uniques'))*.95 and tips['tooltips']==2*tips['items'],'Missing unique tooltips')
 must(tips['lines'].get('lore',0)>500 and tips['lines'].get('mod',0)>2000,'Tooltip content missing')
 must(tips['flagged_items']<tips['items']*.1,'Check report/unique-review.csv before publishing')
+# Last UI fixture uses a disposable build, never open a saved character.
+run(r'''do
+ newBuild()
+ ClientTW.tables.override={}
+ ClientTW.clear()
+ local text=ClientTW.text
+ local list=build.itemsTab.controls.sharedItemList
+ local name="Radius Jewel, Time-Lost Emerald"
+ list:OnSelDelete(1,{name=name})
+ local expected="確定要從共用物品清單移除「範圍珠寶，時迭綠寶石」嗎？"
+ local found=false
+ for _,c in pairs(main.popups[1].controls) do
+    if type(c.label)=="string" and text(c.label)==expected then found=true end
+ end
+ main:ClosePopup()
+ assert(found,expected)
+ assert(text("Are you sure you want to delete 'QA's Test'?")=="確定要刪除「QA's Test」嗎？")
+ assert(text("Affix: Tier 3 (of the Fox)"):find("狐狸",1,true))
+ assert(text("Tags: cold_resistance, elemental_resistance")=="標籤：冰冷抗性，元素抗性")
+ assert(text("Level: 2 to 5")=="等級：2 至 5")
+ assert(text("Active Skill #2's Main Minion Skill:")=="主動技能 #2 的主要召喚物技能：")
+ assert(ClientTW.breakdown("+9 base Elemental Resist")=="+9 基礎元素抗性")
+ local ring=new("Item"):Item("Rarity: RARE\nDoom Eye\nTwo-Stone Ring\n+9% to all Elemental Resistances\n+24% to Cold Resistance")
+ build.itemsTab:AddItem(ring)
+ build.viewMode="CALCS"
+ build.buildFlag=true
+ runCallback("OnFrame")
+ runCallback("OnFrame")
+ assert(not launch.promptMsg,launch.promptMsg)
+ local panel=new("CalcBreakdownControl"):CalcBreakdownControl(build.calcsTab)
+ panel:SetBreakdownData({{modName={"ColdResist","ElementalResist"}},x=30,y=1,width=160},true,"player")
+ local old=ClientTW.rawDraw
+ local function draw()
+    local rows={}
+    ClientTW.rawDraw=function(x,y,align,size,font,s) rows[#rows+1]=s end
+    panel:Draw({x=0,y=0,width=1920,height=1080})
+    ClientTW.rawDraw=old
+    return table.concat(rows,"|")
+ end
+ local tw=draw()
+ assert(tw:find("+9 基礎值|^7元素抗性",1,true) and tw:find("+24 基礎值|^7冰冷抗性",1,true),tw)
+ runCallback("OnKeyDown","F9")
+ runCallback("OnKeyUp","F9")
+ assert(draw():find("Elemental Resist",1,true))
+ runCallback("OnKeyDown","F9")
+ runCallback("OnKeyUp","F9")
+ assert(draw()==tw)
+ ClientTW.tables.override=savedOverrides
+ ClientTW.clear()
+end''')
 summary['font_percent']=int(os.environ.get('TW_FONT','110'))
 from baseline import check
 face=json.loads((DIST/'SimpleGraphic/Fonts/UnicodeFallback.tgf').read_text('utf8'))['fonts'][0]['file']
